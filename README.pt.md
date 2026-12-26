@@ -60,7 +60,7 @@ Abra o [Modelo 3D](https://evon09.github.io/DsCam-Wigglegrams-/docs/modelo.html?
 | Mover tudo com as peças separadas | Junte os dedos no vazio | Botão lateral |
 | Devolver uma peça | Solte perto do lugar dela | Igual |
 
-No painel dá para tirar o flash e a impressora, ver por dentro, mostrar as medidas e trocar o puxão das duas mãos para mudar o tamanho. O modo VR só foi testado num óculos simulado até agora.
+No painel dá para tirar o flash e a impressora, ver por dentro, mostrar as medidas e trocar o puxão das duas mãos para mudar o tamanho.
 
 ## O circuito
 
@@ -104,7 +104,6 @@ Abra uma [issue](https://github.com/Evon09/DsCam-Wigglegrams-/issues) em portugu
 
 - **Revisão do circuito.** A maior dúvida é se a OV7670 solta VSYNC e HREF quando é desligada, já que as cinco dividem esses fios.
 - **Programa.** Ler uma OV7670 sem FIFO no ESP32-S3, trocar de câmera e montar o GIF.
-- **Teste em VR.** Conte qual óculos usou e como foi pegar as peças.
 
 ## Como o desenho mudou
 

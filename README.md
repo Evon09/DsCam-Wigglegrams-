@@ -60,7 +60,7 @@ Open the [3D model](https://evon09.github.io/DsCam-Wigglegrams-/docs/modelo.html
 | Move everything once it is apart | Pinch empty space | Grip button |
 | Put a part back | Let go near its place | Same |
 
-The panel lets you remove the flash and the printer, look inside, show the dimensions, and switch the two-handed pull to resizing. VR has only been tested in a simulated headset so far.
+The panel lets you remove the flash and the printer, look inside, show the dimensions, and switch the two-handed pull to resizing.
 
 ## The circuit
 
@@ -106,7 +106,6 @@ Open an [issue](https://github.com/Evon09/DsCam-Wigglegrams-/issues) in English 
 
 - **Circuit review.** The biggest open question is whether the OV7670 releases VSYNC and HREF when it is powered down, since all five share those wires.
 - **Firmware.** Reading an OV7670 without FIFO on the ESP32-S3, switching between cameras and encoding the GIF.
-- **VR feedback.** Tell us which headset you used and how it felt to grab the parts.
 
 ## How the design changed
 
