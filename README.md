@@ -116,6 +116,8 @@ Open an [issue](https://github.com/Evon09/DsCam-Wigglegrams-/issues) in English 
 
 Every version is kept in [versoes](versoes), with its own print files and circuit.
 
----
+## License
+
+[MIT](LICENSE). You can use, change and share the code, the 3D files and the circuit, as long as you keep the copyright notice.
 
 A personal project, made with help from Claude. Not affiliated with Nintendo. The 3D viewer uses [three.js](https://threejs.org), under the MIT license.
