@@ -8,7 +8,7 @@ It has not been built or tested yet.
 
 **Interactive page:** open the [circuit](https://evon09.github.io/DsCam-Wigglegrams-/docs/camera.html?lang=en). It has the boards to scale, every wire clickable, the parts list and the step-by-step build.
 
-**Camera screen:** [try it here](https://evon09.github.io/DsCam-Wigglegrams-/docs/interface.html?lang=en): menu, camera, album and printing. The drawing code is in [tela.js](tela.js), at 160 × 128 pixels, using only simple shapes. The ESP32 firmware is not written yet.
+**Camera screen:** [try it here](https://evon09.github.io/DsCam-Wigglegrams-/docs/interface.html?lang=en): menu, camera, album and printing. The drawing code is in [tela.js](tela.js), at 160 × 128 pixels, using only simple shapes. There is a [test sketch](../codigo) for each build step. The final firmware, with these menus, is not written yet.
 
 ## Parts
 

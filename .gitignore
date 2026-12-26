@@ -12,7 +12,9 @@ desktop.ini
 *.gcode
 *.bgcode
 
-# programa do ESP32 (para quando existir)
+# programa do ESP32
+codigo/libraries/*
+!codigo/libraries/dsiCam/
 .pio/
 build/
 secrets.h

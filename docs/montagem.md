@@ -172,19 +172,20 @@ Os preços estão em [projeto.md](projeto.md#peças).
 ### 13. Teste com uma câmera
 
 - Encaixe o chip MCP23017, o ESP32 e só a CAM 3.
-- Programe pela porta USB do ESP. O programa da câmera ainda precisa ser escrito.
-- Teste PSRAM, tela, cartão, encoder, botão e a imagem.
+- Prepare o Arduino IDE como está em [códigos de teste](../codigo/README.pt.md). Use a porta UART do ESP.
+- Grave os testes 1 a 6, um de cada vez: [01-esp](../codigo/01-esp/01-esp.ino), [02-tela](../codigo/02-tela/02-tela.ino), [03-cartao](../codigo/03-cartao/03-cartao.ino), [04-expansor](../codigo/04-expansor/04-expansor.ino), [05-encoder-e-botao](../codigo/05-encoder-e-botao/05-encoder-e-botao.ino) e [06-uma-camera](../codigo/06-uma-camera/06-uma-camera.ino).
 - Ao programar pelo ESP, deixe o power bank desligado.
 
 ### 14. Teste com duas câmeras
 
-- Encaixe a CAM 2 e alterne entre as duas várias vezes.
+- Encaixe a CAM 2 e grave [07-duas-cameras](../codigo/07-duas-cameras/07-duas-cameras.ino). Ele alterna entre as duas 100 vezes.
 - Imagem limpa nas duas: siga em frente.
 - Riscos ou falhas: pare aqui, antes de fechar a caixa.
 
 ### 15. Encaixe as outras três câmeras
 
-- Tire uma sequência com as cinco.
+- Grave [08-cinco-cameras](../codigo/08-cinco-cameras/08-cinco-cameras.ino) e tire uma sequência com as cinco.
+- Depois grave [09-energia](../codigo/09-energia/09-energia.ino) e deixe 10 minutos no power bank.
 - Tire a película das lentes.
 
 ## Câmera
@@ -288,7 +289,7 @@ Os preços estão em [projeto.md](projeto.md#peças).
 ### 30. Encaixe o flash na câmera
 
 - Ele gruda sozinho. Para tirar, puxe para cima.
-- No programa, deixe aceso só na hora da foto, no máximo uns 5 segundos.
+- Teste com [11-flash](../codigo/11-flash/11-flash.ino). Ele acende meio segundo e apaga sozinho. Nunca passe de 5 segundos.
 - Aceso direto, o LED esquenta e amolece o PLA.
 - Não acenda o flash enquanto imprime: os dois juntos pedem corrente demais.
 
@@ -348,5 +349,6 @@ Os preços estão em [projeto.md](projeto.md#peças).
 
 - Com a câmera desligada, encoste o módulo por baixo e empurre até dar clique.
 - Os ímãs puxam a frente e os fios se ligam sozinhos.
+- Teste com [10-impressora](../codigo/10-impressora/10-impressora.ino). Com tudo montado, grave [12-camera-completa](../codigo/12-camera-completa/12-camera-completa.ino).
 - Para tirar, segure o módulo, empurre a chavinha verde para o lado da seta e puxe reto para baixo.
 - Sem o módulo, a rosca da frente serve para tripé.

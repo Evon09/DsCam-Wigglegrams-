@@ -1,0 +1,29 @@
+// Ajustes da dsiCam. Mude aqui e todos os testes passam a usar.
+#pragma once
+
+// ---- Tela ----
+#define TELA_TIPO INITR_BLACKTAB  // cores trocadas ou faixa na borda: INITR_GREENTAB ou INITR_REDTAB
+#define TELA_ROTACAO 1            // 1 ou 3. Se a imagem sair de cabeça para baixo, troque
+#define TELA_MHZ 20               // chuvisco na tela: baixe para 10
+
+// ---- Cartão ----
+#define CARTAO_MHZ 10             // cartão falhando: baixe para 4
+
+// ---- Câmeras ----
+#define CAM_XCLK_MHZ 10           // comece em 10
+#define CAM_RAPIDA 0              // 0: uns 6 quadros por segundo, bom para começar. 1: uns 25, depois que o teste 7 passar
+#define CAM_ESPELHA 0             // 1 espelha a imagem
+#define CAM_VIRA 0                // 1 vira de cabeça para baixo
+#define CAM_TROCA_BYTES 0         // 1 se as cores saírem muito erradas, tipo negativo
+#define CAM_DESCARTA 2            // quadros jogados fora depois de trocar de câmera
+
+// ---- Encoder ----
+#define ENC_PASSOS 4              // se cada clique contar 2, use 8. Se precisar de dois cliques para contar 1, use 2
+#define ENC_INVERTE 0             // 1 se girar para o lado contrário
+
+// ---- Impressora ----
+#define IMP_BAUD 9600             // segure o botão dela ao ligar: a folha de teste mostra o número
+#define IMP_CALOR 80              // 60 a 140. Mais alto sai mais escuro e puxa mais corrente
+
+// ---- Flash ----
+#define FLASH_MAX_MS 4500         // desliga sozinho. Nunca passe de 5000: o LED esquenta e o plástico amolece

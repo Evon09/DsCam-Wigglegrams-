@@ -18,7 +18,7 @@
 Cinco câmeras OV7670 baratas ficam lado a lado e disparam uma depois da outra. Cada uma vê a cena de um ângulo um pouco diferente, então as cinco fotos em sequência fazem a imagem balançar em 3D: é o *wigglegram*. A resolução é a mesma do Nintendo DSi, 640 × 480.
 
 > [!WARNING]
-> **Projeto em andamento.** A caixa, o circuito e a tela já estão desenhados, mas nada foi impresso nem montado, e o programa do ESP32 ainda não foi escrito. [Ajuda é bem-vinda](#procura-se-ajuda).
+> **Projeto em andamento.** A caixa, o circuito e a tela já estão desenhados, mas nada foi impresso nem montado, e os [códigos de teste](codigo/README.pt.md) ainda não rodaram numa placa de verdade. [Ajuda é bem-vinda](#procura-se-ajuda).
 
 ## O que é um wigglegram?
 
@@ -91,6 +91,7 @@ Antes de ligar qualquer coisa:
 |---|---|
 | Ver as peças, os pinos e os cuidados | [Peças e ligações](docs/projeto.md) |
 | Montar passo a passo | [Montagem](docs/montagem.md) |
+| Testar cada peça ao ligar | [Códigos de teste](codigo/README.pt.md) para o Arduino IDE |
 | Imprimir a caixa | [3d](3d): mesas prontas em `.3mf` e peças soltas em [3d/stl](3d/stl) |
 | Clicar em cada fio | [Circuito interativo](https://evon09.github.io/DsCam-Wigglegrams-/docs/camera.html?lang=pt) |
 | Ver os desenhos antigos | [Galeria](https://evon09.github.io/DsCam-Wigglegrams-/versoes/?lang=pt), ou a pasta [versoes](versoes) |
@@ -105,7 +106,8 @@ O site também funciona sem internet: baixe tudo em **Code > Download ZIP** e d�
 - [x] Pôr o modelo 3D na internet e em VR
 - [ ] Imprimir a caixa e conferir os encaixes
 - [ ] Testar uma câmera, depois duas no mesmo barramento
-- [ ] Escrever o programa do ESP32
+- [x] Escrever um [código de teste](codigo/README.pt.md) para cada etapa
+- [ ] Escrever o programa final, com menus e álbum
 - [ ] Juntar as cinco fotos num GIF
 - [ ] Ligar a impressora e o flash
 
@@ -114,7 +116,7 @@ O site também funciona sem internet: baixe tudo em **Code > Download ZIP** e d�
 Abra uma [issue](https://github.com/Evon09/DsCam-Wigglegrams-/issues) em português ou inglês. O que mais ajuda agora:
 
 - **Revisão do circuito.** A maior dúvida é se a OV7670 solta VSYNC e HREF quando é desligada, já que as cinco dividem esses fios.
-- **Programa.** Ler uma OV7670 sem FIFO no ESP32-S3, trocar de câmera e montar o GIF.
+- **Programa.** Rodar os [códigos de teste](codigo/README.pt.md) numa placa de verdade e contar o que aconteceu. Montar o GIF ainda falta.
 
 ## Como o desenho mudou
 

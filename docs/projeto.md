@@ -8,7 +8,7 @@ Ainda não foi montado nem testado.
 
 **Página interativa:** abra [camera.html](camera.html) no navegador. Tem as placas em escala, cada fio clicável, a lista de peças e a montagem passo a passo.
 
-**Tela da câmera:** abra [interface.html](interface.html) para testar o menu, a câmera, o álbum e a impressão. O desenho está em [tela.js](tela.js), em 160 × 128 pontos, só com formas simples. O programa do ESP32 ainda não foi escrito.
+**Tela da câmera:** abra [interface.html](interface.html) para testar o menu, a câmera, o álbum e a impressão. O desenho está em [tela.js](tela.js), em 160 × 128 pontos, só com formas simples. Os [códigos de teste](../codigo/README.pt.md) de cada etapa já existem. O programa final, com esses menus, ainda não.
 
 ## Peças
 

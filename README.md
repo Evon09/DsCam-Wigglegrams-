@@ -18,7 +18,7 @@
 Five cheap OV7670 cameras sit side by side and fire one after another. Each one sees the scene from a slightly different angle, so playing the five photos in a loop makes the picture wobble in 3D: a *wigglegram*. The resolution is the same as the Nintendo DSi, 640 × 480.
 
 > [!WARNING]
-> **Work in progress.** The case, the circuit and the screen are designed, but nothing has been printed or built yet, and the ESP32 firmware is not written. [Help is welcome](#help-wanted).
+> **Work in progress.** The case, the circuit and the screen are designed, but nothing has been printed or built yet, and the [test sketches](codigo) have not run on a real board. [Help is welcome](#help-wanted).
 
 ## What is a wigglegram?
 
@@ -91,11 +91,12 @@ Before connecting anything:
 |---|---|
 | See the parts, pins and warnings | [Parts and wiring](docs/parts-and-wiring.md) |
 | Build it step by step | [Assembly](docs/assembly.md) |
+| Test each part as you connect it | [Test sketches](codigo) for the Arduino IDE |
 | Print the case | [3d](3d) for ready-made `.3mf` plates, [3d/stl](3d/stl) for single parts |
 | Click through every wire | [Interactive circuit](https://evon09.github.io/DsCam-Wigglegrams-/docs/camera.html?lang=en) |
 | Browse the older designs | [Gallery](https://evon09.github.io/DsCam-Wigglegrams-/versoes/?lang=en), or the [versoes](versoes) folder |
 
-Folder and file names are in Portuguese: `versoes` means versions, `mesa` means print plate.
+Folder and file names are in Portuguese: `versoes` means versions, `mesa` means print plate, `codigo` means code.
 
 The site also works offline: choose **Code > Download ZIP** and double-click `index.html`. Only VR needs the online address.
 
@@ -107,7 +108,8 @@ The site also works offline: choose **Code > Download ZIP** and double-click `in
 - [x] Put the 3D model on the web and in VR
 - [ ] Print the case and check the fit
 - [ ] Test one camera, then two on the same bus
-- [ ] Write the ESP32 firmware
+- [x] Write a [test sketch](codigo) for each build step
+- [ ] Write the final firmware, with menus and album
 - [ ] Turn the five photos into a GIF
 - [ ] Connect the printer and the flash
 
@@ -116,7 +118,7 @@ The site also works offline: choose **Code > Download ZIP** and double-click `in
 Open an [issue](https://github.com/Evon09/DsCam-Wigglegrams-/issues) in English or Portuguese. The most useful things right now:
 
 - **Circuit review.** The biggest open question is whether the OV7670 releases VSYNC and HREF when it is powered down, since all five share those wires.
-- **Firmware.** Reading an OV7670 without FIFO on the ESP32-S3, switching between cameras and encoding the GIF.
+- **Firmware.** Run the [test sketches](codigo) on a real board and tell what happened. Encoding the GIF is still to be written.
 
 ## How the design changed
 

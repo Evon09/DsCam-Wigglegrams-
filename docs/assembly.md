@@ -172,19 +172,20 @@ Prices are in [parts-and-wiring.md](parts-and-wiring.md#parts).
 ### 13. Test with one camera
 
 - Fit the MCP23017 chip, the ESP32 and only CAM 3.
-- Program it through the ESP's USB port. The camera firmware still has to be written.
-- Test the PSRAM, screen, card, encoder, button and image.
+- Set up the Arduino IDE as shown in [test sketches](../codigo/README.md). Use the ESP's UART port.
+- Upload tests 1 to 6, one at a time: [01-esp](../codigo/01-esp/01-esp.ino), [02-tela](../codigo/02-tela/02-tela.ino), [03-cartao](../codigo/03-cartao/03-cartao.ino), [04-expansor](../codigo/04-expansor/04-expansor.ino), [05-encoder-e-botao](../codigo/05-encoder-e-botao/05-encoder-e-botao.ino) and [06-uma-camera](../codigo/06-uma-camera/06-uma-camera.ino).
 - While programming through the ESP, keep the power bank off.
 
 ### 14. Test with two cameras
 
-- Fit CAM 2 and switch between the two many times.
+- Fit CAM 2 and upload [07-duas-cameras](../codigo/07-duas-cameras/07-duas-cameras.ino). It switches between the two 100 times.
 - Clean image on both: carry on.
 - Streaks or glitches: stop here, before closing the case.
 
 ### 15. Fit the other three cameras
 
-- Take a sequence with all five.
+- Upload [08-cinco-cameras](../codigo/08-cinco-cameras/08-cinco-cameras.ino) and take a sequence with all five.
+- Then upload [09-energia](../codigo/09-energia/09-energia.ino) and leave it on the power bank for 10 minutes.
 - Remove the film from the lenses.
 
 ## Camera
@@ -288,7 +289,7 @@ Prices are in [parts-and-wiring.md](parts-and-wiring.md#parts).
 ### 30. Attach the flash to the camera
 
 - It snaps on by itself. To remove it, pull up.
-- In the firmware, keep it on only while taking the photo, about 5 seconds at most.
+- Test it with [11-flash](../codigo/11-flash/11-flash.ino). It lights for half a second and turns off by itself. Never go past 5 seconds.
 - If left on, the LED gets hot and softens the PLA.
 - Don't light the flash while printing: both together draw too much current.
 
@@ -348,5 +349,6 @@ Prices are in [parts-and-wiring.md](parts-and-wiring.md#parts).
 
 - With the camera off, bring the module up from below and push until it clicks.
 - The magnets pull the front in and the wires connect by themselves.
+- Test it with [10-impressora](../codigo/10-impressora/10-impressora.ino). With everything built, upload [12-camera-completa](../codigo/12-camera-completa/12-camera-completa.ino).
 - To remove it, hold the module, push the green key toward the arrow and pull straight down.
 - Without the module, the thread in the front fits a tripod.
