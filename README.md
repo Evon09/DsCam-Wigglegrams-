@@ -36,11 +36,11 @@ These were made by other people, to show the idea. The dsiCam has not taken its 
 - **5 OV7670 cameras**, about €2 each
 - **Three modes:** wigglegram, single photo, and overlay, which shows the previous photo on top to line up the next one
 - **1.8" screen** with an SD card slot, a dial and a shutter button
-- **Two optional modules:** a flash on top and a thermal printer below
+- **Two optional modules:** a flash on top and a thermal printer below that docks with a click
 - **3D-printed case** for an Ender 3, with no supports and one color per part
 - **USB-C power** from an external power bank
 
-The camera parts add up to **about €38**, not counting the screen, the printer (about €24) and the power bank. Most prices are estimates.
+The camera parts add up to **about €40**, not counting the screen, the printer (about €24) and the power bank. Most prices are estimates.
 
 | Complete | Camera only | Inside | Back |
 |---|---|---|---|
@@ -120,9 +120,9 @@ Open an [issue](https://github.com/Evon09/DsCam-Wigglegrams-/issues) in English 
 
 ## How the design changed
 
-| 1 to 4. Square box | 5. Zen garden | 6. Cloud | 7. Pebble | 9. Framed ports and button (current) |
+| 1 to 4. Square box | 5. Zen garden | 6. Cloud | 7. Pebble | 10. Click dock (current) |
 |---|---|---|---|---|
-| ![Square box](versoes/4-caixa-com-impressora-ttl/foto.png) | ![Zen garden](versoes/5-jardim-zen/foto.png) | ![Cloud](versoes/6-nuvem/foto.png) | ![Pebble](versoes/7-seixo-com-flash/foto.png) | ![Framed ports and button](versoes/9-botao-com-moldura/foto.png) |
+| ![Square box](versoes/4-caixa-com-impressora-ttl/foto.png) | ![Zen garden](versoes/5-jardim-zen/foto.png) | ![Cloud](versoes/6-nuvem/foto.png) | ![Pebble](versoes/7-seixo-com-flash/foto.png) | ![Click dock](versoes/10-encaixe-com-clique/foto.png) |
 
 Every version is kept in [versoes](versoes), with its own print files and circuit.
 

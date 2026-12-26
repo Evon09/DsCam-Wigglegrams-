@@ -36,11 +36,11 @@ Estes foram feitos por outras pessoas, para mostrar a ideia. A dsiCam ainda não
 - **5 câmeras OV7670** de uns 2 € cada
 - **Três modos:** wigglegram, foto normal e sobreposição, que mostra a foto anterior por cima para alinhar a próxima
 - **Tela de 1,8"** com cartão SD, um dial e um botão de foto
-- **Dois módulos opcionais:** flash em cima e impressora térmica embaixo
+- **Dois módulos opcionais:** flash em cima e impressora térmica embaixo, que prende com um clique
 - **Caixa impressa em 3D** numa Ender 3, sem suporte e com uma cor por peça
 - **Energia por USB-C**, com power bank por fora
 
-As peças da câmera somam **cerca de 38 €**, sem contar a tela, a impressora (uns 24 €) e o power bank. Quase todos os preços são estimativas.
+As peças da câmera somam **cerca de 40 €**, sem contar a tela, a impressora (uns 24 €) e o power bank. Quase todos os preços são estimativas.
 
 | Completa | Só a câmera | Por dentro | Costas |
 |---|---|---|---|
@@ -118,9 +118,9 @@ Abra uma [issue](https://github.com/Evon09/DsCam-Wigglegrams-/issues) em portugu
 
 ## Como o desenho mudou
 
-| 1 a 4. Caixa quadrada | 5. Jardim zen | 6. Nuvem | 7. Seixo | 9. Molduras novas (atual) |
+| 1 a 4. Caixa quadrada | 5. Jardim zen | 6. Nuvem | 7. Seixo | 10. Encaixe com clique (atual) |
 |---|---|---|---|---|
-| ![Caixa quadrada](versoes/4-caixa-com-impressora-ttl/foto.png) | ![Jardim zen](versoes/5-jardim-zen/foto.png) | ![Nuvem](versoes/6-nuvem/foto.png) | ![Seixo](versoes/7-seixo-com-flash/foto.png) | ![Molduras no botão e nos conectores](versoes/9-botao-com-moldura/foto.png) |
+| ![Caixa quadrada](versoes/4-caixa-com-impressora-ttl/foto.png) | ![Jardim zen](versoes/5-jardim-zen/foto.png) | ![Nuvem](versoes/6-nuvem/foto.png) | ![Seixo](versoes/7-seixo-com-flash/foto.png) | ![Encaixe com clique](versoes/10-encaixe-com-clique/foto.png) |
 
 Todas as versões estão guardadas em [versoes](versoes), com os arquivos de impressão e o circuito de cada época.
 

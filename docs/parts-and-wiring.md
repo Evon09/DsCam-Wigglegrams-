@@ -19,9 +19,10 @@ It has not been built or tested yet.
 | MCP23017, DIP-28 | 1 | 2 |
 | KY-040 encoder | 1 | 2 |
 | Button, resistors, 1N5817 diode, 1000 µF and 100 nF capacitors, connectors, jumper cables, perfboard | | 7 |
+| Printer dock: 6-pin headers, male and female, and four 10 × 3 mm magnets | | 2 |
 | Flash, optional: 5 V, 3 W white LED module with 3 pins, 4 magnets of 10 × 3 mm | | 3 |
 | 1.8" ST7735 TFT screen (128 × 160) with SD card reader | already had it | 0 |
-| **Total** | | **38** |
+| **Total** | | **40** |
 
 Not included: QR701 TTL 58 mm thermal printer (about €24), 57 × 30 mm thermal paper and a 5 V / 3 A power bank. Only the camera price (€2) is real, the others are estimates.
 
@@ -32,24 +33,24 @@ The style is technozen, like an early-2000s handheld. The body is a smooth pebbl
 The modules continue those curves:
 
 - **Flash:** two flaps lie on the curve of the top. Four magnets hold it and an oval key lines it up. The light goes through a thin window in the white wall itself.
-- **Printer:** its top follows the curve of the camera's bottom, and the ends rise to hug the corners.
+- **Printer:** its top follows the curve of the camera's bottom, and the ends rise to hug the corners. It docks from below with a click.
 
 The openings have their own trims:
 
 - **Card, USB-C and flash:** each has an oval white trim, printed separately and glued on from outside. The card one is a closed well with the slot at the bottom, so you don't see inside the camera.
 - **Shutter button:** a slanted white ring that follows the curve of the top. Glue the ring before fitting the button.
-- **Printer cables:** two chamfered oval openings under the camera, one per connector.
+- **Printer dock:** an oval trim like the others, with a 6-hole connector inside, under the middle lens.
 - Try the trims with the real parts before gluing: the position of the card reader and the size of the USB-C board are estimates.
 
 Each part uses a single color, for printers without multicolor. None needs supports.
 
 | Plate | Filament | Parts |
 |---|---|---|
-| 1 | glossy white | camera front, lens panel, printer module and card trim |
-| 2 | glossy white | flash, dial, thumbwheel, clips, and trims for the button, USB-C and flash |
+| 1 | glossy white | camera front, lens panel, printer module and dock trim |
+| 2 | glossy white | flash, dial, clips, connector foot, and trims for the card, button, USB-C and flash |
 | 3 | transparent aqua | camera back and module cover |
 | 4 | transparent aqua | lens ring, printer bezel and flash cover |
-| 5 | lime green | shutter button |
+| 5 | lime green | shutter button and printer latch |
 
 If you skip the flash or the printer, print only the parts you want, one by one, from [3d/stl](../3d/stl). File names are in Portuguese.
 
@@ -57,7 +58,7 @@ If you skip the flash or the printer, print only the parts you want, one by one,
 - If light leaks in sideways in your photos, print the lens ring in white.
 - Printing the front on clean glass makes the white glossier.
 
-The Ender 3 files are in [../3d](../3d). To spin the camera and look inside, open the [3D model](https://evon09.github.io/DsCam-Wigglegrams-/docs/modelo.html?lang=en). The step-by-step build is in [assembly.md](assembly.md), and the model files are in [versoes/9-botao-com-moldura/modelo-3d](../versoes/9-botao-com-moldura/modelo-3d). Measure your parts before printing.
+The Ender 3 files are in [../3d](../3d). To spin the camera and look inside, open the [3D model](https://evon09.github.io/DsCam-Wigglegrams-/docs/modelo.html?lang=en). The step-by-step build is in [assembly.md](assembly.md), and the model files are in [versoes/10-encaixe-com-clique/modelo-3d](../versoes/10-encaixe-com-clique/modelo-3d). Measure your parts before printing.
 
 ## Wiring
 
@@ -76,21 +77,30 @@ On the screen, VCC and LED go to 3V3, and RESET goes to pin 1 of the MCP23017. *
 
 The MCP23017 handles everything slow: it turns each camera on and off (pins 21 to 25, CAM1 to CAM5), reads the shutter button and the encoder press, resets the screen and lights the flash (pin 4). It uses the same SDA and SCL wires as the cameras.
 
-## Printer connectors
+## Printer dock
 
-| J1, data (3 pins, jumper cable) | J2, power (2-pin JST-XH) |
+The wires connect by themselves when the module docks: 6 pins on the module go into 6 holes in the camera.
+
+| J1 | Connects to |
 |---|---|
-| 1: printer TXD | 1: VH, 5 V |
-| 2: printer RXD | 2: GND |
-| 3: GND | |
+| 1 and 2: VH, 5 V | USB input, AWG 22 wire |
+| 3 and 4: GND | USB input, AWG 22 wire |
+| 5: printer RX | GPIO 8 |
+| 6: printer TX | GPIO 3, through 1 kΩ |
+
+Pin 1 is on the screen side.
+
+- **To attach:** with the camera off, bring the module up from below and push until it clicks. Two pairs of magnets pull the front in and two teeth hold the back.
+- **To remove:** hold the module, push the green key toward the arrow and pull straight down.
+- **Two pins for each side of the power**, to share the printer's current.
+- **Check with a multimeter before the first docking.** Reversed polarity destroys the printer.
+- The magnets follow the same rule as the flash ones: on each part, one north and one south.
 
 **Printer: QR701, TTL version** (GOOJPRT QR701 TTL or JP-QR701-TTL), 5 to 9 V. The panel is 111 × 65 mm, which is the size used in the case.
 
 - **Don't buy the RS232 version.** Its signal can reach about 12 V and will kill the ESP. The two look identical.
 - **Measure before connecting it to the ESP:** with the printer alone on 5 V, the idle TXD should read close to 3.3 V against GND. If it reads 5 V or negative, don't connect it.
-- **Its cable has 5 wires**, usually GND, RX, TX, DTR and VH. Check the label. TX, RX and GND go through 3 jumpers to J1. VH and GND go to the J2 cable. DTR stays loose and insulated.
-- **J1 uses 3 male-female jumper cables.** The female end goes on the camera pins and the male end is spliced to the printer cable. Jumpers can go in either way round: the arrow on the case marks pin 1.
-- **J2 uses a JST connector and AWG 22 wire**, because jumper cable is too thin for the printer's current.
+- **Its cable has 5 wires**, usually GND, RX, TX, DTR and VH. Check the label. They are spliced to the wires of the connector foot, and DTR stays loose and insulated.
 - **Paper:** 57 × 30 mm thermal roll. 57 × 35 also fits according to the datasheet. 57 × 40 doesn't, because the limit is 39 mm.
 - The printer's power comes straight from the USB input, through thick wire. **Never from the ESP's 5V pin.**
 

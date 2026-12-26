@@ -19,9 +19,10 @@ Ainda não foi montado nem testado.
 | MCP23017, DIP-28 | 1 | 2 |
 | Encoder KY-040 | 1 | 2 |
 | Botão, resistores, diodo 1N5817, capacitores de 1000 µF e 100 nF, conectores, cabos jumper, placa perfurada | | 7 |
+| Encaixe da impressora: barras de 6 pinos, macho e fêmea, e 4 ímãs de 10 × 3 mm | | 2 |
 | Flash, opcional: módulo LED branco 3 W de 5 V com 3 pinos, 4 ímãs de 10 × 3 mm | | 3 |
 | Tela TFT 1,8" ST7735 (128 × 160) com leitor de cartão SD | já tenho | 0 |
-| **Total** | | **38** |
+| **Total** | | **40** |
 
 À parte: impressora térmica QR701 TTL de 58 mm (cerca de 24 €), papel térmico de 57 × 30 mm e power bank de 5 V / 3 A. Só o preço da câmera (2 €) é real, os outros são estimativa.
 
@@ -32,24 +33,24 @@ Estilo technozen, com cara de portátil dos anos 2000. O corpo é um seixo liso,
 Os módulos continuam essas curvas:
 
 - **Flash:** duas abas se deitam na curva do teto. Quatro ímãs seguram, e uma chave oval alinha. A luz atravessa uma janela fina na própria parede branca.
-- **Impressora:** o topo repete a curva de baixo da câmera e as pontas sobem até abraçar os cantos.
+- **Impressora:** o topo repete a curva de baixo da câmera e as pontas sobem até abraçar os cantos. Encosta por baixo e prende com um clique.
 
 As entradas têm acabamento próprio:
 
 - **Cartão, USB-C e flash:** cada um tem uma moldura oval branca, impressa à parte e colada por fora. A do cartão é um poço fechado com a fenda no fundo, então não se vê o miolo da câmera.
 - **Botão de foto:** um anel branco inclinado, que acompanha a curva do teto. Cole o anel antes de pôr o botão.
-- **Cabos da impressora:** duas bocas ovais chanfradas embaixo da câmera, uma para cada conector.
+- **Encaixe da impressora:** uma moldura oval igual às outras, com um conector de 6 furos dentro, embaixo da lente do meio.
 - Prove as molduras com as peças de verdade antes de colar: o lugar do leitor de cartão e o tamanho da plaquinha USB-C são estimados.
 
 Cada peça usa uma cor só, para impressora sem multicor. Nenhuma precisa de suporte.
 
 | Mesa | Filamento | Peças |
 |---|---|---|
-| 1 | branco brilhante | frente da câmera, painel das lentes, módulo da impressora e moldura do cartão |
-| 2 | branco brilhante | flash, dial, roda, presilhas e molduras do botão, do USB-C e do flash |
+| 1 | branco brilhante | frente da câmera, painel das lentes, módulo da impressora e moldura do encaixe |
+| 2 | branco brilhante | flash, dial, presilhas, pé do conector e molduras do cartão, do botão, do USB-C e do flash |
 | 3 | azul-água transparente | traseira da câmera e tampa do módulo |
 | 4 | azul-água transparente | aro das lentes, moldura e tampa do flash |
-| 5 | verde-lima | botão de foto |
+| 5 | verde-lima | botão de foto e trava da impressora |
 
 Sem o flash ou sem a impressora, imprima só as peças que quiser, uma a uma, em `3d/stl`.
 
@@ -57,7 +58,7 @@ Sem o flash ou sem a impressora, imprima só as peças que quiser, uma a uma, em
 - Se entrar luz de lado nas fotos, imprima o aro das lentes em branco.
 - Imprimir a frente sobre vidro limpo deixa o branco mais brilhante.
 
-Os arquivos para a Ender 3 estão em [../3d](../3d). Para girar a câmera e ver por dentro, abra o [modelo 3D](https://evon09.github.io/DsCam-Wigglegrams-/docs/modelo.html). A montagem passo a passo está em [montagem.md](montagem.md), e os arquivos do modelo em [versoes/9-botao-com-moldura/modelo-3d](../versoes/9-botao-com-moldura/modelo-3d). Meça as suas peças antes de imprimir.
+Os arquivos para a Ender 3 estão em [../3d](../3d). Para girar a câmera e ver por dentro, abra o [modelo 3D](https://evon09.github.io/DsCam-Wigglegrams-/docs/modelo.html). A montagem passo a passo está em [montagem.md](montagem.md), e os arquivos do modelo em [versoes/10-encaixe-com-clique/modelo-3d](../versoes/10-encaixe-com-clique/modelo-3d). Meça as suas peças antes de imprimir.
 
 ## Ligações
 
@@ -76,21 +77,30 @@ Na tela, VCC e LED vão em 3V3, e RESET vai no pino 1 do MCP23017. **O pino SDA 
 
 O MCP23017 cuida do que é lento: liga e desliga cada câmera (pinos 21 a 25, da CAM1 à CAM5), lê o botão de foto e o apertar do encoder, reinicia a tela e acende o flash (pino 4). Usa os mesmos fios SDA e SCL das câmeras.
 
-## Conectores da impressora
+## Encaixe da impressora
 
-| J1, dados (3 pinos, cabo jumper) | J2, força (JST-XH de 2 vias) |
+Os fios se ligam sozinhos quando o módulo encosta: 6 pinos no módulo entram em 6 furos na câmera.
+
+| J1 | Liga em |
 |---|---|
-| 1: TXD da impressora | 1: VH, 5 V |
-| 2: RXD da impressora | 2: GND |
-| 3: GND | |
+| 1 e 2: VH, 5 V | entrada USB, fio AWG 22 |
+| 3 e 4: GND | entrada USB, fio AWG 22 |
+| 5: RX da impressora | GPIO 8 |
+| 6: TX da impressora | GPIO 3, por 1 kΩ |
+
+O pino 1 fica do lado da tela.
+
+- **Para pôr:** com a câmera desligada, encoste o módulo por baixo e empurre até dar clique. Dois pares de ímãs puxam a frente e dois dentes prendem as costas.
+- **Para tirar:** segure o módulo, empurre a chavinha verde para o lado da seta e puxe reto para baixo.
+- **Dois pinos para cada lado da força**, para dividir a corrente da impressora.
+- **Confira com o multímetro antes do primeiro encaixe.** Polaridade trocada queima a impressora.
+- Os ímãs seguem a regra dos do flash: em cada parte, um com o norte e outro com o sul.
 
 **Impressora: QR701 na versão TTL** (GOOJPRT QR701 TTL ou JP-QR701-TTL), de 5 a 9 V. O painel tem 111 × 65 mm, que é a medida usada na caixa.
 
 - **Não compre a versão RS232.** O sinal dela pode chegar a uns 12 V e queima o ESP. As duas são iguais por fora.
 - **Meça antes de ligar no ESP:** com a impressora sozinha nos 5 V, o TXD parado tem de dar perto de 3,3 V contra o GND. Se der 5 V ou negativo, não ligue.
-- **O cabo dela tem 5 fios**, que costumam ser GND, RX, TX, DTR e VH. Confira na etiqueta. TX, RX e GND vão em 3 jumpers até o J1. VH e GND vão no cabo do J2. O DTR fica solto e isolado.
-- **J1 usa 3 cabos jumper macho-fêmea.** A fêmea entra nos pinos da câmera e a macho é emendada no cabo da impressora. O jumper não tem lado certo: a seta na caixa mostra o pino 1.
-- **J2 usa conector JST e fio AWG 22**, porque o jumper é fino demais para a corrente da impressora.
+- **O cabo dela tem 5 fios**, que costumam ser GND, RX, TX, DTR e VH. Confira na etiqueta. Eles são emendados nos fios do pé do conector, e o DTR fica solto e isolado.
 - **Papel:** rolo térmico de 57 × 30 mm. O 57 × 35 também serve pela ficha. O 57 × 40 não, porque o limite é 39 mm.
 - A força da impressora sai direto da entrada USB, com fio grosso. **Nunca pelo pino 5V do ESP.**
 

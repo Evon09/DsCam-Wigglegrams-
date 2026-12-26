@@ -1,0 +1,16 @@
+partdown 3
+part "Conector J1 da impressora" {
+  color "#1b1b1d"
+  bought
+  // rough: massa estimada
+  mass 1.2 g
+  designation "Barra de pinos fêmea 2,54 mm, reta, 1 x 6"
+  // Conector preto; a origem fica na boca
+  sketch plan on xy { housing = rect(15.5 mm, 2.5 mm) }
+  body = extrude(plan, 8.5 mm, down: true)
+  mouths = hole(body.top, at: row(from: [-6.35 mm, 0], to: [6.35 mm, 0], count: 6), d: 1.2 mm, depth: 7 mm)
+  sketch leg_plan on xy(-8 mm) { legs = repeat(rect(0.6 mm, 0.4 mm), at: row(from: [-6.35 mm, 0], to: [6.35 mm, 0], count: 6)) }
+  legs = extrude(leg_plan, 3.5 mm, down: true)
+  color legs "#d8b25c"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

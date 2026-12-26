@@ -1,0 +1,29 @@
+partdown 3
+part "Dial do encoder" {
+  material "PLA"
+  color "#f7f9fa"
+  made by print(walls: 3, infill: 25)
+  or made by print(walls: 3, infill: 25), material "PETG"
+  param size = 27 mm in 24..30 mm "Diâmetro do dial"
+  // Disco com caneluras finas para o polegar
+  sketch plan on xy { disc = circle(d: size) }
+  knob = extrude(plan, 13.5 mm)
+  bevel = chamfer(edges(knob.top, knob.sides), 1.2 mm)
+  sketch flute_plan on knob.top { flutes = spin(circle(d: 1.8 mm, center: [size / 2 + 0.35 mm, 0]), count: 36) }
+  flutes = cut(flute_plan)
+  // Marca de posição
+  sketch mark_plan on knob.top { dot = circle(d: 2.4 mm, center: [0, size / 2 - 3.6 mm]) }
+  mark = cut(mark_plan, depth: 0.8 mm)
+  // Anel no meio, como uma pedrinha dentro da onda
+  sketch pebble_plan on knob.top { pebble = circle(d: 13.6 mm) - circle(d: 12 mm) }
+  pebble = cut(pebble_plan, depth: 0.7 mm)
+  // Cubo elástico: furo em D com uma fenda, que abraça o eixo
+  sketch ring_plan on knob.bottom { ring = circle(d: 18 mm) - circle(d: 10.6 mm) }
+  ring = cut(ring_plan, depth: 10.5 mm)
+  sketch bore_plan on knob.bottom { bore = circle(d: 6.1 mm) - rect(8 mm, 3 mm, center: [0, 3.05 mm]) }
+  bore = cut(bore_plan, depth: 12.3 mm)
+  sketch slit_plan on knob.bottom { slit = rect(1.2 mm, 6 mm, center: [0, -5.6 mm]) }
+  slit = cut(slit_plan, depth: 10.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(knob.top, at: [0, 0])
+}

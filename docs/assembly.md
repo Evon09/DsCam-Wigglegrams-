@@ -24,12 +24,13 @@ Prices are in [parts-and-wiring.md](parts-and-wiring.md#parts).
 | 5 | 2 × 9 female header | one per camera |
 | 2 | 1 × 22 female header | for the ESP32 |
 | 1 | 1000 µF, 10 V electrolytic capacitor, 10 × 16 mm | |
-| 1 | 3-pin male header, 90 degrees | J1, printer data |
-| 1 | 2-pin side-entry JST-XH board connector | J2, printer power |
+| 1 | 1 × 6 female header, 8.5 mm tall | J1, printer dock |
 | 1 | **Flash:** white LED module, 3 W, 5 V, 3 pins | about 30 × 23 mm |
 | 4 | **Flash:** neodymium magnet, 10 × 3 mm disc | |
 | 1 | **Flash:** 3-pin male header, straight | |
 | 1 | **Printer:** QR701, **TTL** version, with 5-wire cable | never the RS232 one |
+| 1 | **Printer:** 6-pin male header, straight | 2.54 mm pitch, plugs into J1 |
+| 4 | **Printer:** neodymium magnet, 10 × 3 mm disc | same as the flash ones |
 | 1 | **Printer:** 57 × 30 mm thermal roll | 57 × 40 doesn't fit |
 | 1 | USB-C cable and 5 V / 3 A power bank | stay outside the camera |
 | 18 | M3 × 8 mm screw | screen, encoder, lens ring, board and printer bezel |
@@ -37,20 +38,18 @@ Prices are in [parts-and-wiring.md](parts-and-wiring.md#parts).
 | 4 | M3 × 16 mm countersunk screw | close the printer module |
 | 2 | M3 × 12 mm countersunk screw | close the flash |
 | 1 | 1/4" nut | tripod thread, in the camera |
-| 1 | 1/4" × 1/2" hex bolt | holds the printer module |
 |  | Double-sided perfboard, 10 × 22 cm | Plated holes on both sides, 2.54 mm pitch. Single-sided won't work here. |
 | 7 | 4.7 kΩ resistor, 1/4 W |  |
 | 1 | 1 kΩ resistor, 1/4 W |  |
 | 1 | 1N5817 diode |  |
 | 1 | 100 nF ceramic capacitor (104) |  |
 |  | Thin flexible wire, AWG 28 to 30, several colors | About 10 m |
-|  | AWG 22 wire, red and black | 0.5 m of each, for the 5 V |
-| 14 | Male-female jumper cable, 20 cm | 8 for the screen, 3 for the printer data (J1) and 3 for the flash connector (J3). A strip of 40 is more than enough. |
-| 1 | 2-pin female JST-XH cable, 20 cm, AWG 22 | Already crimped. Only for the printer power (J2): jumper cable is too thin for it. |
+|  | AWG 22 wire, red and black | 0.7 m of each, for the 5 V and the printer power |
+| 11 | Male-female jumper cable, 20 cm | 8 for the screen and 3 for the flash connector (J3). A strip of 40 is more than enough. |
 |  | Thin heat-shrink tubing or electrical tape | For the splices in the printer cable. |
 |  | Thin solder with flux, 0.6 to 0.8 mm |  |
 | 1 | Hot glue stick |  |
-| 1 | Super glue | One drop at each end of the four trims: button, card, USB-C and flash. |
+| 1 | Super glue | One drop at each end of the five trims (button, card, USB-C, flash and printer) and around the connector foot. |
 
 **Filament:** about 250 g of white, 170 g of transparent aqua and a tiny bit of lime green, plus waste.
 
@@ -104,8 +103,7 @@ Prices are in [parts-and-wiring.md](parts-and-wiring.md#parts).
 
 - MCP23017 socket, without the chip for now.
 - Capacitor lying down: the light stripe is GND.
-- J1: 3 pins at 90 degrees, with the tips pointing down.
-- J2: white 2-pin connector, with its opening pointing down.
+- Leave the two lowest rows of holes free in the middle of the board: the printer dock goes there.
 
 ### 4. Connect 3V3 and GND
 
@@ -134,12 +132,12 @@ Prices are in [parts-and-wiring.md](parts-and-wiring.md#parts).
 - They go to pin 18 of each camera, with a separate wire for each.
 - One 4.7 kΩ resistor from each wire to 3V3.
 
-### 8. Connect the printer connectors
+### 8. Solder the printer wires
 
-- J2: pin 1 to 5 V, pin 2 to GND, with thick wire.
-- Pin 1 of J1 is the one farthest from J2.
-- J1: pin 1 to GPIO 3, through the 1 kΩ resistor.
-- Pin 2 to GPIO 8, pin 3 to GND.
+- Four 12 cm wires. The other ends go to connector J1, later on.
+- 5 V and GND: thick AWG 22 wire.
+- Printer RX: GPIO 8.
+- Printer TX: GPIO 3, through the 1 kΩ resistor.
 - Capacitor between 5 V and GND.
 
 ### 9. Connect 5 V to the ESP32
@@ -197,13 +195,20 @@ Prices are in [parts-and-wiring.md](parts-and-wiring.md#parts).
 - Four M3 × 8 mm screws, from inside, pull the two together.
 - Tighten only until they touch: the thread is in the plastic.
 
-### 17. Mount the board in the front
+### 17. Put the nut and magnets in the front
+
+- The 1/4" nut drops into the hexagonal pocket in the floor, under the middle lens. It is the tripod thread.
+- The magnets go into the two round holes beside it: one with its north side down and the other with its south.
+- If you can't tell which is which, that's fine: one should pull and the other push a third magnet.
+- A dab of hot glue holds each one, without getting into the thread.
+
+### 18. Mount the board in the front
 
 - The lenses go into the five holes of the ring.
 - Check from outside that they are centered.
 - Four M3 × 8 mm screws along the bottom edge.
 
-### 18. Prepare the flash mount
+### 19. Prepare the flash mount
 
 - Glue the two magnets inside the top, one with its north side up and the other with its south.
 - If you can't tell which is which, that's fine: one should pull and the other push a third magnet.
@@ -212,12 +217,15 @@ Prices are in [parts-and-wiring.md](parts-and-wiring.md#parts).
 - Cut the other ends and solder them to the board: pin 4 of the MCP, 5 V in the middle, and GND.
 - With 5 V in the middle, a reversed flash damages nothing.
 
-### 19. Put the 1/4 nut in the back
+### 20. Prepare the printer dock
 
-- It drops into the hexagonal pocket in the floor.
-- A dab of hot glue holds it, without getting into the thread.
+- Glue the oval trim into the bottom hole, from outside.
+- J1 is the 6-pin female header. Pin 1 goes on the screen side.
+- Join legs 1 and 2 (5 V) and legs 3 and 4 (GND), each pair with its thick wire. RX goes to leg 5 and TX to leg 6.
+- Lower the connector in from inside, opening facing down, until its back is flush with the floor of the trim.
+- Glue around it and insulate the legs.
 
-### 20. Fit the shutter button
+### 21. Fit the shutter button
 
 - Put the round trim in the hole, from outside.
 - Try the button from inside: turn the trim until the button slides without rubbing.
@@ -225,38 +233,38 @@ Prices are in [parts-and-wiring.md](parts-and-wiring.md#parts).
 - Put the button in from inside and slide the switch underneath until it passes the ridge.
 - Press it a few times: it should click.
 
-### 21. Mount the screen
+### 22. Mount the screen
 
 - Glass facing out, with the card opening facing up.
 - Four clips, with M3 × 8 mm screws.
 
-### 22. Glue the card and flash trims
+### 23. Glue the card and flash trims
 
 - The short one goes in the flash hole, around the black housing.
 - The long one goes in the card hole, with the slot on the screen side.
 - Put a card in before gluing: it has to go down into the reader.
 - One drop of super glue at each end, with the window open.
 
-### 23. Mount the encoder
+### 24. Mount the encoder
 
 - The shaft comes out through the round hole.
 - Two clips, with M3 × 8 mm screws.
 
-### 24. Fit the USB-C input
+### 25. Fit the USB-C input
 
 - It goes on the shelf, with its opening facing the hole in the side.
 - Put the trim on from outside: it centers the input.
 - Try a cable, which has to go all the way in.
 - Fix the board with hot glue and the trim with super glue.
 
-### 25. Close the camera
+### 26. Close the camera
 
 - Bend the wires away from the lenses, the screw posts and the edge.
 - Test everything once more with the case held together.
 - Four M3 × 30 mm countersunk screws.
 - Once closed, the ESP's USB port stays inside.
 
-### 26. Fit the dial and the card
+### 27. Fit the dial and the card
 
 - Line up the flat side of the shaft and push the dial on.
 - It should press and click.
@@ -264,20 +272,20 @@ Prices are in [parts-and-wiring.md](parts-and-wiring.md#parts).
 
 ## Flash (optional)
 
-### 27. Fit the flash pins and magnets
+### 28. Fit the flash pins and magnets
 
 - Solder three 8 cm wires to the short side of the pins: S, 5 V in the middle, and GND.
 - The pins go down through the oval foot. Put hot glue around them.
 - Let the magnets stick to the ones in the camera, with the plastic in between, and mark the side facing up.
 - Glue each one into its hole with that same side up.
 
-### 28. Fit the LED and close the flash
+### 29. Fit the LED and close the flash
 
 - Solder the wires to S, + and G on the LED board. Read the names on yours.
 - The LED faces the thin window. A dab of hot glue at each corner.
 - Two M3 × 12 mm countersunk screws close the cover.
 
-### 29. Attach the flash to the camera
+### 30. Attach the flash to the camera
 
 - It snaps on by itself. To remove it, pull up.
 - In the firmware, keep it on only while taking the photo, about 5 seconds at most.
@@ -286,13 +294,15 @@ Prices are in [parts-and-wiring.md](parts-and-wiring.md#parts).
 
 ## Printer module (optional)
 
-### 30. Fit the module's thumbwheel
+### 31. Fit the connector foot and magnets
 
-- Fit the bolt head into the wheel.
-- Put the wheel in before the printer: it won't go in afterward.
-- The bolt comes up through the top hole.
+- Join pins 1 and 2 (5 V) and pins 3 and 4 (GND) on the short side, each pair with a 10 cm AWG 22 wire. Pins 5 (RX) and 6 (TX) get thin wire.
+- The header goes in from under the foot, with the long pins facing up.
+- Glue the foot from inside the module, with pin 1 on the camera's screen side.
+- Let the magnets stick to the ones in the camera, with the plastic in between, and mark the side facing up.
+- Glue each one into its hole with that side up.
 
-### 31. Check the printer signal
+### 32. Check the printer signal
 
 - Check the label or manual for the order of the 5 wires and whether it takes 5 V.
 - On the QR701 they are usually GND, RX, TX, DTR and VH.
@@ -300,44 +310,43 @@ Prices are in [parts-and-wiring.md](parts-and-wiring.md#parts).
 - Close to +3.3 V: carry on.
 - +5 V or negative: don't connect it to the ESP. Negative means the RS232 version, the wrong one.
 
-### 32. Prepare the printer cable
+### 33. Prepare the printer cable
 
 - Cut the loose end of the 5-wire cable.
-- Splice TX, RX and GND to the male end of 3 jumpers.
-- VH goes to the red wire of the J2 cable. GND also goes to the black wire.
+- Splice it to the foot's wires: VH to pins 1 and 2, GND to pins 3 and 4, RX to 5 and TX to 6.
 - DTR stays loose.
 - Solder and insulate each splice, and the end of DTR too.
 
-### 33. Mount the printer
+### 34. Mount the printer
 
 - It goes in through the front of the module. Retract the gray latches at the ends.
 - The blue bezel holds the long edges, with its opening on the hinge side.
 - Four M3 × 8 mm screws, tightened from inside.
 - Check that the paper door opens fully.
 
-### 34. Plug in the printer cable
+### 35. Plug in the printer cable
 
 - The white 5-pin connector goes into the back of the printer.
 - If it hits the cover, make the cover deeper in the model.
-- Tuck the spare cable away from the wheel.
-- Pass the jumpers and the J2 cable through the top window.
+- Secure the spare cable in a corner, away from the latch.
 
-### 35. Close the module
+### 36. Fit the latch and close the module
 
-- The wheel shows through the slot in the cover.
+- The green latch goes in from inside, and its two teeth come up through the slots.
+- Put the cover on with the key showing through its window. The tip of each spring goes between two posts on the cover.
 - Four M3 × 16 mm countersunk screws.
+- Push the key toward the arrow: it should spring back by itself.
 
-### 36. Connect the J1 and J2 cables
+### 37. Check the pins before docking
 
-- With everything off, plug each one into its oval opening, under the camera.
-- J1: the 3 jumpers. The arrow on the case marks pin 1.
-- Pin 1 is the printer's TX, pin 2 its RX, pin 3 GND.
-- Jumpers can go in either way round: check them and tape the 3 together.
-- J2 is power, with 2 wires. Reversed polarity destroys the printer.
+- Everything off. Multimeter on beep, from the printer cable to the foot: VH to pins 1 and 2, GND to 3 and 4, RX to 5 and TX to 6.
+- Pin 2 to pin 3 must not beep.
+- Power only the camera and measure J1: 5 V in holes 1 and 2, on the screen side, against holes 3 and 4.
+- Reversed polarity destroys the printer.
 
-### 37. Join the camera and the module
+### 38. Dock the printer to the camera
 
-- Guide the spare cable into the module.
-- The two pins go into the holes.
-- Turn the wheel until it is firm.
-- Without the module, the same thread fits a tripod.
+- With the camera off, bring the module up from below and push until it clicks.
+- The magnets pull the front in and the wires connect by themselves.
+- To remove it, hold the module, push the green key toward the arrow and pull straight down.
+- Without the module, the thread in the front fits a tripod.

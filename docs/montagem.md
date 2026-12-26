@@ -24,12 +24,13 @@ Os preços estão em [projeto.md](projeto.md#peças).
 | 5 | Barra de pinos fêmea 2 × 9 | uma por câmera |
 | 2 | Barra de pinos fêmea 1 × 22 | para o ESP32 |
 | 1 | Capacitor eletrolítico 1000 µF, 10 V, 10 × 16 mm | |
-| 1 | Barra de 3 pinos macho, 90 graus | J1, dados da impressora |
-| 1 | Conector JST-XH lateral de 2 vias, para placa | J2, força da impressora |
+| 1 | Barra de pinos fêmea 1 × 6, 8,5 mm de altura | J1, encaixe da impressora |
 | 1 | **Flash:** módulo LED branco 3 W, 5 V, 3 pinos | cerca de 30 × 23 mm |
 | 4 | **Flash:** ímã de neodímio, disco de 10 × 3 mm | |
 | 1 | **Flash:** barra de 3 pinos macho, reta | |
 | 1 | **Impressora:** QR701 na versão **TTL**, com cabo de 5 vias | nunca a RS232 |
+| 1 | **Impressora:** barra de 6 pinos macho, reta | passo 2,54 mm, encaixa no J1 |
+| 4 | **Impressora:** ímã de neodímio, disco de 10 × 3 mm | iguais aos do flash |
 | 1 | **Impressora:** rolo térmico de 57 × 30 mm | o de 57 × 40 não cabe |
 | 1 | Cabo USB-C e power bank de 5 V / 3 A | ficam fora da câmera |
 | 18 | Parafuso M3 × 8 mm | tela, encoder, aro das lentes, placa e moldura da impressora |
@@ -37,20 +38,18 @@ Os preços estão em [projeto.md](projeto.md#peças).
 | 4 | Parafuso M3 × 16 mm, cabeça chata | fecham o módulo da impressora |
 | 2 | Parafuso M3 × 12 mm, cabeça chata | fecham o flash |
 | 1 | Porca de 1/4" | rosca de tripé, na câmera |
-| 1 | Parafuso sextavado de 1/4" × 1/2" | prende o módulo da impressora |
 |  | Placa perfurada dupla face, 10 × 22 cm | Furos metalizados dos dois lados, passo 2,54 mm. A de uma face só não serve aqui. |
 | 7 | Resistor 4,7 kΩ, 1/4 W |  |
 | 1 | Resistor 1 kΩ, 1/4 W |  |
 | 1 | Diodo 1N5817 |  |
 | 1 | Capacitor cerâmico 100 nF (104) |  |
 |  | Fio flexível fino, AWG 28 a 30, várias cores | Cerca de 10 m |
-|  | Fio AWG 22, vermelho e preto | 0,5 m de cada, para os 5 V |
-| 14 | Cabo jumper macho-fêmea, 20 cm | 8 para a tela, 3 para os dados da impressora (J1) e 3 para o conector do flash (J3). Uma tira de 40 dá e sobra. |
-| 1 | Cabo JST-XH fêmea de 2 vias, 20 cm, AWG 22 | Já crimpado. Só para a força da impressora (J2): o cabo jumper é fino demais para ela. |
+|  | Fio AWG 22, vermelho e preto | 0,7 m de cada, para os 5 V e a força da impressora |
+| 11 | Cabo jumper macho-fêmea, 20 cm | 8 para a tela e 3 para o conector do flash (J3). Uma tira de 40 dá e sobra. |
 |  | Tubo termorretrátil fino ou fita isolante | Para as emendas do cabo da impressora. |
 |  | Estanho fino com fluxo, 0,6 a 0,8 mm |  |
 | 1 | Bastão de cola quente |  |
-| 1 | Cola instantânea | Uma gota em cada ponta das quatro molduras: botão, cartão, USB-C e flash. |
+| 1 | Cola instantânea | Uma gota em cada ponta das cinco molduras (botão, cartão, USB-C, flash e impressora) e em volta do pé do conector. |
 
 **Filamento:** cerca de 250 g de branco, 170 g de azul-água transparente e um pouquinho de verde-lima, mais a sobra.
 
@@ -104,8 +103,7 @@ Os preços estão em [projeto.md](projeto.md#peças).
 
 - Soquete do MCP23017, ainda sem o chip.
 - Capacitor deitado: a faixa clara é o GND.
-- J1: 3 pinos em 90 graus, com as pontas para baixo.
-- J2: conector branco de 2 vias, com a boca para baixo.
+- Deixe livres as duas fileiras de furos de baixo, no meio da placa: o encaixe da impressora passa ali.
 
 ### 4. Ligue 3V3 e GND
 
@@ -134,12 +132,12 @@ Os preços estão em [projeto.md](projeto.md#peças).
 - Vão no pino 18 de cada câmera, um fio só para cada.
 - Um resistor de 4,7 kΩ de cada fio para 3V3.
 
-### 8. Ligue os conectores da impressora
+### 8. Solde os fios da impressora
 
-- J2: pino 1 nos 5 V, pino 2 no GND, com fio grosso.
-- O pino 1 do J1 é o mais longe do J2.
-- J1: pino 1 no GPIO 3, passando pelo resistor de 1 kΩ.
-- Pino 2 no GPIO 8, pino 3 no GND.
+- Quatro fios de 12 cm. A outra ponta vai no conector J1, mais adiante.
+- 5 V e GND: fio grosso, AWG 22.
+- RX da impressora: GPIO 8.
+- TX da impressora: GPIO 3, passando pelo resistor de 1 kΩ.
 - Capacitor entre 5 V e GND.
 
 ### 9. Ligue os 5 V ao ESP32
@@ -197,13 +195,20 @@ Os preços estão em [projeto.md](projeto.md#peças).
 - Quatro M3 × 8 mm, por dentro, puxam os dois.
 - Aperte só até encostar: a rosca é no plástico.
 
-### 17. Monte a placa na frente
+### 17. Ponha a porca e os ímãs na frente
+
+- A porca de 1/4" cai no encaixe sextavado do piso, embaixo da lente do meio. É a rosca do tripé.
+- Os ímãs entram nos dois furos redondos ao lado: um com o norte para baixo e o outro com o sul.
+- Sem saber qual é qual, tudo bem: basta um puxar e o outro empurrar um terceiro ímã.
+- Um pingo de cola quente segura cada um, sem entrar na rosca.
+
+### 18. Monte a placa na frente
 
 - As lentes entram nos cinco furos do aro.
 - Confira por fora se estão centradas.
 - Quatro M3 × 8 mm na borda de baixo.
 
-### 18. Prepare o encaixe do flash
+### 19. Prepare o encaixe do flash
 
 - Cole os dois ímãs por dentro do teto, um com o lado norte para cima e o outro com o sul.
 - Sem saber qual é qual, tudo bem: basta um puxar e o outro empurrar um terceiro ímã.
@@ -212,12 +217,15 @@ Os preços estão em [projeto.md](projeto.md#peças).
 - Corte as outras pontas e solde na placa: pino 4 do MCP, 5 V no meio e GND.
 - Com os 5 V no meio, o flash virado não queima nada.
 
-### 19. Ponha a porca de 1/4 na traseira
+### 20. Prepare o encaixe da impressora
 
-- Ela cai no encaixe sextavado do piso.
-- Um pingo de cola quente segura, sem entrar na rosca.
+- Cole a moldura oval no furo de baixo, por fora.
+- O J1 é a barra fêmea de 6 pinos. O pino 1 fica do lado da tela.
+- Una as pernas 1 e 2 (5 V) e as pernas 3 e 4 (GND), cada par com o seu fio grosso. Na 5 vai o RX e na 6 o TX.
+- Desça o conector por dentro, com a boca para baixo, até as costas ficarem rentes ao fundo da moldura.
+- Cole em volta e isole as pernas.
 
-### 20. Monte o botão de foto
+### 21. Monte o botão de foto
 
 - Ponha a moldura redonda no furo, por fora.
 - Teste o botão por dentro: gire a moldura até ele correr sem raspar.
@@ -225,38 +233,38 @@ Os preços estão em [projeto.md](projeto.md#peças).
 - Ponha o botão por dentro e deslize a chave por baixo até passar o ressalto.
 - Aperte algumas vezes: tem de dar clique.
 
-### 21. Monte a tela
+### 22. Monte a tela
 
 - Vidro para fora, com a boca do cartão para cima.
 - Quatro presilhas, com M3 × 8 mm.
 
-### 22. Cole as molduras do cartão e do flash
+### 23. Cole as molduras do cartão e do flash
 
 - A curta entra no furo do flash, em volta da capinha preta.
 - A comprida entra no furo do cartão, com a fenda do lado da tela.
 - Ponha um cartão antes de colar: ele tem de descer até o leitor.
 - Uma gota de cola instantânea em cada ponta, com a janela aberta.
 
-### 23. Monte o encoder
+### 24. Monte o encoder
 
 - O eixo sai pelo furo redondo.
 - Duas presilhas, com M3 × 8 mm.
 
-### 24. Encaixe a entrada USB-C
+### 25. Encaixe a entrada USB-C
 
 - Ela vai na prateleira, com a boca virada para o furo da lateral.
 - Ponha a moldura por fora: ela centra a entrada.
 - Teste com um cabo, que tem de entrar até o fim.
 - Fixe a placa com cola quente e a moldura com cola instantânea.
 
-### 25. Feche a câmera
+### 26. Feche a câmera
 
 - Dobre os fios para longe das lentes, das torres e da borda.
 - Teste tudo mais uma vez com a caixa encostada.
 - Quatro M3 × 30 mm de cabeça chata.
 - Depois de fechar, a porta USB do ESP fica por dentro.
 
-### 26. Ponha o dial e o cartão
+### 27. Ponha o dial e o cartão
 
 - Alinhe o lado chato do eixo e empurre o dial.
 - Ele tem de apertar e dar clique.
@@ -264,20 +272,20 @@ Os preços estão em [projeto.md](projeto.md#peças).
 
 ## Flash (opcional)
 
-### 27. Monte os pinos e os ímãs do flash
+### 28. Monte os pinos e os ímãs do flash
 
 - Solde 3 fios de 8 cm na parte curta dos pinos: S, 5 V no meio e GND.
 - Os pinos descem pelo pé oval. Pingue cola quente em volta.
 - Deixe os ímãs grudarem nos da câmera, com o plástico no meio, e marque o lado de cima.
 - Cole cada um no seu buraco com esse mesmo lado para cima.
 
-### 28. Ponha o LED e feche o flash
+### 29. Ponha o LED e feche o flash
 
 - Solde os fios em S, + e G da plaquinha do LED. Leia os nomes na sua.
 - O LED fica virado para a janela fina. Um pingo de cola quente em cada canto.
 - Dois M3 × 12 mm de cabeça chata fecham a tampa.
 
-### 29. Encaixe o flash na câmera
+### 30. Encaixe o flash na câmera
 
 - Ele gruda sozinho. Para tirar, puxe para cima.
 - No programa, deixe aceso só na hora da foto, no máximo uns 5 segundos.
@@ -286,13 +294,15 @@ Os preços estão em [projeto.md](projeto.md#peças).
 
 ## Módulo da impressora (opcional)
 
-### 30. Monte a roda de aperto do módulo
+### 31. Monte o pé do conector e os ímãs
 
-- Encaixe a cabeça do parafuso na roda.
-- Ponha a roda antes da impressora: depois não passa mais.
-- O parafuso sobe pelo furo de cima.
+- Una os pinos 1 e 2 (5 V) e os pinos 3 e 4 (GND), do lado curto, cada par com um fio AWG 22 de 10 cm. Nos pinos 5 (RX) e 6 (TX) vai fio fino.
+- A barra entra por baixo do pé, com os pinos compridos para cima.
+- Cole o pé por dentro do módulo, com o pino 1 do lado da tela da câmera.
+- Deixe os ímãs grudarem nos da câmera, com o plástico no meio, e marque o lado de cima.
+- Cole cada um no seu buraco com esse lado para cima.
 
-### 31. Confira o sinal da impressora
+### 32. Confira o sinal da impressora
 
 - Veja na etiqueta ou no manual a ordem dos 5 fios e se aceita 5 V.
 - Na QR701 costumam ser GND, RX, TX, DTR e VH.
@@ -300,44 +310,43 @@ Os preços estão em [projeto.md](projeto.md#peças).
 - Perto de +3,3 V: pode seguir.
 - +5 V ou negativo: não ligue no ESP. Negativo é a versão RS232, a errada.
 
-### 32. Prepare o cabo da impressora
+### 33. Prepare o cabo da impressora
 
 - Corte a ponta solta do cabo de 5 vias.
-- Emende TX, RX e GND na ponta macho de 3 jumpers.
-- VH vai no fio vermelho do cabo do J2. O GND vai também no fio preto.
+- Emende nos fios do pé: VH nos pinos 1 e 2, GND nos pinos 3 e 4, RX no 5 e TX no 6.
 - O DTR fica solto.
 - Solde e isole cada emenda, e também a ponta do DTR.
 
-### 33. Monte a impressora
+### 34. Monte a impressora
 
 - Ela entra pela frente do módulo. Recolha as travas cinza das pontas.
 - A moldura azul prende as bordas longas, com a boca dela do lado da dobradiça.
 - Quatro M3 × 8 mm, apertados por dentro.
 - Confira se a porta do papel abre toda.
 
-### 34. Encaixe o cabo da impressora
+### 35. Encaixe o cabo da impressora
 
 - O conector branco de 5 vias entra na traseira dela.
 - Se ele bater na tampa, aumente a profundidade da tampa no modelo.
-- Arrume a sobra do cabo longe da roda.
-- Passe os jumpers e o cabo do J2 pela janela de cima.
+- Prenda a sobra do cabo num canto, longe da trava.
 
-### 35. Feche o módulo
+### 36. Ponha a trava e feche o módulo
 
-- A roda aparece pela fenda da tampa.
+- A trava verde entra por dentro, e os dois dentes sobem pelas fendas.
+- Ponha a tampa com a chavinha saindo pela janela. A ponta de cada mola entra entre dois pinos da tampa.
 - Quatro M3 × 16 mm de cabeça chata.
+- Empurre a chavinha para o lado da seta: ela tem de voltar sozinha.
 
-### 36. Ligue os cabos J1 e J2
+### 37. Confira os pinos antes de encaixar
 
-- Com tudo desligado, encaixe cada um na sua boca oval, embaixo da câmera.
-- J1: os 3 jumpers. A seta na caixa mostra o pino 1.
-- Pino 1 é o TX da impressora, pino 2 o RX, pino 3 o GND.
-- Jumper não tem lado certo: confira e junte os 3 com fita.
-- J2 é a força, com 2 fios. Polaridade trocada queima a impressora.
+- Tudo desligado. Multímetro no apito, do cabo da impressora até o pé: VH nos pinos 1 e 2, GND nos 3 e 4, RX no 5 e TX no 6.
+- Pino 2 com pino 3 não pode apitar.
+- Ligue só a câmera e meça o J1: 5 V nos furos 1 e 2, do lado da tela, contra os furos 3 e 4.
+- Polaridade trocada queima a impressora.
 
-### 37. Junte a câmera e o módulo
+### 38. Encaixe a impressora na câmera
 
-- Guie a sobra dos cabos para dentro do módulo.
-- Os dois pinos entram nos furos.
-- Gire a roda até firmar.
-- Sem o módulo, a mesma rosca serve para tripé.
+- Com a câmera desligada, encoste o módulo por baixo e empurre até dar clique.
+- Os ímãs puxam a frente e os fios se ligam sozinhos.
+- Para tirar, segure o módulo, empurre a chavinha verde para o lado da seta e puxe reto para baixo.
+- Sem o módulo, a rosca da frente serve para tripé.

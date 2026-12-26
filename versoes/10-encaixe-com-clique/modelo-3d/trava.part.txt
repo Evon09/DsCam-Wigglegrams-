@@ -1,0 +1,51 @@
+partdown 3
+part "Trava da impressora" {
+  use back = part("traseira.part")
+  use front = part("frente.part")
+  material "PLA"
+  color "#b5dc3a"
+  made by print(walls: 4, infill: 100)
+  or made by print(walls: 4, infill: 100), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+
+  // Uma peça só, impressa deitada: dois dentes, duas molas e a chavinha
+  param thick = 3 mm in 2.6..3.2 mm "Espessura"
+  param leaf = 2.4 mm in 2..2.8 mm "Espessura das molas"
+  param leaf_long = 32 mm in 28..36 mm "Comprimento das molas"
+  param bite = 1.6 mm in 1.4..1.8 mm "Quanto o dente morde"
+  let near_y = back.tooth_y - thick / 2
+  let far_y = back.tooth_y + thick / 2
+  let low_z = -15.25 mm
+  let tip_z = low_z - leaf_long
+  let leaf_x = 22 mm
+  let key_z = -10 mm
+  let half = 2.5 mm
+  // Altura do piso da câmera embaixo de cada dente, com 0,15 mm de folga
+  let tooth_x = back.tooth_x
+  let hold_r = front.arch + front.wall + 0.15 mm
+  let hold_a = sqrt(hold_r * hold_r - (tooth_x + half) * (tooth_x + half)) - front.arch
+  let hold_b = sqrt(hold_r * hold_r - (tooth_x - half - bite) * (tooth_x - half - bite)) - front.arch
+
+  // why: a força toda corre no plano da impressão, então as camadas não abrem
+  sketch plan on xz(-near_y) {
+    bar = rect(54 mm, 12 mm, center: [0, low_z + 6 mm], corner: 1.5 mm)
+    tooth_a = polygon([[tooth_x - half, low_z + 6 mm], [tooth_x + half, low_z + 6 mm], [tooth_x + half, hold_a], [tooth_x + half + bite, hold_a], [tooth_x + half + bite, hold_a + 1.4 mm], [tooth_x + half + bite - 3.1 mm, hold_a + 4.5 mm], [tooth_x - half + 0.8 mm, hold_a + 4.5 mm], [tooth_x - half, hold_a + 3.7 mm]])
+    tooth_b = polygon([[-tooth_x - half, low_z + 6 mm], [-tooth_x + half, low_z + 6 mm], [-tooth_x + half, hold_b], [-tooth_x + half + bite, hold_b], [-tooth_x + half + bite, hold_b + 1.4 mm], [-tooth_x + half + bite - 3.1 mm, hold_b + 4.5 mm], [-tooth_x - half + 0.8 mm, hold_b + 4.5 mm], [-tooth_x - half, hold_b + 3.7 mm]])
+    // Molas mais grossas na raiz, onde dobram mais
+    spring_a = polygon([[leaf_x - leaf / 2 - 1.2 mm, low_z + 1 mm], [leaf_x + leaf / 2 + 1.2 mm, low_z + 1 mm], [leaf_x + leaf / 2 + 1.2 mm, low_z], [leaf_x + leaf / 2, low_z - 2.4 mm], [leaf_x + leaf / 2, tip_z], [leaf_x - leaf / 2, tip_z], [leaf_x - leaf / 2, low_z - 2.4 mm], [leaf_x - leaf / 2 - 1.2 mm, low_z]])
+    outline = bar + tooth_a + tooth_b + spring_a + move(spring_a, by: [-2 * leaf_x, 0])
+  }
+  body = extrude(plan, thick, down: true)
+  // Base da chavinha, que tapa a janela da tampa por dentro
+  sketch base_plan on xz(-(far_y - 0.5 mm)) { base = rect(26 mm, 10 mm, center: [0, key_z], corner: 4.5 mm) }
+  key_base = extrude(base_plan, 47.3 mm - far_y + 0.5 mm, down: true)
+  // Chavinha que o dedo empurra, com três frisos
+  sketch key_plan on xz(-47 mm) { key = rect(15.6 mm, 7 mm, center: [0, key_z], corner: 3.4 mm) }
+  key = extrude(key_plan, 4.8 mm, down: true)
+  soft = chamfer(edges(key.end, key.sides), 0.8 mm)
+  sketch grip_plan on xz(-51.1 mm) { grips = repeat(rect(1 mm, 4 mm, corner: 0.45 mm), at: [[-2.8 mm, key_z], [0, key_z], [2.8 mm, key_z]]) }
+  grips = cut(grip_plan, depth: 2 mm)
+
+  frame seat = place(origin: [0, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(body.start, at: [0, -10 mm])
+}

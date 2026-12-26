@@ -1,0 +1,15 @@
+partdown 3
+part "Presilha" {
+  material "PLA"
+  color "#f7f9fa"
+  made by print(walls: 3, infill: 40)
+  or made by print(walls: 3, infill: 40), material "PETG"
+  param reach = 3.6 mm in 2..6 mm "Alcance"
+  // Linguinha que prende a borda da placa com um parafuso M3
+  sketch plan on xy { tab = slot(from: [0, 0], to: [0, reach], width: 7.5 mm) }
+  tab = extrude(plan, 2.4 mm)
+  screw = hole(tab.top, at: [0, 0], d: 3.4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame head = place(origin: [0, 0, 2.4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(tab.bottom, at: [0, reach / 2])
+}
