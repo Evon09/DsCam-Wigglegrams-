@@ -20,6 +20,17 @@ Five cheap OV7670 cameras sit side by side and fire one after another. Each one 
 > [!WARNING]
 > **Work in progress.** The case, the circuit and the screen are designed, but nothing has been printed or built yet, and the ESP32 firmware is not written. [Help is welcome](#help-wanted).
 
+## What is a wigglegram?
+
+It is a few photos of the same moment, taken from slightly different angles and played in a loop. Near things move more than far ones, so your eyes read depth without any glasses:
+
+| Five photos, like the dsiCam | Rolling Bridge, London | Yosemite, 1903 |
+|---|---|---|
+| ![Wiggling photo of three carved monkeys](docs/img/wigglegrams/monkeys.gif) | ![Wiggling photo of the Rolling Bridge in London](docs/img/wigglegrams/rolling-bridge.gif) | ![Wiggling photo of Theodore Roosevelt and John Muir in Yosemite](docs/img/wigglegrams/yosemite-1903.gif) |
+| <sub>[SixSigma](https://commons.wikimedia.org/wiki/File:Threewisemonkey.gif), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)</sub> | <sub>[Albin Olsson](https://commons.wikimedia.org/wiki/File:The_Rolling_Bridge_wigglegram.gif), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)</sub> | <sub>[Underwood & Underwood](https://commons.wikimedia.org/wiki/File:Teddy_Roosevelt_and_John_Muir_Yosemite_stereography_wiggle_3D.gif), public domain, cropped</sub> |
+
+These were made by other people, to show the idea. The dsiCam has not taken its first one yet. The monkeys use five photos going back and forth, which is what the dsiCam will do. The other two use only two photos, so they shake more.
+
 ## What it has
 
 - **5 OV7670 cameras**, about €2 each
@@ -117,6 +128,6 @@ Every version is kept in [versoes](versoes), with its own print files and circui
 
 ## License
 
-[MIT](LICENSE). You can use, change and share the code, the 3D files and the circuit, as long as you keep the copyright notice.
+[MIT](LICENSE). You can use, change and share the code, the 3D files and the circuit, as long as you keep the copyright notice. The example photos in `docs/img/wigglegrams` are not part of it: each keeps the license shown under it.
 
 A personal project, made with help from Claude. Not affiliated with Nintendo. The 3D viewer uses [three.js](https://threejs.org), under the MIT license.
