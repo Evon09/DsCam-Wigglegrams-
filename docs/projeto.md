@@ -32,12 +32,19 @@ Os módulos continuam essas curvas:
 - **Flash:** duas abas se deitam na curva do teto. Quatro ímãs seguram, e uma chave oval alinha. A luz atravessa uma janela fina na própria parede branca.
 - **Impressora:** o topo repete a curva de baixo da câmera e as pontas sobem até abraçar os cantos.
 
+As entradas têm acabamento próprio:
+
+- **Cartão, USB-C e flash:** cada um tem uma moldura oval branca, impressa à parte e colada por fora. A do cartão é um poço fechado com a fenda no fundo, então não se vê o miolo da câmera.
+- **Botão de foto:** um anel branco inclinado, que acompanha a curva do teto. Cole o anel antes de pôr o botão.
+- **Cabos da impressora:** duas bocas ovais chanfradas embaixo da câmera, uma para cada conector.
+- Prove as molduras com as peças de verdade antes de colar: o lugar do leitor de cartão e o tamanho da plaquinha USB-C são estimados.
+
 Cada peça usa uma cor só, para impressora sem multicor. Nenhuma precisa de suporte.
 
 | Mesa | Filamento | Peças |
 |---|---|---|
-| 1 | branco brilhante | frente da câmera, painel das lentes, módulo da impressora e presilhas |
-| 2 | branco brilhante | flash, dial, roda e presilhas |
+| 1 | branco brilhante | frente da câmera, painel das lentes, módulo da impressora e moldura do cartão |
+| 2 | branco brilhante | flash, dial, roda, presilhas e molduras do botão, do USB-C e do flash |
 | 3 | azul-água transparente | traseira da câmera e tampa do módulo |
 | 4 | azul-água transparente | aro das lentes, moldura e tampa do flash |
 | 5 | verde-lima | botão de foto |
@@ -48,7 +55,7 @@ Sem o flash ou sem a impressora, imprima só as peças que quiser, uma a uma, em
 - Se entrar luz de lado nas fotos, imprima o aro das lentes em branco.
 - Imprimir a frente sobre vidro limpo deixa o branco mais brilhante.
 
-Os arquivos para a Ender 3 estão em [../3d](../3d). A montagem passo a passo está em [montagem.md](montagem.md), e o modelo 3D em [versoes/7-seixo-com-flash/modelo-3d](../versoes/7-seixo-com-flash/modelo-3d). Meça as suas peças antes de imprimir.
+Os arquivos para a Ender 3 estão em [../3d](../3d). Para girar a câmera e ver por dentro, abra o [modelo 3D](https://evon09.github.io/DsCam-Wigglegrams-/docs/modelo.html). A montagem passo a passo está em [montagem.md](montagem.md), e os arquivos do modelo em [versoes/9-botao-com-moldura/modelo-3d](../versoes/9-botao-com-moldura/modelo-3d). Meça as suas peças antes de imprimir.
 
 ## Ligações
 

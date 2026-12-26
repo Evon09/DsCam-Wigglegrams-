@@ -5,3 +5,5 @@
 *.3mf binary
 *.mesh.txt -diff linguist-generated
 versoes/** linguist-vendored
+docs/lib/** linguist-vendored
+docs/modelos/** -diff linguist-generated

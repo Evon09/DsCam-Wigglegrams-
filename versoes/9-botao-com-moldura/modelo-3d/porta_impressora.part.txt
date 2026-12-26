@@ -1,0 +1,41 @@
+partdown 3
+part "Porta do papel" {
+  use body = part("impressora.part")
+  color "#2c2c30"
+  mass 34 g
+  bought
+  designation "Porta do papel, que já vem na impressora térmica"
+  let y0 = body.y0
+  let lo = body.lo
+  let hi = body.hi
+  let cz = body.cz
+  let edge_t = body.edge_t
+  let dome_t = body.dome_t
+  // Casca com a mesma curva do painel
+  sketch shell_plan on yz(-38 mm) {
+    outer = path([y0, lo], line([y0, hi]), line([y0 - edge_t, hi]), arc([y0 - edge_t, lo], through: [y0 - dome_t, cz]))
+    inner = path([y0 + 5 mm, lo - 5 mm], line([y0 + 5 mm, hi + 5 mm]), line([y0 - edge_t + 2.4 mm, hi + 5 mm]), line([y0 - edge_t + 2.4 mm, hi]), arc([y0 - edge_t + 2.4 mm, lo], through: [y0 - dome_t + 2.4 mm, cz]), line([y0 - edge_t + 2.4 mm, lo - 5 mm]))
+    outline = outer - inner - rect(60 mm, 60 mm, center: [y0, lo + 79.4 mm])
+  }
+  shell_top = extrude(shell_plan, 65.2 mm)
+  // Dobradiça
+  sketch pin_plan on yz(-38 mm) { barrel = circle(d: 2.4 mm, center: [y0 - 2.2 mm, lo + 1.4 mm]) }
+  barrel = extrude(pin_plan, 65.2 mm)
+  // Placas das pontas que seguram o rolete de borracha
+  sketch cheek_plan on yz(-36 mm) { cheek = rect(12 mm, 15 mm, center: [y0 - 1 mm, lo + 40.5 mm]) }
+  cheeks = extrude(cheek_plan, 2 mm)
+  sketch cheek2_plan on yz(24.5 mm) { cheek = rect(12 mm, 15 mm, center: [y0 - 1 mm, lo + 40.5 mm]) }
+  cheeks_2 = extrude(cheek2_plan, 2 mm)
+  sketch roller_plan on yz(-34.5 mm) { roller = circle(d: 8 mm, center: [y0 - 1 mm, lo + 43.4 mm]) }
+  roller = extrude(roller_plan, 59.5 mm)
+  // Alavanca com frisos, encaixada no rebaixo do painel
+  sketch arm_plan on yz(26 mm) { arm = circle(d: 2.6 mm, center: [y0 - 3.4 mm, lo + 35 mm]) }
+  arm = extrude(arm_plan, 9.4 mm)
+  sketch lever_plan on xz(-y0 + 2.4 mm) { lever = rect(7.4 mm, 21 mm, center: [31.7 mm, lo + 42.4 mm], corner: 1 mm) }
+  lever = extrude(lever_plan, 4.8 mm)
+  sketch rib_plan on xz(-y0 + 7.3 mm) { ribs = repeat(rect(6 mm, 0.8 mm), at: row(from: [31.7 mm, lo + 43 mm], to: [31.7 mm, lo + 51 mm], count: 6)) }
+  ribs = cut(rib_plan, depth: 0.7 mm)
+  color roller "#4a4b50"
+  frame hinge = place(origin: [0, y0 - 2 mm, lo + 1.2 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame here = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

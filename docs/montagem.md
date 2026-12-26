@@ -3,7 +3,7 @@
 > [!WARNING]
 > Este projeto ainda não foi montado nem testado. Siga com calma, confira cada medida e peça para alguém que entende de eletrônica olhar o circuito antes de ligar.
 
-As mesmas ligações aparecem fio a fio em [camera.html](camera.html). Baixe o repositório e abra o arquivo no navegador.
+As mesmas ligações aparecem fio a fio em [no circuito interativo](https://evon09.github.io/DsCam-Wigglegrams-/docs/camera.html). Para ver onde cada peça fica, use o [modelo 3D](https://evon09.github.io/DsCam-Wigglegrams-/docs/modelo.html).
 
 ## O que comprar
 
@@ -48,6 +48,7 @@ Os preços estão em [projeto.md](projeto.md#peças).
 |  | Tubo termorretrátil fino ou fita isolante | Para as emendas do cabo da impressora. |
 |  | Estanho fino com fluxo, 0,6 a 0,8 mm |  |
 | 1 | Bastão de cola quente |  |
+| 1 | Cola instantânea | Uma gota em cada ponta das quatro molduras: botão, cartão, USB-C e flash. |
 
 **Filamento:** cerca de 250 g de branco, 170 g de azul-água transparente e um pouquinho de verde-lima, mais a sobra.
 
@@ -216,55 +217,65 @@ Os preços estão em [projeto.md](projeto.md#peças).
 
 ### 20. Monte o botão de foto
 
-- Ponha o botão no furo, por dentro.
-- Deslize a chave por baixo até passar o ressalto.
+- Ponha a moldura redonda no furo, por fora.
+- Teste o botão por dentro: gire a moldura até ele correr sem raspar.
+- Cole só a moldura, com duas gotinhas, e espere secar.
+- Ponha o botão por dentro e deslize a chave por baixo até passar o ressalto.
 - Aperte algumas vezes: tem de dar clique.
 
 ### 21. Monte a tela
 
 - Vidro para fora, com a boca do cartão para cima.
-- Ponha um cartão pela fenda do teto para conferir e tire.
 - Quatro presilhas, com M3 × 8 mm.
 
-### 22. Monte o encoder
+### 22. Cole as molduras do cartão e do flash
+
+- A curta entra no furo do flash, em volta da capinha preta.
+- A comprida entra no furo do cartão, com a fenda do lado da tela.
+- Ponha um cartão antes de colar: ele tem de descer até o leitor.
+- Uma gota de cola instantânea em cada ponta, com a janela aberta.
+
+### 23. Monte o encoder
 
 - O eixo sai pelo furo redondo.
 - Duas presilhas, com M3 × 8 mm.
 
-### 23. Encaixe a entrada USB-C
+### 24. Encaixe a entrada USB-C
 
-- Ela desliza na prateleira, com a boca no furo da lateral.
-- Teste com um cabo e fixe com cola quente nas bordas.
+- Ela vai na prateleira, com a boca virada para o furo da lateral.
+- Ponha a moldura por fora: ela centra a entrada.
+- Teste com um cabo, que tem de entrar até o fim.
+- Fixe a placa com cola quente e a moldura com cola instantânea.
 
-### 24. Feche a câmera
+### 25. Feche a câmera
 
 - Dobre os fios para longe das lentes, das torres e da borda.
 - Teste tudo mais uma vez com a caixa encostada.
 - Quatro M3 × 30 mm de cabeça chata.
 - Depois de fechar, a porta USB do ESP fica por dentro.
 
-### 25. Ponha o dial e o cartão
+### 26. Ponha o dial e o cartão
 
 - Alinhe o lado chato do eixo e empurre o dial.
 - Ele tem de apertar e dar clique.
-- O cartão entra pela fenda do teto. Se travar, vire-o: não force.
+- O cartão desce pela fenda da moldura. Se travar, vire-o: não force.
 
 ## Flash (opcional)
 
-### 26. Monte os pinos e os ímãs do flash
+### 27. Monte os pinos e os ímãs do flash
 
 - Solde 3 fios de 8 cm na parte curta dos pinos: S, 5 V no meio e GND.
 - Os pinos descem pelo pé oval. Pingue cola quente em volta.
 - Deixe os ímãs grudarem nos da câmera, com o plástico no meio, e marque o lado de cima.
 - Cole cada um no seu buraco com esse mesmo lado para cima.
 
-### 27. Ponha o LED e feche o flash
+### 28. Ponha o LED e feche o flash
 
 - Solde os fios em S, + e G da plaquinha do LED. Leia os nomes na sua.
 - O LED fica virado para a janela fina. Um pingo de cola quente em cada canto.
 - Dois M3 × 12 mm de cabeça chata fecham a tampa.
 
-### 28. Encaixe o flash na câmera
+### 29. Encaixe o flash na câmera
 
 - Ele gruda sozinho. Para tirar, puxe para cima.
 - No programa, deixe aceso só na hora da foto, no máximo uns 5 segundos.
@@ -273,13 +284,13 @@ Os preços estão em [projeto.md](projeto.md#peças).
 
 ## Módulo da impressora (opcional)
 
-### 29. Monte a roda de aperto do módulo
+### 30. Monte a roda de aperto do módulo
 
 - Encaixe a cabeça do parafuso na roda.
 - Ponha a roda antes da impressora: depois não passa mais.
 - O parafuso sobe pelo furo de cima.
 
-### 30. Confira o sinal da impressora
+### 31. Confira o sinal da impressora
 
 - Veja na etiqueta ou no manual a ordem dos 5 fios e se aceita 5 V.
 - Na QR701 costumam ser GND, RX, TX, DTR e VH.
@@ -287,7 +298,7 @@ Os preços estão em [projeto.md](projeto.md#peças).
 - Perto de +3,3 V: pode seguir.
 - +5 V ou negativo: não ligue no ESP. Negativo é a versão RS232, a errada.
 
-### 31. Prepare o cabo da impressora
+### 32. Prepare o cabo da impressora
 
 - Corte a ponta solta do cabo de 5 vias.
 - Emende TX, RX e GND na ponta macho de 3 jumpers.
@@ -295,34 +306,34 @@ Os preços estão em [projeto.md](projeto.md#peças).
 - O DTR fica solto.
 - Solde e isole cada emenda, e também a ponta do DTR.
 
-### 32. Monte a impressora
+### 33. Monte a impressora
 
 - Ela entra pela frente do módulo. Recolha as travas cinza das pontas.
 - A moldura azul prende as bordas longas, com a boca dela do lado da dobradiça.
 - Quatro M3 × 8 mm, apertados por dentro.
 - Confira se a porta do papel abre toda.
 
-### 33. Encaixe o cabo da impressora
+### 34. Encaixe o cabo da impressora
 
 - O conector branco de 5 vias entra na traseira dela.
 - Se ele bater na tampa, aumente a profundidade da tampa no modelo.
 - Arrume a sobra do cabo longe da roda.
 - Passe os jumpers e o cabo do J2 pela janela de cima.
 
-### 34. Feche o módulo
+### 35. Feche o módulo
 
 - A roda aparece pela fenda da tampa.
 - Quatro M3 × 16 mm de cabeça chata.
 
-### 35. Ligue os cabos J1 e J2
+### 36. Ligue os cabos J1 e J2
 
-- Com tudo desligado, encaixe os dois por baixo da câmera.
+- Com tudo desligado, encaixe cada um na sua boca oval, embaixo da câmera.
 - J1: os 3 jumpers. A seta na caixa mostra o pino 1.
 - Pino 1 é o TX da impressora, pino 2 o RX, pino 3 o GND.
 - Jumper não tem lado certo: confira e junte os 3 com fita.
 - J2 é a força, com 2 fios. Polaridade trocada queima a impressora.
 
-### 36. Junte a câmera e o módulo
+### 37. Junte a câmera e o módulo
 
 - Guie a sobra dos cabos para dentro do módulo.
 - Os dois pinos entram nos furos.

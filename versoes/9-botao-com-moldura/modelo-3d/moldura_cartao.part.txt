@@ -1,0 +1,43 @@
+partdown 3
+part "Moldura do cartão SD" {
+  use front = part("frente.part")
+  use back = part("traseira.part")
+  material "PLA"
+  color "#f7f9fa"
+  made by print(walls: 3, infill: 100)
+  or made by print(walls: 3, infill: 100), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+
+  param deep = 6.7 mm in 5..7 mm "Profundidade do poço"
+  param slit_long = 26.4 mm in 25.6..27 mm "Fenda, comprimento"
+  param slit_wide = 3.4 mm in 3..3.8 mm "Fenda, largura"
+  let floor = 1.6 mm
+  let half = back.card_half
+  let wide = back.card_wide
+  let up = back.card_up
+  let reach = front.dome - back.trim_sink
+  // Boca do poço, paralela à curva do teto e um fio abaixo dele
+  frame mouth = place(origin: [reach * up[0], back.card_y, front.dome_z + reach * up[1]], z: [up[0], 0, up[1]], x: [up[1], 0, -up[0]])
+
+  // Aba a 45 graus, que centra a moldura no furo e esconde a emenda
+  sketch rim_plan on mouth { rim = slot(from: [-half, 0], to: [half, 0], width: wide + 2 * back.trim_wall + 2 * back.trim_flare) }
+  rim = extrude(rim_plan, back.trim_flare, down: true, draft: 45 deg)
+  // Copo fechado: por ele só se vê o cartão, não o miolo da câmera
+  sketch cup_plan on mouth { cup = slot(from: [-half, 0], to: [half, 0], width: wide + 2 * back.trim_wall) }
+  cup = extrude(cup_plan, deep + floor, down: true)
+  sketch well_plan on mouth { well = slot(from: [-half, 0], to: [half, 0], width: wide) }
+  well = cut(well_plan, depth: deep)
+  well_foot = fillet(edges(well.floor, well.walls), 0.9 mm)
+  // Fenda do cartão, reta, com a entrada em funil
+  // rough: folga larga, porque o lugar do leitor na placa foi medido por foto
+  sketch slit_plan on xy(back.card_roof - 4.6 mm) { slit = slot(from: [back.slot_x - (slit_long - slit_wide) / 2, 37.2 mm], to: [back.slot_x + (slit_long - slit_wide) / 2, 37.2 mm], width: slit_wide) }
+  slit = cut(slit_plan, depth: 7 mm)
+  slit_lead = chamfer(edges(well.floor, slit), 0.5 mm)
+  // Pé quebrado, porque a primeira camada sempre espalha um pouco
+  foot = chamfer(edges(cup.end, cup.sides), 0.3 mm)
+  // Quina de dentro quebrada, igual nas três molduras
+  soft_mouth = chamfer(edges(rim.start, well), 0.5 mm)
+
+  frame here = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(cup.end, at: [back.card_x, back.card_y, 72 mm])
+}

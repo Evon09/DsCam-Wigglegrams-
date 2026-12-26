@@ -1,0 +1,91 @@
+partdown 3
+part "Módulo de flash" {
+  use front = part("frente.part")
+  use back = part("traseira.part")
+  material "PLA"
+  color "#f7f9fa"
+  made by print(walls: 3, infill: 15)
+  or made by print(walls: 3, infill: 15), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+
+  param tall = 32 mm in 31..38 mm "Altura do flash"
+  param near_y = 4 mm in 3..6 mm "Recuo da frente"
+  param seam_y = 39.4 mm in 39..40 mm "Emenda da tampa"
+  param skin = 0.8 mm in 0.6..1.6 mm "Espessura da janela de luz"
+  // rough: anúncios dão de 27 a 35 mm por 22 a 23 mm; medir a sua
+  param led_w = 30 mm in 27..35 mm "Largura da placa do LED"
+  param led_h = 23 mm in 22..24 mm "Altura da placa do LED"
+  let wall = front.wall
+  let roof = front.height
+  let fit = 0.15 mm
+  // Gota pousada na câmera: a barriga vira para fora e se deita na curva do teto
+  // why: o usuário quer que o módulo pareça parte da câmera; as abas acabam rentes a ela
+  param crown = 150 mm in 100..200 mm "Raio da curva de cima"
+  let cheek = 18 mm
+  // why: 16, para a ponta da aba parar antes da moldura do cartão SD
+  let flare = 16 mm
+  let cheek_x = 19 mm
+  let crown_z = roof + tall - crown
+  let cheek_z = crown_z + sqrt((crown - cheek) * (crown - cheek) - cheek_x * cheek_x)
+  // Centro da aba: encosta na curva da câmera e na bochecha
+  let away = sqrt(cheek_x * cheek_x + (cheek_z - front.dome_z) * (cheek_z - front.dome_z))
+  let along = ((front.dome + flare) * (front.dome + flare) - (cheek + flare) * (cheek + flare) + away * away) / (2 * away)
+  let aside = sqrt((front.dome + flare) * (front.dome + flare) - along * along)
+  let flare_x = (cheek_x * along + (cheek_z - front.dome_z) * aside) / away
+  let flare_z = front.dome_z + ((cheek_z - front.dome_z) * along - cheek_x * aside) / away
+  let side_p = [cheek_x + (flare_x - cheek_x) * cheek / (cheek + flare), cheek_z + (flare_z - cheek_z) * cheek / (cheek + flare)]
+  let crown_p = [cheek_x * crown / (crown - cheek), crown_z + (cheek_z - crown_z) * crown / (crown - cheek)]
+  // A aba para onde ainda tem 1,2 mm, porque uma lâmina quebraria
+  let tip_x = flare_x - 7.6 mm
+  let tip_up = flare_z - sqrt(flare * flare - 7.6 mm * 7.6 mm)
+  let tip_low = front.dome_z + sqrt((front.dome + fit) * (front.dome + fit) - tip_x * tip_x)
+  sketch face on xz(-near_y) { outline = path([-tip_x, tip_low], arc([tip_x, tip_low], radius: front.dome + fit, way: cw), line([tip_x, tip_up]), arc([side_p[0], side_p[1]], radius: flare, way: cw), arc([crown_p[0], crown_p[1]], radius: cheek, way: ccw), arc([-crown_p[0], crown_p[1]], radius: crown, way: ccw), arc([-side_p[0], side_p[1]], radius: cheek, way: ccw), arc([-tip_x, tip_up], radius: flare, way: cw)) }
+  body = extrude(face, seam_y - near_y, down: true)
+  bevel = chamfer(edges(body.front, body.side(seg[2]) + body.side(seg[3]) + body.side(seg[4]) + body.side(seg[5]) + body.side(seg[6])), 3 mm)
+  soft = fillet(edges(bevel, body.side(seg[2]) + body.side(seg[3]) + body.side(seg[4]) + body.side(seg[5]) + body.side(seg[6])), 5 mm)
+  hollow = shell(open: body.back, wall: wall)
+
+  // Janela: a luz atravessa a própria parede, que ali é fina
+  // why: sem peça extra; o branco fino espalha a luz e não muda a cor da foto
+  let light_z = roof + 15.6 mm
+  sketch window_plan on xz(-(near_y + skin)) { window = rect(40 mm, 15 mm, center: [0, light_z], corner: 7.4 mm) }
+  window = cut(window_plan, depth: wall + 1 mm)
+  // Risco fino que desenha a janela por fora
+  sketch line_plan on xz(-near_y) { line = rect(46 mm, 21 mm, center: [0, light_z], corner: 10.4 mm) - rect(44.2 mm, 19.2 mm, center: [0, light_z], corner: 9.5 mm) }
+  line = cut(line_plan, depth: 0.5 mm)
+
+  // Quatro cantoneiras seguram a placa do LED; um pingo de cola quente em cada uma
+  param led_y = 18 mm in 16..21 mm "Frente da placa do LED"
+  let corner_at = [[led_w / 2 - 1 mm, light_z + 9.6 mm], [led_w / 2 - 1 mm, light_z - 9.6 mm], [1 mm - led_w / 2, light_z + 9.6 mm], [1 mm - led_w / 2, light_z - 9.6 mm]]
+  let edge_at = [[led_w / 2 + 1.2 mm, light_z + 9.6 mm], [led_w / 2 + 1.2 mm, light_z - 9.6 mm], [-led_w / 2 - 1.2 mm, light_z + 9.6 mm], [-led_w / 2 - 1.2 mm, light_z - 9.6 mm]]
+  sketch rest_plan on xz(-(near_y + wall - 0.3 mm)) { rests = repeat(rect(2.4 mm, 3.8 mm), at: corner_at) }
+  rests = extrude(rest_plan, led_y - near_y - wall + 0.3 mm, down: true)
+  sketch stop_plan on xz(-(near_y + wall - 0.3 mm)) { stops = repeat(rect(1.8 mm, 3.8 mm), at: edge_at) }
+  stops = extrude(stop_plan, led_y - near_y - wall + 2.8 mm, down: true)
+
+  // Torres dos dois parafusos da tampa
+  let lid_at = [[28.5 mm, roof + 11 mm], [-28.5 mm, roof + 11 mm]]
+  sketch post_plan on xz(-(near_y + wall - 0.3 mm)) { towers = repeat(circle(d: 7 mm), at: lid_at) }
+  towers = extrude(post_plan, seam_y - near_y - wall + 0.3 mm, down: true)
+  sketch pilot_plan on xz(-(seam_y - 13 mm)) { pilots = repeat(circle(d: 2.6 mm), at: lid_at) }
+  pilots = cut(pilot_plan, depth: 14 mm)
+
+  // Pé oval que entra no furo da câmera e guia os três pinos
+  sketch key_plan on xy(roof - 2.6 mm) { key = rect(13 mm, 7 mm, center: [0, back.flash_y], corner: 3.4 mm) }
+  key = extrude(key_plan, 6 mm)
+  sketch header_plan on xy(roof + 6 mm) { header = rect(8 mm, 2.9 mm, center: [0, back.flash_y]) }
+  header = cut(header_plan, depth: 7.8 mm)
+  sketch pin_plan on xy(roof) { pins = repeat(circle(d: 1.4 mm), at: row(from: [-2.54 mm, back.flash_y], to: [2.54 mm, back.flash_y], count: 3)) }
+  pins = cut(pin_plan, depth: 4 mm)
+  // Dois ímãs, colados por dentro; sobra uma pele fina embaixo
+  sketch magnet_plan on xy(roof + 5 mm) { magnets = repeat(circle(d: 10.4 mm), at: back.magnet_at) }
+  magnet_pockets = cut(magnet_plan, depth: 4.3 mm)
+
+  frame magnet_1 = place(origin: [-21 mm, 30 mm, roof + 0.75 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame magnet_2 = place(origin: [21 mm, 30 mm, roof + 0.75 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame led_seat = place(origin: [0, led_y, light_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame pin_seat = place(origin: [0, back.flash_y, roof - 1.75 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame here = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame dock = place(origin: [0, 0, roof], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.front, at: [0, roof + 14 mm])
+}

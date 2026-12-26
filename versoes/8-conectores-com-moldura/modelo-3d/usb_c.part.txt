@@ -1,0 +1,19 @@
+partdown 3
+part "Entrada USB-C 5 V" {
+  color "#1d4fa3"
+  bought
+  // rough: massa estimada
+  mass 2 g
+  designation "Placa USB-C fêmea com resistores de 5,1k, 14 x 14 mm"
+  // rough: placa de 14 x 14 mm; as mais largas não cabem na prateleira
+  sketch plan on xy(16.3 mm) { board = rect(13.6 mm, 14 mm, center: [94.6 mm, 34 mm]) }
+  board = extrude(plan, 1.6 mm)
+  sketch port_plan on yz(94.6 mm) { port = rect(8.9 mm, 3.2 mm, center: [34 mm, 19.5 mm], corner: 1.5 mm) }
+  port = extrude(port_plan, 7.4 mm)
+  // Boca oval com a lingueta dos contatos no meio
+  sketch mouth_plan on yz(102 mm) { mouth = rect(8.3 mm, 2.6 mm, center: [34 mm, 19.5 mm], corner: 1.25 mm) - rect(6.7 mm, 0.7 mm, center: [34 mm, 19.5 mm]) }
+  opening = cut(mouth_plan, depth: 5.5 mm)
+  color port "#c9ccd1"
+  color opening "#1b1b1d"
+  frame here = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

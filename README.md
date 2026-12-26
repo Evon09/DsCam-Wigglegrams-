@@ -2,9 +2,11 @@
 
 Câmera digital caseira de **5 lentes**, feita com um ESP32-S3 e com cara de portátil dos anos 2000. Ela tira cinco fotos de ângulos um pouco diferentes e junta tudo num GIF que balança, o *wigglegram*. A resolução é a mesma do Nintendo DSi: 640 × 480.
 
+**[Abrir o site da dsiCam](https://evon09.github.io/DsCam-Wigglegrams-/)** · [Modelo 3D](https://evon09.github.io/DsCam-Wigglegrams-/docs/modelo.html) · [Circuito](https://evon09.github.io/DsCam-Wigglegrams-/docs/camera.html) · [Tela](https://evon09.github.io/DsCam-Wigglegrams-/docs/interface.html) · [Versões](https://evon09.github.io/DsCam-Wigglegrams-/versoes/)
+
 <p align="center">
-  <img src="docs/img/camera-completa.png" width="46%" alt="dsiCam com o flash em cima e a impressora embaixo">
-  <img src="docs/img/tela.gif" width="46%" alt="Tela da câmera: menu, foto, GIF e impressão">
+  <a href="https://evon09.github.io/DsCam-Wigglegrams-/docs/modelo.html"><img src="docs/img/camera-completa.png" width="46%" alt="dsiCam com o flash em cima e a impressora embaixo. Clique para girar em 3D"></a>
+  <a href="https://evon09.github.io/DsCam-Wigglegrams-/docs/interface.html"><img src="docs/img/tela.gif" width="46%" alt="Tela da câmera: menu, foto, GIF e impressão. Clique para testar"></a>
 </p>
 
 > [!WARNING]
@@ -29,14 +31,15 @@ As peças da câmera somam **cerca de 38 €**, sem contar a tela, a impressora 
 
 | Quero... | Vá em |
 |---|---|
+| Girar a câmera em 3D e ver por dentro | [Modelo 3D](https://evon09.github.io/DsCam-Wigglegrams-/docs/modelo.html) |
 | Ver as peças, os pinos e os cuidados | [docs/projeto.md](docs/projeto.md) |
 | Montar passo a passo | [docs/montagem.md](docs/montagem.md) |
 | Imprimir a caixa | [3d](3d): mesas prontas em `.3mf` e peças soltas em [3d/stl](3d/stl) |
-| Clicar em cada fio do circuito | `docs/camera.html` |
-| Mexer na tela da câmera | `docs/interface.html` |
-| Ver os desenhos antigos | [versoes](versoes) |
+| Clicar em cada fio do circuito | [Circuito interativo](https://evon09.github.io/DsCam-Wigglegrams-/docs/camera.html) |
+| Mexer na tela da câmera | [Simulador da tela](https://evon09.github.io/DsCam-Wigglegrams-/docs/interface.html) |
+| Ver os desenhos antigos | [Galeria](https://evon09.github.io/DsCam-Wigglegrams-/versoes/), ou a pasta [versoes](versoes) |
 
-Os arquivos `.html` abrem no navegador: baixe tudo em **Code > Download ZIP** e dê dois cliques. Já os `.stl` dá para girar em 3D aqui mesmo no GitHub, é só clicar.
+O site também funciona sem internet: baixe tudo em **Code > Download ZIP** e dê dois cliques no `index.html`.
 
 ## A tela
 
@@ -69,12 +72,12 @@ Antes de ligar qualquer coisa:
 
 ## Como o desenho mudou
 
-| 1 a 4. Caixa quadrada | 5. Jardim zen | 6. Nuvem | 7. Seixo (atual) |
-|---|---|---|---|
-| ![Caixa quadrada](versoes/4-caixa-com-impressora-ttl/foto.png) | ![Jardim zen](versoes/5-jardim-zen/foto.png) | ![Nuvem](versoes/6-nuvem/foto.png) | ![Seixo](versoes/7-seixo-com-flash/foto.png) |
+| 1 a 4. Caixa quadrada | 5. Jardim zen | 6. Nuvem | 7. Seixo | 9. Molduras novas (atual) |
+|---|---|---|---|---|
+| ![Caixa quadrada](versoes/4-caixa-com-impressora-ttl/foto.png) | ![Jardim zen](versoes/5-jardim-zen/foto.png) | ![Nuvem](versoes/6-nuvem/foto.png) | ![Seixo](versoes/7-seixo-com-flash/foto.png) | ![Molduras no botão e nos conectores](versoes/9-botao-com-moldura/foto.png) |
 
 Todas as versões estão guardadas em [versoes](versoes), com os arquivos de impressão e o circuito de cada época.
 
 ---
 
-Projeto pessoal, feito com a ajuda do Claude. Não tem ligação com a Nintendo.
+Projeto pessoal, feito com a ajuda do Claude. Não tem ligação com a Nintendo. O visualizador 3D usa o [three.js](https://threejs.org), de licença MIT.
