@@ -32,6 +32,7 @@ As peças da câmera somam **cerca de 38 €**, sem contar a tela, a impressora 
 | Quero... | Vá em |
 |---|---|
 | Girar a câmera em 3D e ver por dentro | [Modelo 3D](https://evon09.github.io/DsCam-Wigglegrams-/docs/modelo.html) |
+| Pegar a câmera com a mão, no óculos VR | [Modelo 3D](https://evon09.github.io/DsCam-Wigglegrams-/docs/modelo.html), veja [como usar](#no-óculos-vr) |
 | Ver as peças, os pinos e os cuidados | [docs/projeto.md](docs/projeto.md) |
 | Montar passo a passo | [docs/montagem.md](docs/montagem.md) |
 | Imprimir a caixa | [3d](3d): mesas prontas em `.3mf` e peças soltas em [3d/stl](3d/stl) |
@@ -39,7 +40,23 @@ As peças da câmera somam **cerca de 38 €**, sem contar a tela, a impressora 
 | Mexer na tela da câmera | [Simulador da tela](https://evon09.github.io/DsCam-Wigglegrams-/docs/interface.html) |
 | Ver os desenhos antigos | [Galeria](https://evon09.github.io/DsCam-Wigglegrams-/versoes/), ou a pasta [versoes](versoes) |
 
-O site também funciona sem internet: baixe tudo em **Code > Download ZIP** e dê dois cliques no `index.html`.
+O site também funciona sem internet: baixe tudo em **Code > Download ZIP** e dê dois cliques no `index.html`. Só o modo VR precisa do endereço da internet.
+
+## No óculos VR
+
+Abra o [Modelo 3D](https://evon09.github.io/DsCam-Wigglegrams-/docs/modelo.html) no navegador do próprio óculos e toque em **Entrar em VR**, ou em **Pôr na minha sala** para ver a câmera em cima da sua mesa. Ela aparece em tamanho real.
+
+| Gesto | Com as mãos | Com os controles |
+|---|---|---|
+| Pegar a câmera | Junte o polegar e o indicador | Gatilho |
+| Separar as peças | Pegue com as duas mãos e puxe | Igual, ou alavanca para cima |
+| Pegar uma peça solta | Junte os dedos nela | Gatilho |
+| Mover tudo com as peças separadas | Junte os dedos no vazio | Botão lateral |
+| Devolver uma peça | Solte perto do lugar dela | Igual |
+
+No painel dá para tirar o flash e a impressora, ver por dentro, mostrar as medidas e trocar o puxão das duas mãos para mudar o tamanho.
+
+O modo VR foi testado só num óculos simulado.
 
 ## A tela
 

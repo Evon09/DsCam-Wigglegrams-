@@ -28,7 +28,7 @@ select{width:100%;margin-top:6px}
 button[aria-pressed=true]{background:#b5dc3a;border-color:#b5dc3a;color:#22380a}button[hidden]{display:none}
 input[type=range]{width:100%;height:36px;accent-color:#7fae14;margin:0}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-p{margin:0}.n{color:var(--soft);font-size:15px}
+p{margin:0}.b+.n{margin-top:8px}.n{color:var(--soft);font-size:15px}
 aside a{color:inherit;font-weight:700}
 @media(max-width:820px){html,body{height:auto}main{grid-template-columns:minmax(0,1fr)}#palco{height:62vh;min-height:340px}}
 </style>
@@ -40,6 +40,7 @@ aside a{color:inherit;font-weight:700}
 <aside>
 <h1>dsiCam em 3D</h1>
 <label>Versão<select id="v"></select></label>
+<div id="oculos"><span class="t">No óculos VR</span><div class="b"><button id="vr" hidden>Entrar em VR</button><button id="sala" hidden>Pôr na minha sala</button></div><p class="n" id="vrtxt">Abra esta página no navegador do óculos para pegar a câmera com a mão, em tamanho real.</p></div>
 <div><span class="t">Ver de</span><div class="b" id="vistas"></div></div>
 <div><span class="t">Mostrar</span><div class="b"><button id="flash" aria-pressed="true">Flash</button><button id="impressora" aria-pressed="true">Impressora</button><button id="dentro" aria-pressed="false">Por dentro</button></div></div>
 <label>Separar as peças<input type="range" id="separar" min="0" max="1" step="0.01" value="0"></label>
@@ -49,6 +50,7 @@ aside a{color:inherit;font-weight:700}
 </main>
 <script src="lib/three.min.js"></script>
 <script src="ver3d.js"></script>
+<script src="vr3d.js"></script>
 <script>
 const V = [['1-caixa-quadrada', 'Caixa quadrada'], ['2-caixa-com-as-pecas-das-fotos', 'Com as peças reais'], ['3-caixa-com-cabo-jumper', 'Com cabo jumper'], ['4-caixa-com-impressora-ttl', 'Com a impressora TTL'], ['5-jardim-zen', 'Jardim zen'], ['6-nuvem', 'Nuvem'], ['7-seixo-com-flash', 'Seixo com flash'], ['8-conectores-com-moldura', 'Conectores com moldura'], ['9-botao-com-moldura', 'Botão com moldura']];
 const $ = i => document.getElementById(i), palco = $('palco'), nome = $('nome');
@@ -72,7 +74,19 @@ $('v').onchange = () => { history.replaceState(null, '', '?v=' + $('v').value); 
 for (const [t, d] of [['Frente', [-0.62, -1, 0.42]], ['Costas', [0.5, 1, 0.3]], ['Cima', [0, -0.35, 1]], ['Baixo', [0, -0.35, -1]]]) { const b = $('vistas').appendChild(document.createElement('button')); b.textContent = t; b.onclick = () => cena?.vista(d); }
 for (const i of ['flash', 'impressora', 'dentro']) $(i).onclick = () => { const s = $(i).getAttribute('aria-pressed') !== 'true'; $(i).setAttribute('aria-pressed', s); cena?.muda({ [i]: s }); };
 $('separar').oninput = () => cena?.muda({ separar: +$('separar').value });
-abre();
+/* Óculos: os botões só aparecem onde o navegador tem VR */
+async function oculos() {
+  const s = await vr3d.suporte(); $('vr').hidden = !s.vr; $('sala').hidden = !s.sala;
+  if (s.vr || s.sala) $('vrtxt').textContent = 'A câmera aparece em tamanho real. Pegue com uma mão e puxe com as duas para separar as peças.';
+}
+for (const i of ['vr', 'sala']) $(i).onclick = async () => {
+  if (!cena?.pecas().length) return;
+  $(i).disabled = true;
+  try { window.oculosAberto = await vr3d.entra(i, cena, { aoSair: () => { $(i).disabled = false; } }); }
+  catch (e) { console.error(e); $(i).disabled = false; $('vrtxt').textContent = 'Não consegui abrir o modo VR. Veja se o óculos está ligado e tente de novo.'; }
+};
+navigator.xr?.addEventListener?.('devicechange', oculos);
+abre(); oculos();
 </script>
 </body>
 </html>

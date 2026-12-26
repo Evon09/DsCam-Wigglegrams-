@@ -142,6 +142,7 @@ window.ver3d = function (el, op = {}) {
     muda(o) { const junto = 'flash' in o || 'impressora' in o; Object.assign(est, o); aplica(); if (junto || 'separar' in o) enquadra(); },
     esconde() { if (escolhido) { est.some.add(escolhido.id); escolhe(null); } },
     mostra() { est.some.clear(); escolhe(null); }, escondidas: () => est.some.size,
+    estado: () => ({ ...est, some: new Set(est.some) }), corpos: () => corpos,
     pecas: () => corpos.map(c => ({ id: c.id, nome: c.nome, g: c.gr }))
   };
 };
