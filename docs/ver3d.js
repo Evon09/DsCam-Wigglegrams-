@@ -1,7 +1,7 @@
 /* Visualizador 3D da dsiCam, com three.js. Abre também sem internet e com dois cliques no arquivo.
    Os modelos ficam em modelos/vN.js: cada malha guarda pontos e triângulos como diferenças de um número para o outro. */
 (() => {
-const T = window.THREE, base = document.currentScript.src.replace(/[^/]*$/, ''), prontos = {}, espera = {};
+const T = window.THREE, tr = window.tr ?? (s => s), base = document.currentScript.src.replace(/[^/]*$/, ''), prontos = {}, espera = {};
 window.dsiModelo = m => { prontos[m.v] = m; };
 const carrega = v => prontos[v] ? Promise.resolve(prontos[v]) : espera[v] ??= new Promise((ok, erro) => {
   const s = document.createElement('script');
@@ -92,7 +92,7 @@ window.ver3d = function (el, op = {}) {
     raiz = new T.Group(); corpos = []; escolhido = null; est.some.clear();
     const ms = m.malhas.map(x => malha(x, m.k));
     for (const b of m.corpos) {
-      const g = new T.Group(), c = { id: b.id, nome: b.n, gr: grupo(b.id), casca: CASCA.test(b.id), g };
+      const g = new T.Group(), c = { id: b.id, nome: tr(b.n), gr: grupo(b.id), casca: CASCA.test(b.id), g };
       for (const [i, cor, mt] of b.f) {
         const M = new T.Matrix4().fromArray(mt); M.elements[12] = mt[12] * m.k + m.o[0]; M.elements[13] = mt[13] * m.k + m.o[1]; M.elements[14] = mt[14] * m.k + m.o[2];
         const s = new T.Mesh(ms[i].cheia.clone().applyMatrix4(M), new T.MeshStandardMaterial({ color: cor, roughness: 0.5, metalness: 0, side: T.DoubleSide }));
@@ -107,7 +107,7 @@ window.ver3d = function (el, op = {}) {
       const d = new T.Box3().setFromObject(c.g).getCenter(new T.Vector3()).sub(o);
       c.foge = new T.Vector3(d.x * 0.15, d.y * 4.2, d.z * 0.25 + (c.gr === 'flash' ? 45 : c.gr === 'impressora' ? -60 : 0));
     }
-    cena.add(raiz); tela.setAttribute('aria-label', `Modelo 3D da dsiCam, versão ${v}. Arraste para girar.`);
+    cena.add(raiz); tela.setAttribute('aria-label', tr(`Modelo 3D da dsiCam, versão ${v}. Arraste para girar.`));
     aplica(); enquadra(); op.aoEscolher?.(null);
     return { flash: corpos.some(c => c.gr === 'flash'), impressora: corpos.some(c => c.gr === 'impressora') };
   }

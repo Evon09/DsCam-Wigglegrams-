@@ -1,3 +1,5 @@
+[English](parts-and-wiring.md) · **Português**
+
 # Câmera estilo DSi com wigglegram
 
 Um ESP32-S3, cinco câmeras VGA (640×480, como o DSi), tela, encoder, botão de foto e dois módulos opcionais: flash em cima e impressora térmica embaixo. As câmeras tiram a foto uma depois da outra.

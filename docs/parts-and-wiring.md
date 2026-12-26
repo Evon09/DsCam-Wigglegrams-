@@ -1,0 +1,137 @@
+**English** · [Português](projeto.md)
+
+# DSi-style camera with wigglegrams
+
+One ESP32-S3, five VGA cameras (640 × 480, like the DSi), a screen, an encoder, a shutter button and two optional modules: a flash on top and a thermal printer below. The cameras take their photos one after another.
+
+It has not been built or tested yet.
+
+**Interactive page:** open the [circuit](https://evon09.github.io/DsCam-Wigglegrams-/docs/camera.html?lang=en). It has the boards to scale, every wire clickable, the parts list and the step-by-step build.
+
+**Camera screen:** [try it here](https://evon09.github.io/DsCam-Wigglegrams-/docs/interface.html?lang=en): menu, camera, album and printing. The drawing code is in [tela.js](tela.js), at 160 × 128 pixels, using only simple shapes. The ESP32 firmware is not written yet.
+
+## Parts
+
+| Part | Qty | Approx. € |
+|---|---|---|
+| OV7670 **without FIFO**, 18 pins (5 and one spare) | 6 | 12 |
+| ESP32-S3 **N16R8**, 44-pin board | 1 | 12 |
+| MCP23017, DIP-28 | 1 | 2 |
+| KY-040 encoder | 1 | 2 |
+| Button, resistors, 1N5817 diode, 1000 µF and 100 nF capacitors, connectors, jumper cables, perfboard | | 7 |
+| Flash, optional: 5 V, 3 W white LED module with 3 pins, 4 magnets of 10 × 3 mm | | 3 |
+| 1.8" ST7735 TFT screen (128 × 160) with SD card reader | already had it | 0 |
+| **Total** | | **38** |
+
+Not included: QR701 TTL 58 mm thermal printer (about €24), 57 × 30 mm thermal paper and a 5 V / 3 A power bank. Only the camera price (€2) is real, the others are estimates.
+
+## 3D-printed case
+
+The style is technozen, like an early-2000s handheld. The body is a smooth pebble made of a few large curves. The front is white and the back is see-through blue plastic that shows the board.
+
+The modules continue those curves:
+
+- **Flash:** two flaps lie on the curve of the top. Four magnets hold it and an oval key lines it up. The light goes through a thin window in the white wall itself.
+- **Printer:** its top follows the curve of the camera's bottom, and the ends rise to hug the corners.
+
+The openings have their own trims:
+
+- **Card, USB-C and flash:** each has an oval white trim, printed separately and glued on from outside. The card one is a closed well with the slot at the bottom, so you don't see inside the camera.
+- **Shutter button:** a slanted white ring that follows the curve of the top. Glue the ring before fitting the button.
+- **Printer cables:** two chamfered oval openings under the camera, one per connector.
+- Try the trims with the real parts before gluing: the position of the card reader and the size of the USB-C board are estimates.
+
+Each part uses a single color, for printers without multicolor. None needs supports.
+
+| Plate | Filament | Parts |
+|---|---|---|
+| 1 | glossy white | camera front, lens panel, printer module and card trim |
+| 2 | glossy white | flash, dial, thumbwheel, clips, and trims for the button, USB-C and flash |
+| 3 | transparent aqua | camera back and module cover |
+| 4 | transparent aqua | lens ring, printer bezel and flash cover |
+| 5 | lime green | shutter button |
+
+If you skip the flash or the printer, print only the parts you want, one by one, from [3d/stl](../3d/stl). File names are in Portuguese.
+
+- Transparent parts: 100% infill, 0.28 mm layers, slow and about 10 °C hotter. They come out translucent, not like glass. Test with a 2.4 mm square first.
+- If light leaks in sideways in your photos, print the lens ring in white.
+- Printing the front on clean glass makes the white glossier.
+
+The Ender 3 files are in [../3d](../3d). To spin the camera and look inside, open the [3D model](https://evon09.github.io/DsCam-Wigglegrams-/docs/modelo.html?lang=en). The step-by-step build is in [assembly.md](assembly.md), and the model files are in [versoes/9-botao-com-moldura/modelo-3d](../versoes/9-botao-com-moldura/modelo-3d). Measure your parts before printing.
+
+## Wiring
+
+![Wiring](wiring.svg)
+
+| Cameras (shared wires) | GPIO | Screen and card | GPIO | Other | GPIO |
+|---|---|---|---|---|---|
+| D0, D1, D2, D3 | 4, 5, 6, 7 | SCK and SD_SCK | 12 | Encoder CLK | 47 |
+| D4, D5, D6, D7 | 15, 16, 17, 18 | SDA and SD_MOSI | 11 | Encoder DT | 21 |
+| XCLK | 1 | SD_MISO | 13 | Printer RXD | 8 |
+| PCLK | 2 | CS | 10 | Printer TXD | 3 |
+| VSYNC, HREF | 42, 41 | A0 (this is DC) | 14 | | |
+| SDA, SCL | 40, 39 | SD_CS | 9 | | |
+
+On the screen, VCC and LED go to 3V3, and RESET goes to pin 1 of the MCP23017. **The screen's SDA pin is SPI data (GPIO11), not the cameras' SDA (GPIO40).**
+
+The MCP23017 handles everything slow: it turns each camera on and off (pins 21 to 25, CAM1 to CAM5), reads the shutter button and the encoder press, resets the screen and lights the flash (pin 4). It uses the same SDA and SCL wires as the cameras.
+
+## Printer connectors
+
+| J1, data (3 pins, jumper cable) | J2, power (2-pin JST-XH) |
+|---|---|
+| 1: printer TXD | 1: VH, 5 V |
+| 2: printer RXD | 2: GND |
+| 3: GND | |
+
+**Printer: QR701, TTL version** (GOOJPRT QR701 TTL or JP-QR701-TTL), 5 to 9 V. The panel is 111 × 65 mm, which is the size used in the case.
+
+- **Don't buy the RS232 version.** Its signal can reach about 12 V and will kill the ESP. The two look identical.
+- **Measure before connecting it to the ESP:** with the printer alone on 5 V, the idle TXD should read close to 3.3 V against GND. If it reads 5 V or negative, don't connect it.
+- **Its cable has 5 wires**, usually GND, RX, TX, DTR and VH. Check the label. TX, RX and GND go through 3 jumpers to J1. VH and GND go to the J2 cable. DTR stays loose and insulated.
+- **J1 uses 3 male-female jumper cables.** The female end goes on the camera pins and the male end is spliced to the printer cable. Jumpers can go in either way round: the arrow on the case marks pin 1.
+- **J2 uses a JST connector and AWG 22 wire**, because jumper cable is too thin for the printer's current.
+- **Paper:** 57 × 30 mm thermal roll. 57 × 35 also fits according to the datasheet. 57 × 40 doesn't, because the limit is 39 mm.
+- The printer's power comes straight from the USB input, through thick wire. **Never from the ESP's 5V pin.**
+
+## Flash (optional)
+
+| J3, on top of the camera (3 pins, jumper cable) | Comes from |
+|---|---|
+| 1: S, signal | MCP23017 pin 4, with 4.7 kΩ to GND |
+| 2: 5 V, in the middle | USB input |
+| 3: GND | USB input |
+
+- **Part:** 3 W, 5 V white LED module with 3 pins (S, + and G) and a board of about 30 × 23 mm. Measure it before printing, because the size varies from 27 to 35 mm.
+- The 4.7 kΩ resistor keeps the flash off while the camera starts.
+- **Light it only during the photo, 5 seconds at most.** The LED gets hot and PLA softens.
+- **Don't light it while printing.** Both together can trip the power bank.
+- It is a close-range light, around 1 meter. That is an estimate: it has not been tested yet.
+- Magnets: in each part, one with north facing up and the other with south, so the flash only fits the right way round. Check the position before gluing.
+- A xenon flash won't work: the OV7670 reads the image line by line, and xenon uses high voltage.
+
+## Watch out for
+
+- Put the ESP in the middle, behind CAM3. That way no camera wire goes much over 10 cm, even with all five side by side. Start with XCLK at 10 MHz.
+- The encoder goes on 3.3 V, not 5 V.
+- The 4.7 kΩ resistor on each PWDN makes the cameras start switched off. Without it, all five turn on together and fight over the wires.
+- Buy all the cameras from the same seller, so their colors match.
+
+## Build order
+
+1. **One camera, screen, encoder and button.** It already takes photos, saves to the card and does overlay.
+2. **Second camera.** Tests the switching. The datasheet guarantees that data and clock are released when a camera is off, but it is not clear about VSYNC and HREF. This is also where you measure the time between photos (I expect 0.7 to 1.5 s for all five).
+3. **The other three cameras and the GIF.**
+4. **Printer.**
+5. **Flash**, if you want it.
+6. **3D-printed case.** Each module is about 35 × 34 mm, so the five take up about 18 cm, with 14 cm between the outermost lenses.
+
+## Sources
+
+- [OV7670 datasheet](https://www.fdi.ucm.es/profesor/mendias/das/docs/OV7670_2006.pdf)
+- [Module dimensions](https://botland.com.pl/en/camera-to-arduino-and-raspberry-pi/4935-camera-module-ov7670-b-03mpx-640x480px-30fps-waveshare-9828.html)
+- [JP-QR701-TTL specs](https://rdiot.tistory.com/147)
+- [CSN-A2 manual](https://cdn-shop.adafruit.com/datasheets/CSN-A2%20User%20Manual.pdf)
+- [3 W LED module, size and current](https://wiltronics.com.au/product/9245/arduino-compatible-high-power-white-led-module)
+- [Another 3 W LED module, with the signal explained](https://www.bitsandparts.nl/en/led-board-high-power-white-5v-3w-p1091600)
+- The first version, bigger and more expensive, is in [antigo/hardware.md](antigo/hardware.md), in Portuguese

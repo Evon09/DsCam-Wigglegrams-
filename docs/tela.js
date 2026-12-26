@@ -4,6 +4,7 @@
    Uso: const ui = Tela(canvas, {on: {luz, papel, muda}}); ui.liga(); ui.gira(1); ui.foto(); ui.volta(); */
 (function () {
 const W = 160, H = 128, mod = (a, n) => ((a % n) + n) % n, lerp = (a, b, t) => a + (b - a) * t;
+const L = s => window.tr ? window.tr(s) : s; /* idioma do site; sem ele, fica em português */
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* ---------- cores ---------- */
@@ -43,8 +44,8 @@ function pen(ctx) {
     disc(cx, cy, r, c) { g.oval(cx, cy, r, r, c); },
     oval(cx, cy, rx, ry, c) { for (let y = Math.ceil(cy - ry); y < cy + ry; y++) { const t = (y + .5 - cy) / ry; if (t * t >= 1) continue; const s = rx * Math.sqrt(1 - t * t), a = Math.round(cx - s), b = Math.round(cx + s); if (b > a) g.rect(a, y, b - a, 1, c); } },
     ring(cx, cy, rx, ry, w, c) { for (let y = Math.floor(cy - ry); y <= cy + ry; y++) { const t = (y + .5 - cy) / ry; if (t * t >= 1) continue; const o = rx * Math.sqrt(1 - t * t), u = (y + .5 - cy) / (ry - w), i = u * u < 1 ? (rx - w) * Math.sqrt(1 - u * u) : 0, a = Math.round(cx - o), b = Math.round(cx + o), p = Math.round(cx - i), z = Math.round(cx + i); if (p >= z) g.rect(a, y, b - a, 1, c); else { g.rect(a, y, Math.max(1, p - a), 1, c); g.rect(Math.min(z, b - 1), y, Math.max(1, b - z), 1, c); } } },
-    len: s => glyphs(s).reduce((n, e) => n + adv(e), -1),
-    txt(s, x, y, c, al = 0, k = 1) { x = Math.round(x - g.len(s) * k * al); y = Math.round(y); const put = (rows, X, Y) => rows.forEach((r, j) => { for (let i = 0; i < r.length; i++) if (r[i] === '#') g.rect(X + i * k, Y + j * k, k, k, c); }); for (const e of glyphs(s)) { if (e.g) { const low = e.g.off === 2, rows = e.a && e.c === 'i' ? ['.', '.', '#', '#', '#', '#', '#'] : e.g.r; put(rows, x, y + e.g.off * k); const w = e.g.r[0].length; if (e.a === '\u0327') put(['.#', '#.'], x + k * (w - 2), y + 7 * k); else if (e.a) { const a = ACC[e.a]; put(a, x + Math.round((w - a[0].length) / 2) * k, y + (low || e.c === 'i' ? -1 : -3) * k); } } x += adv(e) * k; } }
+    len: s => glyphs(L(s)).reduce((n, e) => n + adv(e), -1),
+    txt(s, x, y, c, al = 0, k = 1) { x = Math.round(x - g.len(s) * k * al); y = Math.round(y); const put = (rows, X, Y) => rows.forEach((r, j) => { for (let i = 0; i < r.length; i++) if (r[i] === '#') g.rect(X + i * k, Y + j * k, k, k, c); }); for (const e of glyphs(L(s))) { if (e.g) { const low = e.g.off === 2, rows = e.a && e.c === 'i' ? ['.', '.', '#', '#', '#', '#', '#'] : e.g.r; put(rows, x, y + e.g.off * k); const w = e.g.r[0].length; if (e.a === '\u0327') put(['.#', '#.'], x + k * (w - 2), y + 7 * k); else if (e.a) { const a = ACC[e.a]; put(a, x + Math.round((w - a[0].length) / 2) * k, y + (low || e.c === 'i' ? -1 : -3) * k); } } x += adv(e) * k; } }
   };
   return g;
 }

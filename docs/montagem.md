@@ -1,9 +1,11 @@
+[English](assembly.md) · **Português**
+
 # Montagem
 
 > [!WARNING]
 > Este projeto ainda não foi montado nem testado. Siga com calma, confira cada medida e peça para alguém que entende de eletrônica olhar o circuito antes de ligar.
 
-As mesmas ligações aparecem fio a fio em [no circuito interativo](https://evon09.github.io/DsCam-Wigglegrams-/docs/camera.html). Para ver onde cada peça fica, use o [modelo 3D](https://evon09.github.io/DsCam-Wigglegrams-/docs/modelo.html).
+As mesmas ligações aparecem fio a fio [no circuito interativo](https://evon09.github.io/DsCam-Wigglegrams-/docs/camera.html). Para ver onde cada peça fica, use o [modelo 3D](https://evon09.github.io/DsCam-Wigglegrams-/docs/modelo.html).
 
 ## O que comprar
 

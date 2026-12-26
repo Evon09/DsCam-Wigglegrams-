@@ -1,14 +1,18 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>dsiCam, câmera caseira de 5 lentes</title>
-<meta name="description" content="Câmera digital caseira de 5 lentes com ESP32-S3. Gire o modelo em 3D, veja o circuito e teste a tela.">
-<meta property="og:title" content="dsiCam, câmera caseira de 5 lentes">
-<meta property="og:image" content="https://evon09.github.io/DsCam-Wigglegrams-/docs/img/camera-completa.png">
+<title>dsiCam, a homemade 5-lens camera</title>
+<meta name="description" content="A homemade 5-lens camera for wobbling 3D GIFs, built around an ESP32-S3. Spin it in 3D, hold it in VR, click through the circuit and try the screen.">
+<meta property="og:title" content="dsiCam, a homemade 5-lens camera">
+<meta property="og:description" content="A homemade 5-lens camera for wobbling 3D GIFs, built around an ESP32-S3. Spin it in 3D, hold it in VR, click through the circuit and try the screen.">
+<meta property="og:image" content="https://evon09.github.io/DsCam-Wigglegrams-/docs/img/social.png">
+<meta property="og:url" content="https://evon09.github.io/DsCam-Wigglegrams-/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap">
 <link rel="stylesheet" href="docs/site.css">
+<script src="docs/i18n.js"></script>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1a1f);--ink:light-dark(#173540,#e6f5f9);--soft:light-dark(#46656f,#a3c2cb);--pool:light-dark(#a9e2f0,#12414f);--line:light-dark(#c6e0e8,#27454f)}
 *{box-sizing:border-box;min-width:0}
@@ -40,31 +44,31 @@ main{padding-block:clamp(36px,5vw,64px)}
 </style>
 </head>
 <body>
-<nav class="site" aria-label="Páginas da dsiCam"><div><a href="index.html" aria-current="page">dsiCam</a><a href="docs/modelo.html">Modelo 3D</a><a href="docs/camera.html">Circuito</a><a href="docs/interface.html">Tela</a><a href="versoes/index.html">Versões</a><a href="https://github.com/Evon09/DsCam-Wigglegrams-">GitHub</a></div></nav>
+<nav class="site" aria-label="dsiCam pages"><div><a href="index.html" aria-current="page">dsiCam</a><a href="docs/modelo.html">3D model</a><a href="docs/camera.html">Circuit</a><a href="docs/interface.html">Screen</a><a href="versoes/index.html">Versions</a><a href="https://github.com/Evon09/DsCam-Wigglegrams-">GitHub</a></div></nav>
 <header class="hero"><div class="in">
 <div><h1>dsiCam</h1>
-<p>Uma câmera caseira de 5 lentes, com jeito de portátil dos anos 2000. Ela tira cinco fotos quase ao mesmo tempo e junta tudo num GIF que balança.</p>
-<div class="bt"><a class="v" href="docs/modelo.html">Ver em 3D ou VR</a><a href="docs/interface.html">Testar a tela</a></div></div>
+<p>A homemade 5-lens camera that looks like an early-2000s handheld. It takes five photos almost at once and turns them into a wobbling GIF.</p>
+<div class="bt"><a class="v" href="docs/modelo.html">See it in 3D or VR</a><a href="docs/interface.html">Try the screen</a></div></div>
 <div id="m"></div>
 </div></header>
 <main class="in">
 <div class="g">
-<a href="docs/camera.html"><img class="sv" src="docs/ligacoes.svg" alt="Esquema das ligações da câmera" loading="lazy"><h3>Circuito</h3><p>Clique em cada fio e pino, com a lista de peças e os preços.</p></a>
-<a href="docs/interface.html"><img class="px" src="docs/img/tela.gif" alt="Menus da câmera numa tela pequena" loading="lazy"><h3>Tela</h3><p>Gire o dial e aperte o botão, como na câmera de verdade.</p></a>
-<a href="versoes/index.html"><img src="versoes/6-nuvem/foto.png" alt="Versão antiga da câmera, com contorno de nuvem" loading="lazy"><h3>Versões</h3><p>Todos os desenhos, do primeiro ao atual, também em 3D.</p></a>
+<a href="docs/camera.html"><img class="sv" src="docs/wiring.svg" data-pt="docs/ligacoes.svg" alt="Wiring diagram of the camera" loading="lazy"><h3>Circuit</h3><p>Click every wire and pin, with the parts list and prices.</p></a>
+<a href="docs/interface.html"><img class="px" src="docs/img/screen.gif" data-pt="docs/img/tela.gif" alt="Camera menus on a small screen" loading="lazy"><h3>Screen</h3><p>Turn the dial and press the button, just like on the real camera.</p></a>
+<a href="versoes/index.html"><img src="versoes/6-nuvem/foto.png" alt="Older version of the camera, with a cloud outline" loading="lazy"><h3>Versions</h3><p>Every design, from the first to the current one, also in 3D.</p></a>
 </div>
-<section class="mais"><h2>Para montar a sua</h2>
+<section class="mais"><h2>Build your own</h2>
 <ul>
-<li><a href="https://github.com/Evon09/DsCam-Wigglegrams-/blob/main/docs/projeto.md">Peças e ligações</a><p>O que comprar, os pinos e os cuidados.</p></li>
-<li><a href="https://github.com/Evon09/DsCam-Wigglegrams-/blob/main/docs/montagem.md">Passo a passo</a><p>Da primeira solda até a caixa fechada.</p></li>
-<li><a href="https://github.com/Evon09/DsCam-Wigglegrams-/tree/main/3d">Arquivos para imprimir</a><p>Mesas prontas para a Ender 3 e peças soltas.</p></li>
+<li><a href="https://github.com/Evon09/DsCam-Wigglegrams-/blob/main/docs/parts-and-wiring.md" data-pt="https://github.com/Evon09/DsCam-Wigglegrams-/blob/main/docs/projeto.md">Parts and wiring</a><p>What to buy, the pins and what to watch out for.</p></li>
+<li><a href="https://github.com/Evon09/DsCam-Wigglegrams-/blob/main/docs/assembly.md" data-pt="https://github.com/Evon09/DsCam-Wigglegrams-/blob/main/docs/montagem.md">Step by step</a><p>From the first solder joint to the closed case.</p></li>
+<li><a href="https://github.com/Evon09/DsCam-Wigglegrams-/tree/main/3d">Print files</a><p>Ready-made plates for the Ender 3 and single parts.</p></li>
 </ul>
-<p class="av"><strong>Projeto em andamento.</strong> Nada foi impresso nem montado ainda, e o programa do ESP32 não foi escrito.</p></section>
+<p class="av"><strong>Work in progress.</strong> Nothing has been printed or built yet, and the ESP32 firmware is not written.</p></section>
 </main>
 <script src="docs/lib/three.min.js"></script>
 <script src="docs/ver3d.js"></script>
 <script>
-const foto = () => { document.getElementById('m').innerHTML = '<img src="docs/img/camera-completa.png" alt="dsiCam com o flash em cima e a impressora embaixo">'; };
+const foto = () => { document.getElementById('m').innerHTML = '<img src="docs/img/camera-completa.png" alt="dsiCam with the flash on top and the printer below">'; };
 try { ver3d(document.getElementById('m'), { zoom: false }).abre(9).catch(foto); } catch { foto(); }
 </script>
 </body>

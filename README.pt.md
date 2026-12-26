@@ -1,0 +1,119 @@
+<p align="right"><a href="README.md">English</a> · <b>Português</b></p>
+
+<h1 align="center">dsiCam</h1>
+
+<p align="center">Uma câmera caseira de <b>5 lentes</b> que faz GIFs 3D que balançam.<br>Feita com um ESP32-S3 e com cara de portátil dos anos 2000.</p>
+
+<p align="center">
+  <a href="https://evon09.github.io/DsCam-Wigglegrams-/?lang=pt"><b>Site</b></a> ·
+  <a href="https://evon09.github.io/DsCam-Wigglegrams-/docs/modelo.html?lang=pt"><b>Modelo 3D e VR</b></a> ·
+  <a href="https://evon09.github.io/DsCam-Wigglegrams-/docs/camera.html?lang=pt"><b>Circuito interativo</b></a> ·
+  <a href="https://evon09.github.io/DsCam-Wigglegrams-/docs/interface.html?lang=pt"><b>Testar a tela</b></a>
+</p>
+
+<p align="center">
+  <a href="https://evon09.github.io/DsCam-Wigglegrams-/docs/modelo.html?lang=pt"><img src="docs/img/explode.gif" width="800" alt="A câmera gira enquanto as peças se separam e voltam para o lugar. Clique para abrir em 3D"></a>
+</p>
+
+Cinco câmeras OV7670 baratas ficam lado a lado e disparam uma depois da outra. Cada uma vê a cena de um ângulo um pouco diferente, então as cinco fotos em sequência fazem a imagem balançar em 3D: é o *wigglegram*. A resolução é a mesma do Nintendo DSi, 640 × 480.
+
+> [!WARNING]
+> **Projeto em andamento.** A caixa, o circuito e a tela já estão desenhados, mas nada foi impresso nem montado, e o programa do ESP32 ainda não foi escrito. [Ajuda é bem-vinda](#procura-se-ajuda).
+
+## O que ela tem
+
+- **5 câmeras OV7670** de uns 2 € cada
+- **Três modos:** wigglegram, foto normal e sobreposição, que mostra a foto anterior por cima para alinhar a próxima
+- **Tela de 1,8"** com cartão SD, um dial e um botão de foto
+- **Dois módulos opcionais:** flash em cima e impressora térmica embaixo
+- **Caixa impressa em 3D** numa Ender 3, sem suporte e com uma cor por peça
+- **Energia por USB-C**, com power bank por fora
+
+As peças da câmera somam **cerca de 38 €**, sem contar a tela, a impressora (uns 24 €) e o power bank. Quase todos os preços são estimativas.
+
+| Completa | Só a câmera | Por dentro | Costas |
+|---|---|---|---|
+| ![Câmera com flash e impressora](docs/img/camera-completa.png) | ![Câmera sem os módulos](docs/img/so-a-camera.png) | ![As cinco câmeras na placa](docs/img/por-dentro.png) | ![Tela e dial](docs/img/costas.png) |
+
+## A tela
+
+<p align="center"><a href="https://evon09.github.io/DsCam-Wigglegrams-/docs/interface.html?lang=pt"><img src="docs/img/tela.gif" width="480" alt="Menu da câmera, foto, GIF pronto, álbum e impressão. Clique para testar"></a></p>
+
+São 160 × 128 pontos, com o jeito dos menus do DSi e do DS, em dois temas: Jardim e Vapor. Dá para [testar no navegador](https://evon09.github.io/DsCam-Wigglegrams-/docs/interface.html?lang=pt).
+
+<details>
+<summary>Ver todas as telas</summary>
+
+![Telas da câmera nos dois temas](docs/img/telas.png)
+
+</details>
+
+## No óculos VR
+
+Abra o [Modelo 3D](https://evon09.github.io/DsCam-Wigglegrams-/docs/modelo.html?lang=pt) no navegador do próprio óculos e toque em **Entrar em VR**, ou em **Pôr na minha sala** para ver a câmera em cima da sua mesa. Ela aparece em tamanho real, e dá para desmontar com as mãos.
+
+| Gesto | Com as mãos | Com os controles |
+|---|---|---|
+| Pegar a câmera | Junte o polegar e o indicador | Gatilho |
+| Separar as peças | Pegue com as duas mãos e puxe | Igual, ou alavanca para cima |
+| Pegar uma peça solta | Junte os dedos nela | Gatilho |
+| Mover tudo com as peças separadas | Junte os dedos no vazio | Botão lateral |
+| Devolver uma peça | Solte perto do lugar dela | Igual |
+
+No painel dá para tirar o flash e a impressora, ver por dentro, mostrar as medidas e trocar o puxão das duas mãos para mudar o tamanho. O modo VR só foi testado num óculos simulado até agora.
+
+## O circuito
+
+As cinco câmeras dividem os mesmos fios de imagem. O MCP23017 acorda uma, o ESP32 lê a foto, e ela volta a dormir. Depois vem a próxima.
+
+![Esquema das ligações](docs/ligacoes.svg)
+
+Antes de ligar qualquer coisa:
+
+- **Impressora:** só a versão **TTL**. A RS232 é igual por fora e queima o ESP32.
+- **Flash:** aceso só durante a foto, no máximo 5 segundos. O LED esquenta e o plástico amolece.
+- **Peça uma segunda opinião:** o circuito ainda não foi testado. Mostre para alguém que entende antes de ligar.
+
+## Para montar a sua
+
+| Quero... | Vá em |
+|---|---|
+| Ver as peças, os pinos e os cuidados | [Peças e ligações](docs/projeto.md) |
+| Montar passo a passo | [Montagem](docs/montagem.md) |
+| Imprimir a caixa | [3d](3d): mesas prontas em `.3mf` e peças soltas em [3d/stl](3d/stl) |
+| Clicar em cada fio | [Circuito interativo](https://evon09.github.io/DsCam-Wigglegrams-/docs/camera.html?lang=pt) |
+| Ver os desenhos antigos | [Galeria](https://evon09.github.io/DsCam-Wigglegrams-/versoes/?lang=pt), ou a pasta [versoes](versoes) |
+
+O site também funciona sem internet: baixe tudo em **Code > Download ZIP** e dê dois cliques no `index.html`. Só o modo VR precisa do endereço da internet.
+
+## O que falta
+
+- [x] Escolher as peças e desenhar o circuito
+- [x] Desenhar a caixa, o flash e o módulo da impressora
+- [x] Desenhar a tela
+- [x] Pôr o modelo 3D na internet e em VR
+- [ ] Imprimir a caixa e conferir os encaixes
+- [ ] Testar uma câmera, depois duas no mesmo barramento
+- [ ] Escrever o programa do ESP32
+- [ ] Juntar as cinco fotos num GIF
+- [ ] Ligar a impressora e o flash
+
+## Procura-se ajuda
+
+Abra uma [issue](https://github.com/Evon09/DsCam-Wigglegrams-/issues) em português ou inglês. O que mais ajuda agora:
+
+- **Revisão do circuito.** A maior dúvida é se a OV7670 solta VSYNC e HREF quando é desligada, já que as cinco dividem esses fios.
+- **Programa.** Ler uma OV7670 sem FIFO no ESP32-S3, trocar de câmera e montar o GIF.
+- **Teste em VR.** Conte qual óculos usou e como foi pegar as peças.
+
+## Como o desenho mudou
+
+| 1 a 4. Caixa quadrada | 5. Jardim zen | 6. Nuvem | 7. Seixo | 9. Molduras novas (atual) |
+|---|---|---|---|---|
+| ![Caixa quadrada](versoes/4-caixa-com-impressora-ttl/foto.png) | ![Jardim zen](versoes/5-jardim-zen/foto.png) | ![Nuvem](versoes/6-nuvem/foto.png) | ![Seixo](versoes/7-seixo-com-flash/foto.png) | ![Molduras no botão e nos conectores](versoes/9-botao-com-moldura/foto.png) |
+
+Todas as versões estão guardadas em [versoes](versoes), com os arquivos de impressão e o circuito de cada época.
+
+---
+
+Projeto pessoal, feito com a ajuda do Claude. Não tem ligação com a Nintendo. O visualizador 3D usa o [three.js](https://threejs.org), de licença MIT.

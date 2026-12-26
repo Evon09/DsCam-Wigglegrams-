@@ -1,19 +1,21 @@
-# Todas as versões
+**English** · [Português](README.pt.md)
 
-Cada pasta tem `3d` (arquivos para imprimir), `docs` (circuito e texto do projeto) e `modelo-3d` (arquivos do modelo, no formato do 3D Builds, do Claude).
+# Every version
 
-A [galeria](https://evon09.github.io/DsCam-Wigglegrams-/versoes/) mostra todas lado a lado, e cada uma abre em 3D no navegador.
+Each folder has `3d` (print files), `docs` (circuit and project notes, in Portuguese) and `modelo-3d` (model files, in the format of Claude's 3D Builds).
 
-| Foto | Versão |
+The [gallery](https://evon09.github.io/DsCam-Wigglegrams-/versoes/?lang=en) shows them side by side, and each one opens in 3D in the browser.
+
+| Photo | Version |
 |---|---|
-| <img src="1-caixa-quadrada/foto.png" width="320" alt="Caixa quadrada"> | **[1. Caixa quadrada](1-caixa-quadrada)**<br>A primeira de 5 lentes. **Não imprima esta:** a janela da tela e o buraco do cartão não batem com a tela usada no projeto. [Girar em 3D](https://evon09.github.io/DsCam-Wigglegrams-/docs/modelo.html?v=1) |
-| <img src="2-caixa-com-as-pecas-das-fotos/foto.png" width="320" alt="Com as peças reais"> | **[2. Com as peças reais](2-caixa-com-as-pecas-das-fotos)**<br>Ajustada para a tela, as câmeras e uma impressora RS232, com a plaquinha MAX3232. [Girar em 3D](https://evon09.github.io/DsCam-Wigglegrams-/docs/modelo.html?v=2) |
-| <img src="3-caixa-com-cabo-jumper/foto.png" width="320" alt="Com cabo jumper"> | **[3. Com cabo jumper](3-caixa-com-cabo-jumper)**<br>A impressora passou a ser ligada com cabo jumper macho e fêmea. [Girar em 3D](https://evon09.github.io/DsCam-Wigglegrams-/docs/modelo.html?v=3) |
-| <img src="4-caixa-com-impressora-ttl/foto.png" width="320" alt="Com a impressora TTL"> | **[4. Com a impressora TTL](4-caixa-com-impressora-ttl)**<br>Impressora QR701 TTL, sem a plaquinha MAX3232. [Girar em 3D](https://evon09.github.io/DsCam-Wigglegrams-/docs/modelo.html?v=4) |
-| <img src="5-jardim-zen/foto.png" width="320" alt="Jardim zen"> | **[5. Jardim zen](5-jardim-zen)**<br>Branca e azul-água, com círculos em relevo. Primeira versão da tela no estilo DSi. [Girar em 3D](https://evon09.github.io/DsCam-Wigglegrams-/docs/modelo.html?v=5) |
-| <img src="6-nuvem/foto.png" width="320" alt="Nuvem"> | **[6. Nuvem](6-nuvem)**<br>Contorno ondulado e costas azuis transparentes. [Girar em 3D](https://evon09.github.io/DsCam-Wigglegrams-/docs/modelo.html?v=6) |
-| <img src="7-seixo-com-flash/foto.png" width="320" alt="Seixo com flash"> | **[7. Seixo com flash](7-seixo-com-flash)**<br>Lisa e arredondada, com flash opcional. [Girar em 3D](https://evon09.github.io/DsCam-Wigglegrams-/docs/modelo.html?v=7) |
-| <img src="8-conectores-com-moldura/foto.png" width="320" alt="Conectores com moldura"> | **[8. Conectores com moldura](8-conectores-com-moldura)**<br>O mesmo seixo, com molduras brancas no cartão, no USB-C e no flash. [Girar em 3D](https://evon09.github.io/DsCam-Wigglegrams-/docs/modelo.html?v=8) |
-| <img src="9-botao-com-moldura/foto.png" width="320" alt="Botão com moldura"> | **[9. Botão com moldura](9-botao-com-moldura)**<br>**A atual.** O botão de foto ganhou um anel branco, no lugar do recorte torto. [Girar em 3D](https://evon09.github.io/DsCam-Wigglegrams-/docs/modelo.html?v=9) |
+| <img src="1-caixa-quadrada/foto.png" width="320" alt="Square box"> | **[1. Square box](1-caixa-quadrada)**<br>The first one with 5 lenses. **Don't print this one:** the screen window and card slot don't match the screen used in the project. [Spin in 3D](https://evon09.github.io/DsCam-Wigglegrams-/docs/modelo.html?v=1&lang=en) |
+| <img src="2-caixa-com-as-pecas-das-fotos/foto.png" width="320" alt="Fitted to the real parts"> | **[2. Fitted to the real parts](2-caixa-com-as-pecas-das-fotos)**<br>Adjusted to the screen, the cameras and an RS232 printer with a MAX3232 board. [Spin in 3D](https://evon09.github.io/DsCam-Wigglegrams-/docs/modelo.html?v=2&lang=en) |
+| <img src="3-caixa-com-cabo-jumper/foto.png" width="320" alt="Jumper cable"> | **[3. Jumper cable](3-caixa-com-cabo-jumper)**<br>The printer now connects with male-female jumper cables. [Spin in 3D](https://evon09.github.io/DsCam-Wigglegrams-/docs/modelo.html?v=3&lang=en) |
+| <img src="4-caixa-com-impressora-ttl/foto.png" width="320" alt="TTL printer"> | **[4. TTL printer](4-caixa-com-impressora-ttl)**<br>QR701 TTL printer, without the MAX3232 board. [Spin in 3D](https://evon09.github.io/DsCam-Wigglegrams-/docs/modelo.html?v=4&lang=en) |
+| <img src="5-jardim-zen/foto.png" width="320" alt="Zen garden"> | **[5. Zen garden](5-jardim-zen)**<br>White and aqua, with raised circles. First version of the DSi-style screen. [Spin in 3D](https://evon09.github.io/DsCam-Wigglegrams-/docs/modelo.html?v=5&lang=en) |
+| <img src="6-nuvem/foto.png" width="320" alt="Cloud"> | **[6. Cloud](6-nuvem)**<br>Wavy outline and a see-through blue back. [Spin in 3D](https://evon09.github.io/DsCam-Wigglegrams-/docs/modelo.html?v=6&lang=en) |
+| <img src="7-seixo-com-flash/foto.png" width="320" alt="Pebble with flash"> | **[7. Pebble with flash](7-seixo-com-flash)**<br>Smooth and rounded, with an optional flash. [Spin in 3D](https://evon09.github.io/DsCam-Wigglegrams-/docs/modelo.html?v=7&lang=en) |
+| <img src="8-conectores-com-moldura/foto.png" width="320" alt="Framed ports"> | **[8. Framed ports](8-conectores-com-moldura)**<br>The same pebble, with white trims on the card slot, USB-C and flash. [Spin in 3D](https://evon09.github.io/DsCam-Wigglegrams-/docs/modelo.html?v=8&lang=en) |
+| <img src="9-botao-com-moldura/foto.png" width="320" alt="Framed button"> | **[9. Framed button](9-botao-com-moldura)**<br>**The current one.** The shutter button got a white ring instead of an uneven cutout. [Spin in 3D](https://evon09.github.io/DsCam-Wigglegrams-/docs/modelo.html?v=9&lang=en) |
 
-A primeira ideia, maior e bem mais cara, está em [docs/antigo/hardware.md](../docs/antigo/hardware.md).
+The very first idea, bigger and far more expensive, is in [docs/antigo/hardware.md](../docs/antigo/hardware.md), in Portuguese.

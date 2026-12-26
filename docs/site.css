@@ -6,6 +6,6 @@
 .site a:hover{background:#ffffff1f}
 .site a[aria-current]{background:#b5dc3a;color:#22380a}
 .site a:focus-visible{outline:3px solid #b5dc3a;outline-offset:-3px}
-.site a:last-child{margin-left:auto}
-@media(max-width:600px){.site div{flex-wrap:wrap}.site a{padding:10px 11px;font-size:15px}.site a:last-child{margin-left:0}}
+.site a[href^="https://github.com"]{margin-left:auto}
+@media(max-width:600px){.site div{flex-wrap:wrap}.site a{padding:10px 11px;font-size:15px}.site a[href^="https://github.com"]{margin-left:0}}
 @media print{.site{display:none}}

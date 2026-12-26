@@ -3,10 +3,16 @@
 <head>
 <meta charset="utf-8">
 <title>Câmera de 5 lentes</title>
-<meta name="claude:search" content="Guia interativo de montagem de uma câmera digital caseira com cinco lentes OV7670 e ESP32-S3. A pessoa clica nos fios e pinos das placas desenhadas em escala, segue a montagem passo a passo, marca peças compradas e fios soldados e testa a câmera simulada. Bancada azul-turquesa com placas realistas. Também: diagrama de ligações, lista de peças, wigglegram.">
+<meta name="description" content="Interactive wiring for a 5-lens camera: five OV7670 on one ESP32-S3. Click any wire or pin, with parts list, prices and step-by-step build.">
+<meta property="og:title" content="dsiCam circuit, wire by wire">
+<meta property="og:description" content="Interactive wiring for a 5-lens camera: five OV7670 on one ESP32-S3. Click any wire or pin, with parts list, prices and step-by-step build.">
+<meta property="og:image" content="https://evon09.github.io/DsCam-Wigglegrams-/docs/img/social.png">
+<meta property="og:url" content="https://evon09.github.io/DsCam-Wigglegrams-/docs/camera.html">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap">
 <link rel="stylesheet" href="site.css">
+<script src="i18n.js"></script>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b171a);--ink:light-dark(#10242a,#e4f3f6);--soft:light-dark(#4b646b,#9fbcc3);--band:light-dark(#8fd3e0,#10333c);--line:light-dark(#c9dde1,#25434b);--card:light-dark(#eef8fa,#11262c);--mat:light-dark(#2c7f92,#15424e);--hot:light-dark(#d4004a,#ff5f8f);--hotink:light-dark(#ffffff,#1b0009)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -609,15 +615,15 @@ const shoot=()=>ui.foto();
 $('foto').onclick=shoot;$('enc').onclick=turn;$('ebtn').onclick=()=>ui.volta();
 
 /* ---------- pecas ---------- */
-const eur=n=>n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
-function prow([k,p]){const[s,v]=p[4]();const q=p[2]>1?p[2]+' × ':'';return `<div class="pt${have.has(k)?' ok':''}" data-k="${k}"><input type="checkbox" id="t-${k}" aria-label="Já tenho: ${p[0]}" ${have.has(k)?'checked':''}><svg viewBox="${v}" aria-hidden="true">${s}</svg><label for="t-${k}"><b>${q}${p[0]}</b><small>${p[1]}</small></label><span class="eur"><input type="number" id="p-${k}" min="0" step="0.05" inputmode="decimal" aria-label="Preço unitário de ${p[0]} em euros" value="${price[k]??p[3]}">€</span></div>`}
+const eur=n=>{const s=n.toLocaleString(lingua==='en'?'en-US':'pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});return lingua==='en'?'€'+s:s+' €'};
+function prow([k,p]){const[s,v]=p[4]();const q=p[2]>1?p[2]+' × ':'';return `<div class="pt${have.has(k)?' ok':''}" data-k="${k}"><input type="checkbox" id="t-${k}" aria-label="Já tenho: ${p[0].replace('"','&quot;')}" ${have.has(k)?'checked':''}><svg viewBox="${v}" aria-hidden="true">${s}</svg><label for="t-${k}"><b>${q}${p[0]}</b><small>${p[1]}</small></label><span class="eur"><input type="number" id="p-${k}" min="0" step="0.05" inputmode="decimal" aria-label="Preço unitário de ${p[0].replace('"','&quot;')} em euros" value="${price[k]??p[3]}">€</span></div>`}
 $('plist').innerHTML=Object.entries(PARTS).map(prow).join('')+'<h3 class="full">À parte, não somado no total</h3>'+Object.entries(EXTRA).map(prow).join('');
 document.querySelectorAll('#plist svg [data-net]').forEach(e=>e.removeAttribute('data-net'));document.querySelectorAll('#plist svg [id]').forEach(e=>e.removeAttribute('id'));
 function total(){let a=0,b=0;for(const k in PARTS){const v=(price[k]??PARTS[k][3])*PARTS[k][2];a+=v;if(!have.has(k))b+=v}$('tcam').textContent=eur(a);$('tfal').textContent=eur(b)}
 $('plist').oninput=e=>{const k=e.target.closest('.pt')?.dataset.k;if(!k)return;if(e.target.type==='checkbox'){e.target.checked?have.add(k):have.delete(k);e.target.closest('.pt').classList.toggle('ok',e.target.checked);store.set('tem',[...have])}else{price[k]=Math.max(0,parseFloat(e.target.value)||0);store.set('preco',price)}total()};
 
 /* ---------- tabela ---------- */
-function rows(){const q=$('busca').value.trim().toLowerCase();$('rows').innerHTML=ROWS.map((r,i)=>({r,i})).filter(({r})=>!q||[nm(r.net),r.net,r.de,r.para,GR[r.g]].join(' ').toLowerCase().includes(q)).map(({r,i})=>`<tr class="${done.has(r.id)?'done':''}"><td data-l="Feito"><input type="checkbox" id="f-${i}" data-i="${i}" aria-label="Feito: ${nm(r.net)}" ${done.has(r.id)?'checked':''}></td><td data-l="Sinal"><span class="sw" style="background:${COL[r.net]};width:22px"></span><b>${nm(r.net)}</b></td><td data-l="De">${r.de}</td><td data-l="Para">${r.para}</td><td data-l="Ver"><button data-v="${i}" aria-label="Ver ${nm(r.net)} na bancada">Ver</button></td></tr>`).join('')||'<tr><td colspan="5">Nenhum fio com esse nome.</td></tr>';$('fprog').textContent=`${done.size} de ${ROWS.length} feitas.`}
+function rows(){const q=$('busca').value.trim().toLowerCase();$('rows').innerHTML=ROWS.map((r,i)=>({r,i})).filter(({r})=>!q||[nm(r.net),r.net,r.de,r.para,GR[r.g]].map(tr).join(' ').toLowerCase().includes(q)).map(({r,i})=>`<tr class="${done.has(r.id)?'done':''}"><td data-l="Feito"><input type="checkbox" id="f-${i}" data-i="${i}" aria-label="Feito: ${nm(r.net)}" ${done.has(r.id)?'checked':''}></td><td data-l="Sinal"><span class="sw" style="background:${COL[r.net]};width:22px"></span><b>${nm(r.net)}</b></td><td data-l="De">${r.de}</td><td data-l="Para">${r.para}</td><td data-l="Ver"><button data-v="${i}" aria-label="Ver ${nm(r.net)} na bancada">Ver</button></td></tr>`).join('')||'<tr><td colspan="5">Nenhum fio com esse nome.</td></tr>';$('fprog').textContent=`${done.size} de ${ROWS.length} feitas.`}
 $('busca').oninput=rows;
 $('rows').onclick=e=>{const v=e.target.dataset.v,i=e.target.dataset.i;if(v!=null){const r=ROWS[v];Object.assign(st,{net:r.net,g:'',step:0,part:'',msg:''});paint();$('bancada').scrollIntoView({behavior:calm?'auto':'smooth'})}
 if(i!=null){const r=ROWS[i];e.target.checked?done.add(r.id):done.delete(r.id);store.set('fios',[...done]);rows();panel()}};

@@ -4,7 +4,8 @@
 (() => {
 const T = window.THREE, V3 = T.Vector3, UM = new V3(1, 1, 1), CIMA = new V3(0, 1, 0);
 const LETRA = '"M PLUS Rounded 1c","Nunito","Segoe UI",sans-serif';
-const limita = (x, a, b) => Math.min(b, Math.max(a, x)), num = (x, c = 1) => x.toFixed(c).replace('.', ',');
+const limita = (x, a, b) => Math.min(b, Math.max(a, x)), tr = window.tr ?? (s => s), ingles = window.lingua === 'en';
+const num = (x, c = 1) => ingles ? x.toFixed(c) : x.toFixed(c).replace('.', ',');
 const telefone = /Android|iPhone/.test(navigator.userAgent) && !/OculusBrowser|Quest|Pico|\bVR\b/i.test(navigator.userAgent);
 
 async function suporte() {
@@ -127,14 +128,14 @@ function monta(r, sessao, visor, sala, chao, guarda) {
     painel.suja = false; const s = todo.scale.x;
     px.clearRect(0, 0, L, A); px.fillStyle = '#12252c'; px.beginPath(); px.roundRect(0, 0, L, A, 56); px.fill();
     px.fillStyle = '#e6f5f9'; px.textAlign = 'left'; px.textBaseline = 'middle';
-    px.font = `800 58px ${LETRA}`; px.fillText(Math.abs(s - 1) < 0.005 ? 'Tamanho real' : s > 1 ? `${num(s)}× maior que o real` : `${num(s * 100, 0)}% do tamanho real`, 40, 72);
-    px.font = `500 40px ${LETRA}`; px.fillStyle = '#a3c2cb'; px.fillText(`${num(tam.x / 10)} × ${num(tam.z / 10)} × ${num(tam.y / 10)} cm de verdade`, 40, 140);
-    px.fillText(solta() ? 'Pegue uma peça, ou o vazio para mover tudo' : 'Pegue a câmera com uma mão', 40, 206);
-    px.fillText('Puxar com as duas mãos:', 40, 402);
+    px.font = `800 58px ${LETRA}`; px.fillText(Math.abs(s - 1) < 0.005 ? tr('Tamanho real') : s > 1 ? `${num(s)}× ${ingles ? 'real size' : 'maior que o real'}` : `${num(s * 100, 0)}% ${ingles ? 'of real size' : 'do tamanho real'}`, 40, 72);
+    px.font = `500 40px ${LETRA}`; px.fillStyle = '#a3c2cb'; px.fillText(`${num(tam.x / 10)} × ${num(tam.z / 10)} × ${num(tam.y / 10)} cm${ingles ? '' : ' de verdade'}`, 40, 140);
+    px.fillText(tr(solta() ? 'Pegue uma peça, ou o vazio para mover tudo' : 'Pegue a câmera com uma mão'), 40, 206);
+    px.fillText(tr('Puxar com as duas mãos:'), 40, 402);
     for (const b of botoes()) {
       px.beginPath(); px.roundRect(b.x, b.y, b.w, b.h, 50); px.fillStyle = b.on ? '#b5dc3a' : b.id === painel.sobre ? '#2c5563' : '#12252c'; px.fill();
       px.lineWidth = b.id === painel.sobre ? 8 : 4; px.strokeStyle = b.on && b.id !== painel.sobre ? '#b5dc3a' : '#e6f5f9'; px.stroke();
-      px.fillStyle = b.on ? '#22380a' : '#e6f5f9'; px.font = `700 42px ${LETRA}`; px.textAlign = 'center'; px.fillText(b.t, b.x + b.w / 2, b.y + b.h / 2 + 3);
+      px.fillStyle = b.on ? '#22380a' : '#e6f5f9'; px.font = `700 42px ${LETRA}`; px.textAlign = 'center'; px.fillText(tr(b.t), b.x + b.w / 2, b.y + b.h / 2 + 3);
     }
     tex.needsUpdate = true;
   }
