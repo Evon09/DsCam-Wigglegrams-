@@ -1,0 +1,34 @@
+partdown 3
+part "Moldura da impressora" {
+  use tub = part("base_impressora.part")
+  material "PLA"
+  color "#f4f3ee"
+  made by print(walls: 3, infill: 25)
+  or made by print(walls: 3, infill: 25), material "PETG"
+
+  // rough: painel comum da CSN-A2; medir a sua antes de imprimir
+  param bezel_w = 111 mm in 108..112 mm "Largura do painel da impressora"
+  param bezel_h = 65 mm in 62..66 mm "Altura do painel da impressora"
+  param bezel_t = 7 mm in 5..10 mm "Espessura do painel da impressora"
+  param grip = 1.8 mm in 1..3 mm "Quanto cobre da borda"
+  let cz = tub.printer_z
+  let deep = bezel_t + 0.2 mm + 2 mm
+
+  // Anel branco que abraça o painel e o prende na caixa
+  // why: a impressora pode vir sem presilhas, então a moldura segura pela borda
+  sketch ring_plan on xz(tub.front_y) { ring = rect(bezel_w + 13.8 mm, bezel_h + 5.4 mm, center: [0, cz], corner: 7 mm) }
+  ring = extrude(ring_plan, deep)
+  soft = chamfer(edges(ring.front, ring.sides), 1.4 mm)
+  // Rebaixo onde o painel entra
+  sketch pocket_plan on xz(tub.front_y + bezel_t + 0.2 mm) { pocket = rect(bezel_w + 0.6 mm, bezel_h + 0.6 mm, center: [0, cz], corner: 4 mm) }
+  pocket = cut(pocket_plan, depth: bezel_t + 2 mm)
+  // Abertura da frente, por onde se abre a porta do papel
+  sketch window_plan on xz(tub.front_y + deep + 1 mm) { window = rect(bezel_w - 2 * grip, bezel_h - 2 * grip, center: [0, cz], corner: 3 mm) }
+  window = cut(window_plan, depth: 6 mm)
+  // Furos cegos dos parafusos, que entram por dentro da caixa
+  sketch pilot_plan on xz(tub.front_y + deep - 1.4 mm) { pilots = repeat(circle(d: 2.6 mm), at: tub.frame_at) }
+  pilots = cut(pilot_plan, depth: deep + 1 mm)
+
+  frame here = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(ring.front, at: [0, cz])
+}

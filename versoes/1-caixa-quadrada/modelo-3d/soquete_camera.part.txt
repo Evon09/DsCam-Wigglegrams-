@@ -1,0 +1,12 @@
+partdown 3
+part "Soquete fêmea 2x9" {
+  color "#1b1b1d"
+  bought
+  // rough: massa estimada
+  mass 2 g
+  designation "Barra de pinos fêmea 2x9, passo 2,54 mm, altura 8,5 mm"
+  // Fica soldado na placa e recebe uma câmera
+  sketch plan on xz(-4.1 mm) { body = rect(22.9 mm, 5.1 mm, center: [0, -4 mm - 17.5 mm + 3.6 mm]) }
+  body = extrude(plan, 8.5 mm, down: true)
+  frame here = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

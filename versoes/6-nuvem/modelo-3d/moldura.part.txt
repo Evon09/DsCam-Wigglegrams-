@@ -1,0 +1,39 @@
+partdown 3
+part "Moldura da impressora" {
+  use tub = part("base_impressora.part")
+  material "PLA"
+  color "#7fd0e6"
+  made by print(walls: 3, infill: 25)
+  or made by print(walls: 3, infill: 25), material "PETG"
+
+  // rough: proporção tirada da foto; medir a sua antes de imprimir
+  param bezel_w = 111 mm in 108..112 mm "Largura do painel da impressora"
+  param bezel_h = 65 mm in 62..66 mm "Altura do painel da impressora"
+  param edge_t = 4 mm in 2.5..7 mm "Espessura da borda longa do painel"
+  param grip = 1.8 mm in 1..2 mm "Quanto cobre da borda"
+  let cz = tub.printer_z
+  // why: o painel é abaulado; a folga de 0,6 mm deixa a curva passar sob a borda
+  let hook_y = tub.front_y + edge_t + 0.6 mm
+  let deep = edge_t + 0.6 mm + max(3 mm, 7 mm - edge_t)
+
+  // Moldura em forma de lago, que prende o painel pelas duas bordas longas
+  sketch ring_plan on xz(tub.front_y) { ring = rect(168 mm, bezel_h + 5.4 mm, center: [0, cz], corner: (bezel_h + 5.4 mm) / 2 - 0.2 mm) }
+  ring = extrude(ring_plan, deep)
+  soft = chamfer(edges(ring.front, ring.sides), 1.4 mm)
+  // Rebaixo onde o painel entra
+  sketch pocket_plan on xz(hook_y) { pocket = rect(bezel_w + 0.6 mm, bezel_h + 0.6 mm, center: [0, cz], corner: 1 mm) }
+  pocket = cut(pocket_plan, depth: edge_t + 2 mm)
+  // Abertura da frente: cobre só as bordas longas, porque as pontas do painel são altas no meio
+  sketch window_plan on xz(tub.front_y + deep + 1 mm) { window = rect(bezel_w + 0.6 mm, bezel_h - 2 * grip, center: [0, cz], corner: 1 mm) }
+  window = cut(window_plan, depth: deep)
+  // Boca embaixo, para a porta do papel girar na dobradiça sem bater
+  // why: a porta dobra bem na borda do painel; uma moldura fechada não a deixaria abrir
+  sketch door_plan on xz(tub.front_y + deep + 1 mm) { mouth = rect(72.4 mm, 12 mm, center: [-5.4 mm, cz - bezel_h / 2 - 3.6 mm]) }
+  mouth = cut(door_plan, depth: deep + 2 mm)
+  // Furos cegos dos parafusos, que entram por dentro da caixa
+  sketch pilot_plan on xz(tub.front_y + deep - 1.4 mm) { pilots = repeat(circle(d: 2.6 mm), at: tub.frame_at) }
+  pilots = cut(pilot_plan, depth: deep + 1 mm)
+
+  frame here = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(ring.front, at: [0, cz])
+}

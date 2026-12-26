@@ -1,0 +1,80 @@
+# dsiCam
+
+Câmera digital caseira de **5 lentes**, feita com um ESP32-S3 e com cara de portátil dos anos 2000. Ela tira cinco fotos de ângulos um pouco diferentes e junta tudo num GIF que balança, o *wigglegram*. A resolução é a mesma do Nintendo DSi: 640 × 480.
+
+<p align="center">
+  <img src="docs/img/camera-completa.png" width="46%" alt="dsiCam com o flash em cima e a impressora embaixo">
+  <img src="docs/img/tela.gif" width="46%" alt="Tela da câmera: menu, foto, GIF e impressão">
+</p>
+
+> [!WARNING]
+> **Projeto em andamento.** A caixa, o circuito e a tela já estão desenhados, mas nada foi impresso nem montado, e o programa do ESP32 ainda não foi escrito.
+
+## O que ela tem
+
+- **5 câmeras OV7670** de uns 2 € cada, disparadas uma depois da outra
+- **Três modos:** wigglegram, foto normal e sobreposição (a foto anterior aparece por cima, para alinhar)
+- **Tela de 1,8"** com cartão SD, um dial e um botão de foto
+- **Dois módulos opcionais:** flash em cima e impressora térmica embaixo
+- **Caixa impressa em 3D** numa Ender 3, sem suporte e com uma cor por peça
+- **Energia por USB-C**, com power bank por fora
+
+As peças da câmera somam **cerca de 38 €**, sem contar a tela, a impressora (uns 24 €) e o power bank. Quase todos os preços são estimativas.
+
+| Só a câmera | Por dentro | Costas |
+|---|---|---|
+| ![Câmera sem os módulos](docs/img/so-a-camera.png) | ![As cinco câmeras na placa](docs/img/por-dentro.png) | ![Tela e dial](docs/img/costas.png) |
+
+## Como usar este repositório
+
+| Quero... | Vá em |
+|---|---|
+| Ver as peças, os pinos e os cuidados | [docs/projeto.md](docs/projeto.md) |
+| Montar passo a passo | [docs/montagem.md](docs/montagem.md) |
+| Imprimir a caixa | [3d](3d): mesas prontas em `.3mf` e peças soltas em [3d/stl](3d/stl) |
+| Clicar em cada fio do circuito | `docs/camera.html` |
+| Mexer na tela da câmera | `docs/interface.html` |
+| Ver os desenhos antigos | [versoes](versoes) |
+
+Os arquivos `.html` abrem no navegador: baixe tudo em **Code > Download ZIP** e dê dois cliques. Já os `.stl` dá para girar em 3D aqui mesmo no GitHub, é só clicar.
+
+## A tela
+
+São 160 × 128 pontos, com o jeito dos menus do DSi e do DS. Tem dois temas: Jardim e Vapor.
+
+![Telas da câmera nos dois temas](docs/img/telas.png)
+
+## O circuito
+
+As cinco câmeras dividem os mesmos fios de imagem. O MCP23017 acorda uma por vez, o ESP32 lê a foto, e ela volta a dormir.
+
+![Esquema das ligações](docs/ligacoes.svg)
+
+Antes de ligar qualquer coisa:
+
+- **Impressora:** só a versão **TTL**. A RS232 é igual por fora e queima o ESP32.
+- **Flash:** aceso só durante a foto, no máximo 5 segundos. O LED esquenta e o plástico amolece.
+- **Peça uma segunda opinião:** o circuito ainda não foi testado. Mostre para alguém que entende antes de ligar.
+
+## O que falta
+
+- [x] Escolher as peças e desenhar o circuito
+- [x] Desenhar a caixa, o flash e o módulo da impressora
+- [x] Desenhar a tela
+- [ ] Imprimir a caixa e conferir os encaixes
+- [ ] Testar uma câmera, depois duas no mesmo barramento
+- [ ] Escrever o programa do ESP32
+- [ ] Juntar as cinco fotos num GIF
+- [ ] Ligar a impressora e o flash
+
+## Como o desenho mudou
+
+| 1 a 4. Caixa quadrada | 5. Jardim zen | 6. Nuvem | 7. Seixo (atual) |
+|---|---|---|---|
+| ![Caixa quadrada](versoes/4-caixa-com-impressora-ttl/foto.png) | ![Jardim zen](versoes/5-jardim-zen/foto.png) | ![Nuvem](versoes/6-nuvem/foto.png) | ![Seixo](versoes/7-seixo-com-flash/foto.png) |
+
+Todas as versões estão guardadas em [versoes](versoes), com os arquivos de impressão e o circuito de cada época.
+
+---
+
+Projeto pessoal, feito com a ajuda do Claude. Não tem ligação com a Nintendo.

@@ -1,0 +1,15 @@
+partdown 3
+part "Chave do botão de foto" {
+  color "#232326"
+  bought
+  mass 1.5 g
+  designation "Chave tátil 12 x 12 x 7 mm, 4 pinos"
+  // Corpo; o pino que afunda está em outro arquivo
+  sketch plan on xy(66.3 mm) { can = rect(12 mm, 12 mm, center: [-76 mm, 34.5 mm]) }
+  can = extrude(plan, 3.6 mm)
+  // Quatro pernas, que passam pelas fendas da prateleira
+  sketch leg_plan on xy(62.8 mm) { legs = repeat(rect(0.3 mm, 1 mm, center: [-76 mm, 34.5 mm]), at: [[-5 mm, -4 mm], [5 mm, -4 mm], [-5 mm, 4 mm], [5 mm, 4 mm]]) }
+  legs = extrude(leg_plan, 3.6 mm)
+  color legs "#c9ccd1"
+  frame here = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 640" width="1180" height="640" font-family="Segoe UI,Arial,sans-serif"><rect width="100%" height="100%" fill="#fff"/><text xml:space="preserve" x="24" y="34" font-size="18" fill="#1a1a1a" text-anchor="start" font-weight="700">4. Placa de câmeras: um dos 5 nós (repetir para n = 1 a 5)</text>
+<rect x="40" y="70" width="170" height="530" rx="4" fill="#f7f7f5" stroke="#1a1a1a" stroke-width="1.8"/>
+<text xml:space="preserve" x="125" y="94" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="700">J_CAM (IDC 2×8)</text>
+<rect x="880" y="70" width="250" height="530" rx="4" fill="#f7f7f5" stroke="#1a1a1a" stroke-width="1.8"/>
+<text xml:space="preserve" x="1005" y="94" font-size="14" fill="#1a1a1a" text-anchor="middle" font-weight="700">XIAO ESP32S3 Sense  n</text>
+<text xml:space="preserve" x="1005" y="112" font-size="12" fill="#666" text-anchor="middle" font-weight="400">em barra de pinos fêmea</text>
+<text xml:space="preserve" x="202" y="154" font-size="12" fill="#1f4e8c" text-anchor="end" font-weight="400" font-family="Consolas,monospace">SCK  2</text>
+<polyline points="210,150 880,150" fill="none" stroke="#1f4e8c" stroke-width="1.8"/>
+<text xml:space="preserve" x="888" y="154" font-size="12" fill="#1f4e8c" text-anchor="start" font-weight="400" font-family="Consolas,monospace">D8   GPIO7</text>
+<text xml:space="preserve" x="202" y="199" font-size="12" fill="#1f4e8c" text-anchor="end" font-weight="400" font-family="Consolas,monospace">MOSI  4</text>
+<polyline points="210,195 880,195" fill="none" stroke="#1f4e8c" stroke-width="1.8"/>
+<text xml:space="preserve" x="888" y="199" font-size="12" fill="#1f4e8c" text-anchor="start" font-weight="400" font-family="Consolas,monospace">D10  GPIO9</text>
+<text xml:space="preserve" x="202" y="244" font-size="12" fill="#1f4e8c" text-anchor="end" font-weight="400" font-family="Consolas,monospace">TRIG  8</text>
+<polyline points="210,240 880,240" fill="none" stroke="#1f4e8c" stroke-width="1.8"/>
+<text xml:space="preserve" x="888" y="244" font-size="12" fill="#1f4e8c" text-anchor="start" font-weight="400" font-family="Consolas,monospace">D0   GPIO1</text>
+<text xml:space="preserve" x="202" y="334" font-size="12" fill="#1f4e8c" text-anchor="end" font-weight="400" font-family="Consolas,monospace">READY  10</text>
+<polyline points="210,330 880,330" fill="none" stroke="#1f4e8c" stroke-width="1.8"/>
+<text xml:space="preserve" x="888" y="334" font-size="12" fill="#1f4e8c" text-anchor="start" font-weight="400" font-family="Consolas,monospace">D1   GPIO2 (dreno aberto)</text>
+<text xml:space="preserve" x="202" y="424" font-size="12" fill="#1f4e8c" text-anchor="end" font-weight="400" font-family="Consolas,monospace">CSn  11–15</text>
+<polyline points="210,420 880,420" fill="none" stroke="#1f4e8c" stroke-width="1.8"/>
+<text xml:space="preserve" x="888" y="424" font-size="12" fill="#1f4e8c" text-anchor="start" font-weight="400" font-family="Consolas,monospace">D3   GPIO4</text>
+<text xml:space="preserve" x="202" y="509" font-size="12" fill="#1f4e8c" text-anchor="end" font-weight="400" font-family="Consolas,monospace">MISO  6</text>
+<text xml:space="preserve" x="888" y="509" font-size="12" fill="#1f4e8c" text-anchor="start" font-weight="400" font-family="Consolas,monospace">D9   GPIO8</text>
+<polyline points="880,505 620,505" fill="none" stroke="#1f4e8c" stroke-width="1.8"/>
+<polygon points="620,480 620,530 570,505" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/>
+<polyline points="570,505 210,505" fill="none" stroke="#1f4e8c" stroke-width="1.8"/>
+<rect x="403" y="499" width="34" height="12" fill="#fff" stroke="#1f4e8c" stroke-width="1.8"/>
+<text xml:space="preserve" x="420" y="495" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="400">33 Ω</text>
+<circle cx="595" cy="420" r="3.6" fill="#1f4e8c"/>
+<polyline points="595,420 595,484" fill="none" stroke="#1f4e8c" stroke-width="1.8"/>
+<circle cx="595" cy="488" r="4.5" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text xml:space="preserve" x="606" y="470" font-size="11" fill="#666" text-anchor="start" font-weight="400">OE</text>
+<text xml:space="preserve" x="640" y="552" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="400">U2/U3 · 1/4 SN74AHC125N em 3,3 V</text>
+<text xml:space="preserve" x="640" y="568" font-size="11" fill="#666" text-anchor="middle" font-weight="400">só o nó selecionado aciona o MISO</text>
+<circle cx="300" cy="330" r="3.6" fill="#1f4e8c"/>
+<polyline points="300,330 300,284" fill="none" stroke="#2e7d32" stroke-width="1.8"/>
+<rect x="294" y="288" width="12" height="34" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/>
+<text xml:space="preserve" x="312" y="309" font-size="11" fill="#1a1a1a" text-anchor="start" font-weight="400">4k7</text>
+<polyline points="291,284 309,284" fill="none" stroke="#2e7d32" stroke-width="2.4"/>
+<text xml:space="preserve" x="314" y="288" font-size="11" fill="#2e7d32" text-anchor="start" font-weight="400">3V3</text>
+<circle cx="300" cy="420" r="3.6" fill="#1f4e8c"/>
+<polyline points="300,420 300,374" fill="none" stroke="#2e7d32" stroke-width="1.8"/>
+<rect x="294" y="378" width="12" height="34" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/>
+<text xml:space="preserve" x="312" y="399" font-size="11" fill="#1a1a1a" text-anchor="start" font-weight="400">10 k (um por CS)</text>
+<polyline points="291,374 309,374" fill="none" stroke="#2e7d32" stroke-width="2.4"/>
+<text xml:space="preserve" x="314" y="378" font-size="11" fill="#2e7d32" text-anchor="start" font-weight="400">3V3</text>
+<circle cx="460" cy="240" r="3.6" fill="#1f4e8c"/>
+<polyline points="460,240 460,252" fill="none" stroke="#1f4e8c" stroke-width="1.8"/>
+<rect x="454" y="252" width="12" height="34" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/>
+<text xml:space="preserve" x="472" y="273" font-size="11" fill="#1a1a1a" text-anchor="start" font-weight="400">10 k</text>
+<polyline points="460,286 460,298" fill="none" stroke="#1a1a1a" stroke-width="1.8"/>
+<polyline points="449,298 471,298" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+<polyline points="453,302 467,302" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+<polyline points="457,306 463,306" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+<text xml:space="preserve" x="888" y="560" font-size="12" fill="#666" text-anchor="start" font-weight="400">5V e GND: folha 2</text>
+<text xml:space="preserve" x="888" y="578" font-size="12" fill="#666" text-anchor="start" font-weight="400">slot microSD: deixar vazio</text></svg>

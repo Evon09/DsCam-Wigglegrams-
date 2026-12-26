@@ -1,0 +1,58 @@
+partdown 3
+part "Impressora térmica de painel" {
+  use tub = part("base_impressora.part")
+  color "#2c2c30"
+  // rough: o anúncio diz 239 g no total
+  mass 205 g
+  bought
+  designation "Impressora térmica de painel 58 mm RS232 ESC/POS, painel 111 x 65 mm, cabo de 5 vias, tipo QR701"
+  // rough: a proporção da foto bate com 111 x 65 mm; medir a sua antes de imprimir a moldura
+  param edge_t = 4 mm in 2.5..7 mm "Espessura da borda longa do painel"
+  param dome_t = 9 mm in 7..12 mm "Espessura do painel no meio"
+  param total_t = 57 mm in 50..62 mm "Profundidade total"
+  let panel_w = 111 mm
+  let panel_h = 65 mm
+  let cz = tub.printer_z
+  let y0 = -tub.front_y
+  let lo = cz - panel_h / 2
+  let hi = cz + panel_h / 2
+  let left = -panel_w / 2
+  // Painel abaulado, que fica para fora; a dobradiça da porta fica embaixo e a saída do papel em cima
+  sketch panel_plan on yz(left) { panel = path([y0, lo], line([y0, hi]), line([y0 - edge_t, hi]), arc([y0 - edge_t, lo], through: [y0 - dome_t, cz])) }
+  panel = extrude(panel_plan, panel_w)
+  // Corpo que entra no módulo
+  sketch body_plan on xz(-y0) { body = rect(103 mm, 57 mm, center: [0, cz]) }
+  body = extrude(body_plan, total_t - dome_t, down: true)
+  // Vão da porta e compartimento do rolo
+  sketch door_plan on xz(-y0 + dome_t + 1 mm) { gap = rect(66.4 mm, 51 mm, center: [-5.4 mm, lo + 24.5 mm]) }
+  gap = cut(door_plan, depth: dome_t + 1 mm)
+  sketch bin_plan on xz(-y0 + 0.5 mm) { bin = rect(66.4 mm, 46 mm, center: [-5.4 mm, lo + 28.5 mm]) }
+  bin = cut(bin_plan, depth: 40.5 mm)
+  // Rebaixo da alavanca que abre a porta
+  sketch lever_plan on xz(-y0 + dome_t + 1 mm) { nook = rect(9 mm, 25.6 mm, center: [31.7 mm, lo + 42.2 mm], corner: 1.6 mm) }
+  nook = cut(lever_plan, depth: 9 mm)
+  // Botão redondo e luz verde
+  sketch key_plan on xz(-y0 + dome_t + 1 mm) { groove = circle(d: 6.6 mm, center: [40.6 mm, lo + 6.6 mm]) - circle(d: 5.6 mm, center: [40.6 mm, lo + 6.6 mm]) }
+  key_groove = cut(key_plan, depth: 4.8 mm)
+  sketch lamp_plan on xz(-y0 + dome_t + 1 mm) { eye = circle(d: 4.4 mm, center: [40.2 mm, lo + 17.2 mm]) }
+  eye = cut(lamp_plan, depth: 3.8 mm)
+  sketch led_plan on xz(-y0 + dome_t - 3 mm) { led = circle(d: 2.8 mm, center: [40.2 mm, lo + 17.2 mm]) }
+  led = extrude(led_plan, 1.6 mm)
+  // Rasgo de cada ponta, com a trava cinza recolhida
+  sketch notch_plan on xz(-y0) { notches = repeat(rect(5 mm, 9 mm), at: [[-49.2 mm, cz], [49.2 mm, cz]]) }
+  notches = cut(notch_plan, depth: 60 mm)
+  sketch clip_plan on xz(-y0 - 2 mm) { clips = repeat(rect(4.4 mm, 7.6 mm), at: [[-48.6 mm, cz], [48.6 mm, cz]]) }
+  clips = extrude(clip_plan, 16 mm, down: true)
+  // Rolo de papel de 57 x 30 mm
+  sketch roll_plan on yz(-34 mm) { roll = circle(d: 30 mm, center: [y0 + 25.2 mm, lo + 27 mm]) }
+  roll = extrude(roll_plan, 57 mm)
+  // rough: o conector branco de 5 vias não aparece na foto
+  sketch plug_plan on xz(-(y0 + total_t - dome_t - 0.2 mm)) { plug = rect(15 mm, 6 mm, center: [36 mm, cz + 18 mm]) }
+  plug = extrude(plug_plan, 4.2 mm, down: true)
+  color led "#2fae66"
+  color clips "#77797e"
+  color roll "#f4f3ee"
+  color plug "#efe9d8"
+  frame hinge = place(origin: [0, y0 - 2 mm, lo + 1.2 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame here = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

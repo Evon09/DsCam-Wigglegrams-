@@ -1,0 +1,18 @@
+# sistema
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# editores e ferramentas
+.vscode/
+.idea/
+.claude/
+
+# arquivos do fatiador
+*.gcode
+*.bgcode
+
+# programa do ESP32 (para quando existir)
+.pio/
+build/
+secrets.h

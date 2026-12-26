@@ -1,0 +1,78 @@
+partdown 3
+part "Módulo da impressora" {
+  use front = part("frente.part")
+  material "PLA"
+  color "#f7f9fa"
+  made by print(walls: 3, infill: 15)
+  or made by print(walls: 3, infill: 15), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+
+  param tall = 82 mm in 78..90 mm "Altura do módulo"
+  param front_y = 16 mm in 14..24 mm "Quanto avança na frente"
+  param seam_y = 44 mm in 43..48 mm "Emenda da tampa"
+  param opening_w = 103.6 mm in 100..106 mm "Abertura da impressora, largura"
+  param opening_h = 57.6 mm in 55..60 mm "Abertura da impressora, altura"
+  let width = front.width
+  let wall = front.wall
+  let printer_z = -42.5 mm
+  let bolt_y = 36 mm
+  let post_x = width / 2 - 8.5 mm
+  // Fundo de tigela: raio dos dois cantos de baixo
+  param bowl = 40 mm in 30..42 mm "Raio dos cantos de baixo"
+  let low_x = width / 2 - bowl + (bowl - 9 mm) * 0.707
+  let low_z = bowl - tall - (bowl - 9 mm) * 0.707
+  let posts_at = [[post_x, -10 mm], [-post_x, -10 mm], [low_x, low_z], [-low_x, low_z]]
+
+  // Tigela: em cima casa com a câmera, embaixo é redonda e fica de pé sozinha
+  sketch face on xz(front_y) { outline = rect(width, tall, center: [0, -tall / 2], corner: bowl) + rect(width, tall - bowl + 14 mm, center: [0, -(tall - bowl + 14 mm) / 2], corner: 14 mm) }
+  body = extrude(face, front_y + seam_y, down: true)
+  bevel = chamfer(edges(body.front, body.sides), 3 mm)
+  soft = fillet(edges(bevel, body.sides), 4 mm)
+  hollow = shell(open: body.back, wall: wall)
+  seam_groove = lip(body.back, along: hollow, width: 1.4 mm, height: -2.7 mm)
+
+  // Abertura do painel: a moldura da impressora cobre a borda
+  sketch opening_plan on xz(front_y + 1 mm) { opening = rect(opening_w, opening_h, center: [0, printer_z], corner: 1 mm) }
+  opening = cut(opening_plan, depth: 5 mm)
+
+  // Furos dos quatro parafusos da moldura, apertados por dentro
+  let frame_at = [[-59.1 mm, printer_z - 24 mm], [-59.1 mm, printer_z + 24 mm], [59.1 mm, printer_z - 24 mm], [59.1 mm, printer_z + 24 mm]]
+  frame_holes = hole(body.front, at: frame_at, d: 3.4 mm, depth: 4 mm)
+
+  // Areia rastelada em volta da moldura, em baixo-relevo e na cor da própria peça
+  let rake = formula(d, w, is: offset(rect(168 mm, 70.4 mm, center: [0, printer_z], corner: 35 mm), d + w) - offset(rect(168 mm, 70.4 mm, center: [0, printer_z], corner: 35 mm), d))
+  sketch rake_plan on xz(front_y) {
+    outline = (rake(4 mm, 2.4 mm) + rake(10 mm, 2.2 mm)) & offset(rect(width, tall, center: [0, -tall / 2], corner: bowl) + rect(width, tall - bowl + 14 mm, center: [0, -(tall - bowl + 14 mm) / 2], corner: 14 mm), -4.4 mm)
+  }
+  lines = cut(rake_plan, depth: 1 mm)
+
+  // Torres dos parafusos da tampa
+  sketch post_plan on xz(front_y - 2.2 mm) { towers = repeat(circle(d: 10.6 mm), at: posts_at) }
+  towers = extrude(post_plan, front_y + seam_y - 5.2 mm, down: true)
+  sketch pin_plan on xz(-(seam_y - 10 mm)) { pins = repeat(circle(d: 7.2 mm), at: posts_at) }
+  pins = extrude(pin_plan, 10 mm, down: true)
+  sketch pilot_plan on xz(-(seam_y - 14 mm)) { pilots = repeat(circle(d: 2.6 mm), at: posts_at) }
+  pilots = cut(pilot_plan, depth: 16 mm)
+
+  // Reforço onde a rosca puxa a câmera para baixo, com rampa para imprimir sem suporte
+  sketch pad_plan on yz(-10 mm) { pad = polygon([[24 mm, -2.2 mm], [27.2 mm, -5.4 mm], [41 mm, -5.4 mm], [41 mm, -2.2 mm]]) }
+  pad = extrude(pad_plan, 20 mm)
+  bolt_hole = hole(body.top, at: [0, bolt_y], d: 6.9 mm, depth: 8 mm)
+  // Janela por onde sobem os fios dos conectores J1 e J2
+  sketch plug_plan on xy(0.5 mm) { window = rect(30 mm, 11.8 mm, center: [54 mm, 30.7 mm], corner: 1.5 mm) }
+  plug_window = cut(plug_plan, depth: 4 mm)
+  // Pinos que centram a câmera
+  // why: cone de 45 graus quase até a base, para a câmera sair mesmo se for puxada torta
+  sketch peg_plan on xy(-0.5 mm) { pegs = repeat(circle(d: 10.2 mm), at: mirrored([[80 mm, 34 mm]], across: y)) }
+  pegs = extrude(peg_plan, 4 mm)
+  peg_tips = chamfer(edges(pegs.end, pegs.sides), 3.1 mm)
+
+  frame frame_seat_1 = place(origin: [-59.1 mm, wall - front_y, printer_z - 24 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame frame_seat_2 = place(origin: [-59.1 mm, wall - front_y, printer_z + 24 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame frame_seat_3 = place(origin: [59.1 mm, wall - front_y, printer_z - 24 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame frame_seat_4 = place(origin: [59.1 mm, wall - front_y, printer_z + 24 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame bolt_seat = place(origin: [0, bolt_y, -5.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame dock = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame here = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.front, at: [0, -40 mm])
+}

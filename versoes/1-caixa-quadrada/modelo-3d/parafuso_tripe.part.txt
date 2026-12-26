@@ -1,0 +1,13 @@
+partdown 3
+part "Parafuso 1/4 de tripé" {
+  material "304 stainless"
+  bought
+  designation "Parafuso sextavado 1/4-20 UNC x 1/2 pol (12,7 mm)"
+  // Cabeça sextavada e corpo; a origem fica no topo da cabeça
+  sketch head_plan on xy { head = ngon(6, across: 11.1 mm) }
+  head = extrude(head_plan, 4.1 mm, down: true)
+  sketch body_plan on xy { body = circle(d: 6.3 mm) }
+  body = extrude(body_plan, 12.7 mm)
+  tip = chamfer(edges(body.top, body.sides), 0.8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

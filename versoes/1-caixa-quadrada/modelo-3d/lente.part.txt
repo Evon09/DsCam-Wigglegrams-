@@ -1,0 +1,18 @@
+partdown 3
+part "Lente do OV7670" {
+  color "#1b1b1d"
+  bought
+  // rough: massa estimada
+  mass 4 g
+  designation "Lente que já vem no módulo OV7670"
+  // rough: altura típica; medir da placa até a ponta da lente
+  param lens_tip = 22 mm in 18..23 mm "Da placa até a ponta da lente"
+  // Suporte da lente e lente M12
+  sketch holder_plan on xz { holder = rect(17.7 mm, 18.5 mm, corner: 1 mm) }
+  holder = extrude(holder_plan, 9 mm)
+  sketch barrel_plan on xz(9 mm) { barrel = circle(d: 14 mm) }
+  barrel = extrude(barrel_plan, lens_tip - 9 mm)
+  glass = hole(barrel.front, at: [0, 0], d: 8 mm, depth: 1.5 mm)
+  color glass.floor "#5b3f8c"
+  frame here = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

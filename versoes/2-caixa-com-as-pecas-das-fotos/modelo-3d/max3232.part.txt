@@ -1,0 +1,26 @@
+partdown 3
+part "Plaquinha MAX3232" {
+  use tub = part("base_impressora.part")
+  color "#2456a6"
+  mass 3 g
+  bought
+  designation "Módulo MAX3232 mini, RS232 para TTL, 3,3 V, sem DB9"
+  let cx = tub.ser_x
+  let cz = tub.ser_z
+  let w = tub.ser_w
+  let h = tub.ser_h
+  let y0 = tub.ser_y
+  // rough: tamanho típico; a caixinha segue as medidas do módulo
+  sketch plan on xz(-y0) { board = rect(w, h, center: [cx, cz], corner: 0.8 mm) }
+  board = extrude(plan, 1.6 mm, down: true)
+  // Quatro furos de cada lado: TTL em cima, RS232 embaixo
+  pads = hole(board.front, at: grid(center: [cx, cz], count: [4, 2], step: [2.54 mm, h - 4 mm]), d: 1 mm)
+  // Chip e capacitores
+  sketch chip_plan on xz(-(y0 + 1.6 mm)) { chip = rect(4 mm, 10 mm, center: [cx, cz]) }
+  chip = extrude(chip_plan, 1.7 mm, down: true)
+  sketch cap_plan on xz(-(y0 + 1.6 mm)) { caps = repeat(rect(1.2 mm, 2 mm), at: grid(center: [cx, cz], count: [2, 2], step: [10 mm, 6 mm])) }
+  caps = extrude(cap_plan, 1 mm, down: true)
+  color chip "#1b1b1d"
+  color caps "#b08d57"
+  frame here = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

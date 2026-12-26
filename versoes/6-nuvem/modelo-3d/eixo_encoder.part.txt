@@ -1,0 +1,11 @@
+partdown 3
+part "Eixo do encoder" {
+  color "#c9ccd1"
+  bought
+  mass 3 g
+  designation "Eixo em D que já vem no encoder KY-040"
+  // Eixo de 6 mm com face plana; gira junto com o dial
+  sketch plan on xy(-2.9 mm) { shaft = circle(d: 6 mm) - rect(8 mm, 3 mm, center: [0, -3 mm]) }
+  shaft = extrude(plan, 15 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

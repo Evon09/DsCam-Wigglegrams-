@@ -1,0 +1,1 @@
+{"title":"Impressora TTL sem MAX3232","reason":"A QR701 TTL liga direto no ESP32, então a plaquinha conversora sobra."}

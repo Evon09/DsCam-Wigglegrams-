@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Tela da dsiCam</title>
+<meta name="claude:search" content="Simulador da interface de uma câmera digital caseira de cinco lentes, em uma tela de 160 por 128 pontos. A pessoa gira o dial, aperta o botão verde, tira fotos, vê o wigglegram, abre o álbum e imprime. Visual de portátil dos anos 2000, com plástico azul transparente, branco e verde-lima, linhas de jardim zen e um tema vaporwave. Também: menu, protótipo, telas da câmera.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1a1f);--ink:light-dark(#173540,#e6f5f9);--soft:light-dark(#46656f,#a3c2cb);--pool:light-dark(#86d4e8,#12414f);--studio:light-dark(#e6edf0,#12252c);--line:light-dark(#c6e0e8,#27454f);--go:#b5dc3a;--goink:#22380a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 "M PLUS Rounded 1c","Nunito","Segoe UI",sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,3.4vw,52px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+.pool{background:var(--pool)}.studio{background:var(--studio)}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.05;font-weight:800;margin:0 0 8px}
+h2{font-size:clamp(25px,3vw,34px);line-height:1.1;font-weight:800;margin:0 0 8px}
+h3{font-size:18px;line-height:1.25;font-weight:800;margin:10px 0 2px}
+p{margin:0 0 10px;max-width:66ch}
+button{font:inherit;font-weight:700;color:inherit;min-height:44px;border:2px solid var(--ink);background:var(--bg);border-radius:22px;padding:6px 18px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lime{background:var(--go);color:var(--goink)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+canvas{display:block;image-rendering:pixelated}
+.cam{position:relative;margin:clamp(40px,5vw,58px) 0 20px}
+.cam::before{content:"";position:absolute;inset:auto 2% -16px 2%;height:40px;border-radius:50%;background:#0d4a5c40}
+#botao{position:absolute;top:-24px;right:13%;width:132px;height:44px;min-height:0;border:0;border-radius:20px 20px 0 0;background:linear-gradient(#d6f27a,#a5cf2b);padding:0;color:#22380a;font-size:15px;line-height:1;padding-bottom:16px}
+#botao:active{top:-18px}
+.shell{position:relative;display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:clamp(14px,3vw,44px);align-items:center;background:linear-gradient(#a5e4f3,#6cc8e0);border-radius:clamp(28px,5vw,58px);padding:clamp(16px,3.2vw,42px);overflow:hidden;box-shadow:inset 0 4px 0 #d9f6fd,inset 0 -9px 0 #4eb0ca}
+.miolo{position:absolute;inset:0;width:100%;height:100%;opacity:.34}
+.lcd{position:relative;z-index:1;background:#22343b;padding:clamp(7px,1.1vw,14px);border-radius:clamp(10px,1.6vw,20px);box-shadow:0 0 0 clamp(5px,.8vw,10px) #f4f9fa,0 0 0 clamp(7px,1vw,13px) #4eb0ca}
+.lcd canvas{width:100%;height:auto;border-radius:4px}
+.lado{position:relative;display:grid;place-items:center;aspect-ratio:1}
+.lado svg{position:absolute;width:190%;height:190%;left:-45%;top:-45%;pointer-events:none}
+#dial{position:relative;width:58%;aspect-ratio:1;border:0;border-radius:50%;padding:0;min-height:0;background:none;touch-action:none;cursor:grab}
+#dial:active{cursor:grabbing}#dial svg{position:static;width:100%;height:100%;pointer-events:none;display:block}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:26px}
+.duo{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.duo svg{width:100%;height:auto;display:block}
+label{display:inline-flex;align-items:center;gap:10px;font-weight:700;min-height:44px;cursor:pointer}
+input{width:24px;height:24px;accent-color:#7fae14;margin:0}
+.telas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:26px 24px;margin-top:20px}
+.telas button{display:block;width:100%;padding:8px;border:0;border-radius:16px;background:#22343b}
+.telas canvas{width:100%;height:auto;border-radius:3px}
+.telas p{font-size:15px;color:var(--soft);line-height:1.4;margin:0}
+.real{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center}
+.real canvas{width:35mm;height:28mm;image-rendering:auto;border-radius:2px;outline:6px solid #22343b}
+.real div{flex:1 1 300px}
+@media(max-width:640px){.shell{grid-template-columns:minmax(0,1fr)}.lado{aspect-ratio:1.7}.lado svg{width:130%;height:auto;left:-15%;top:-50%}#dial{width:44%}.duo{grid-template-columns:minmax(0,1fr)}#botao{right:50%;transform:translateX(50%)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band studio"><div class="in">
+<h1>Tela da dsiCam</h1>
+<p>Gire o dial para escolher e aperte o botão verde para abrir ou tirar a foto. Apertar o meio do dial volta. No teclado: setas, Enter e Esc.</p>
+<div class="cam">
+<button id="botao">Foto</button>
+<div class="shell">
+<svg class="miolo" id="miolo" viewBox="0 0 1000 440" preserveAspectRatio="none" aria-hidden="true"></svg>
+<div class="lcd"><canvas id="tela" width="160" height="128" role="img" aria-label="Tela da câmera"></canvas></div>
+<div class="lado"><svg id="ondas" viewBox="-190 -190 380 380" aria-hidden="true"></svg>
+<button id="dial" aria-label="Dial: arraste para girar, clique para voltar"><svg viewBox="-60 -60 120 120" aria-hidden="true"><g id="giro"></g></svg></button></div>
+</div></div>
+<div class="bar"><button id="menos">Girar para trás</button><button id="mais">Girar para a frente</button><button id="volta">Voltar</button><button id="temaJ">Tema Jardim</button><button id="temaV">Tema Vapor</button></div>
+</div></header>
+
+<section class="band"><div class="in duo">
+<svg id="frente" viewBox="-108 -92 216 188" role="img" aria-label="Frente da câmera com o módulo da impressora"></svg>
+<div><h2>A frente acompanha</h2>
+<p>No Wigglegram, as lentes disparam uma por vez, da 1 à 5. Ao imprimir, o papel sai do módulo.</p>
+<label for="mod"><input type="checkbox" id="mod" checked> Impressora encaixada</label>
+<p>Sem o módulo, a tela pede para encaixar.</p></div>
+</div></section>
+
+<section class="band pool"><div class="in">
+<h2>Todas as telas</h2>
+<p>Clique em uma para abrir na câmera lá em cima. As fotos são desenhos de exemplo.</p>
+<div class="telas" id="telas"></div>
+</div></section>
+
+<section class="band"><div class="in real">
+<canvas id="mini" width="160" height="128" role="img" aria-label="Tela em tamanho aproximado"></canvas>
+<div><h2>Tamanho de verdade</h2>
+<p>A área acesa da tela de 1,8 polegada mede 35 × 28 mm, mais ou menos como aqui ao lado. Por isso as letras são grandes e cada tela mostra poucas coisas.</p>
+<p>Tudo foi desenhado ponto a ponto, só com formas simples e as cores que a ST7735 mostra. O programa do ESP32 ainda precisa ser escrito.</p></div>
+</div></section>
+
+<script src="tela.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i), anel = (r, w, c) => `<circle r="${r}" fill="none" stroke="${c}" stroke-width="${w}"/>`;
+/* ondas e dial, com os mesmos raios da peça impressa */
+$('ondas').innerHTML = [[18, 2.2], [22.6, 2], [28, 1.8], [34.4, 1.6], [42, 1.4], [51, 1.3]].map(([r, w]) => anel(r * 3.7, w * 3.7, '#ffffff66')).join('');
+/* a placa e os fios, vistos através do plástico */
+const FIO = ['#e23b3b', '#f28a1c', '#f5d327', '#3fae4f', '#3b7de0', '#9b59d0', '#ffffff', '#ff8ac2'];
+$('miolo').innerHTML = '<rect x="40" y="40" width="920" height="360" rx="10" fill="#1f6b45"/>' + FIO.map((c, i) => `<path d="M${60 + i * 9} 60V${330 + i * 7}H${930 - i * 9}V60" fill="none" stroke="${c}" stroke-width="5"/>`).join('') + '<rect x="560" y="70" width="300" height="130" rx="8" fill="#15191c"/><rect x="585" y="95" width="90" height="80" fill="#c9d3d8"/><rect x="600" y="250" width="190" height="50" rx="5" fill="#15191c"/><circle cx="870" cy="290" r="34" fill="#24407c"/>';
+$('giro').innerHTML = `<circle r="57" fill="#b5c4ca"/>` + Array.from({ length: 36 }, (_, i) => `<rect x="-2.4" y="-59" width="4.8" height="9" rx="2.4" fill="#f7fafb" transform="rotate(${i * 10})"/>`).join('') + `<circle r="53" fill="#eef3f5"/><path d="M-46-16A49 49 0 0 1 46-16A62 62 0 0 0-46-16Z" fill="#ffffff"/>${anel(27, 3.5, '#c3d0d5')}<circle cy="-40" r="5" fill="#8fa3ab"/>`;
+/* frente em milímetros, igual ao modelo 3D */
+const NUVEM = [[-76, 28], [-38, 33], [0, 29], [32, 27]], GOMO = [19.5, 23, 20.5, 18.5, 17.5], LX = i => (i - 2) * 35.56, LY = -51.5;
+const corpo = (() => { /* arcos da nuvem, com vales de raio 12 */
+  let d = `M-90 0A14 14 0 0 1 -104 -14V${LY}`; const n = v => v.toFixed(2);
+  NUVEM.forEach(([x, R], i) => { const A = R + 12, nx = NUVEM[i + 1]; let px, py; if (nx) { const B = nx[1] + 12, D = nx[0] - x, u = (D * D + A * A - B * B) / (2 * D); px = x + u; py = LY - Math.sqrt(A * A - u * u); } else { py = -84; px = x + Math.sqrt(A * A - (LY - py) ** 2); }
+    d += `A${R} ${R} 0 0 1 ${n(x + (px - x) * R / A)} ${n(LY + (py - LY) * R / A)}`; if (nx) { const B = nx[1] + 12; d += `A12 12 0 0 0 ${n(nx[0] + (px - nx[0]) * nx[1] / B)} ${n(LY + (py - LY) * nx[1] / B)}`; } else d += `A12 12 0 0 0 ${n(px)} -72`; });
+  return d + 'H90A14 14 0 0 1 104 -58V-14A14 14 0 0 1 90 0Z'; })();
+const visor = `<rect x="-86.1" y="-66.5" width="172.2" height="30" rx="14.9"/>` + GOMO.map((r, i) => `<circle cx="${LX(i)}" cy="${LY}" r="${r}"/>`).join('');
+const lago = '<rect x="-84" y="7.3" width="168" height="70.4" rx="35"/>', tigela = 'M-90 0H90A14 14 0 0 1 104 14V42A40 40 0 0 1 64 82H-64A40 40 0 0 1 -104 42V14A14 14 0 0 1 -90 0Z';
+/* cada sulco é um contorno grosso com outro mais fino por cima */
+const sulcos = (f, l) => l.map(([d, w]) => `<g fill="none" stroke="#c9d7dd" stroke-width="${2 * (d + w)}">${f}</g><g fill="none" stroke="#f3f7f8" stroke-width="${2 * d}">${f}</g>`).join('');
+function frente(mod) {
+  $('frente').innerHTML = `<defs><linearGradient id="a" gradientUnits="userSpaceOnUse" x1="0" y1="-75" x2="0" y2="-28"><stop stop-color="#b4ecf8"/><stop offset="1" stop-color="#62c3dc"/></linearGradient><linearGradient id="a2" x2="0" y2="1"><stop stop-color="#b4ecf8"/><stop offset="1" stop-color="#62c3dc"/></linearGradient><clipPath id="c1"><path d="${corpo}" transform="translate(0 -1.6) scale(.957)"/></clipPath><clipPath id="c1b"><rect x="-104" y="-46" width="208" height="46"/></clipPath><clipPath id="c2"><path d="${tigela}" transform="translate(0 1.8) scale(.957)"/></clipPath><clipPath id="fenda"><rect x="-40" y="24" width="80" height="72"/></clipPath></defs>
+  <rect x="-83" y="-82.5" width="14" height="6" rx="2.5" fill="#a9d32f"/>
+  ${mod ? `<path d="${tigela}" fill="#f3f7f8" stroke="#9fbcc6" stroke-width=".7"/><g clip-path="url(#c2)">${sulcos(lago, [[10, 2.2], [4, 2.4]])}</g><g fill="url(#a2)" stroke="#4f9db3" stroke-width=".6">${lago}</g><rect x="-55.5" y="10" width="111" height="65" rx="2" fill="#2b3135"/><rect x="-38" y="20" width="76" height="5" rx="1.5" fill="#0e1214"/><g clip-path="url(#fenda)"><g id="tira"></g></g>` : ''}
+  <path d="${corpo}" fill="#f3f7f8" stroke="#9fbcc6" stroke-width=".7"/><g clip-path="url(#c1)"><g clip-path="url(#c1b)">${sulcos(visor, [[17, 2], [10, 2.2]])}</g>${sulcos(visor, [[4, 2.4]])}</g>
+  <g fill="#4f9db3" stroke="#4f9db3" stroke-width="1.2">${visor}</g><g fill="url(#a)">${visor}</g>${GOMO.map((r, i) => `<rect x="${LX(i) - 12}" y="${LY - 12}" width="24" height="24" rx="2" fill="#2b55a8" opacity=".28"/>`).join('')}
+  ${[0, 1, 2, 3].map(i => `<circle cx="${-53.34 + i * 35.56}" cy="${LY}" r="1.2" fill="#4f9db3"/>`).join('')}
+  ${GOMO.map((r, i) => `<g transform="translate(${LX(i)} ${LY})"><circle r="13" fill="#8fdcec"/><circle r="8.5" fill="#1d2529"/><circle r="5" fill="#33424a"/><circle cx="-2" cy="-2.2" r="1.6" fill="#ffffffa0"/><circle class="lz" r="8.5" fill="#d8ff4f" opacity="0"/></g>`).join('')}`;
+}
+const luz = i => document.querySelectorAll('.lz').forEach((e, k) => e.setAttribute('opacity', k === i ? .95 : 0));
+const papel = (p, pic) => { const t = $('tira'); if (!t) return; if (!p) { t.innerHTML = ''; return; } if (!t.firstChild) t.innerHTML = `<rect x="-28.5" y="-50" width="57" height="72" fill="#fff" stroke="#b9c4c8" stroke-width=".5"/><image x="-24" y="-18" width="48" height="36" style="image-rendering:pixelated"/>`; if (pic && pic.bw) t.querySelector('image').setAttribute('href', pic.url || (pic.url = pic.bw.toDataURL())); t.setAttribute('transform', `translate(0 ${23 + p * 47 - 22})`); };
+frente(true);
+const mini = $('mini').getContext('2d');
+const nomes = { boot: 'ligando', home: 'menu', visor: 'câmera', dispara: 'tirando a foto', ficou: 'foto pronta', album: 'álbum', ver: 'foto aberta', encaixe: 'encaixe a impressora', imprime: 'imprimindo', ajustes: 'ajustes' };
+const ui = Tela($('tela'), { on: { luz, papel, muda(S) { $('tela').setAttribute('aria-label', 'Tela da câmera: ' + nomes[S.scr]); $('temaJ').setAttribute('aria-pressed', S.tema === 'Jardim'); $('temaV').setAttribute('aria-pressed', S.tema === 'Vapor'); } }, visivel: () => !document.hidden, quadro() { mini.drawImage($('tela'), 0, 0); } });
+let ang = 0; const gira = d => { ang += d * 20; $('giro').setAttribute('transform', `rotate(${ang})`); ui.gira(d); };
+$('menos').onclick = () => gira(-1); $('mais').onclick = () => gira(1); $('volta').onclick = () => ui.volta(); $('botao').onclick = () => ui.foto();
+const tema = n => { ui.S.tema = n; $('temaJ').setAttribute('aria-pressed', n === 'Jardim'); $('temaV').setAttribute('aria-pressed', n === 'Vapor'); quadros(); };
+$('temaJ').onclick = () => tema('Jardim'); $('temaV').onclick = () => tema('Vapor');
+$('mod').onchange = e => { ui.S.mod = e.target.checked; frente(ui.S.mod); };
+/* arrastar em volta do dial gira; clique sem girar volta */
+const dial = $('dial'); let a0 = null, soma = 0, girou = false; const pos = e => { const r = dial.getBoundingClientRect(); return Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2) * 180 / Math.PI; };
+dial.onpointerdown = e => { a0 = pos(e); soma = 0; girou = false; dial.setPointerCapture(e.pointerId); };
+dial.onpointermove = e => { if (a0 === null) return; const a = pos(e); soma += ((a - a0 + 540) % 360) - 180; a0 = a; while (Math.abs(soma) >= 20) { const d = Math.sign(soma); soma -= d * 20; girou = true; gira(d); } };
+dial.onpointerup = dial.onpointercancel = () => { a0 = null; };
+dial.onclick = () => { if (!girou) ui.volta(); girou = false; };
+let roda = 0; dial.addEventListener('wheel', e => { e.preventDefault(); roda += e.deltaY; if (Math.abs(roda) > 40) { gira(Math.sign(roda)); roda = 0; } }, { passive: false });
+addEventListener('keydown', e => { if (e.target.matches('input')) return; const k = e.key; if (k === 'ArrowRight' || k === 'ArrowDown') gira(1); else if (k === 'ArrowLeft' || k === 'ArrowUp') gira(-1); else if (k === 'Escape' || k === 'Backspace') ui.volta(); else if (k === 'Enter' && !e.target.matches('button:not(#dial)')) ui.foto(); else return; e.preventDefault(); });
+/* quadros parados de cada tela */
+const P = { v: 0, w: 1 }, LISTA = [
+  ['Ligando', 'As cinco lentes viram cinco anéis.', { scr: 'boot' }, 1500],
+  ['Menu', 'O dial passa os ícones. O verde abre.', { scr: 'home', alvo: 0, pos: 0 }, 400],
+  ['Câmera', 'O dial troca o modo. O verde tira a foto.', { scr: 'visor', mode: 0 }, 900],
+  ['Sobreposição', 'A foto anterior aparece por cima, para alinhar.', { scr: 'visor', mode: 2, cena: 2 }, 900],
+  ['Tirando', 'Uma lente por vez, da 1 à 5.', { scr: 'dispara', mode: 0 }, 430],
+  ['Foto pronta', 'O GIF já toca. Guarde, imprima ou apague.', { scr: 'ficou', pic: P }, 500],
+  ['Álbum', 'A etiqueta de anéis marca os GIFs.', { scr: 'album', alb: 1 }, 400],
+  ['Foto aberta', 'O verde manda para a impressora.', { scr: 'ver', alb: 2 }, 400],
+  ['Imprimindo', 'A foto sai em preto e branco, com pontinhos.', { scr: 'imprime', pic: P }, 2700],
+  ['Sem impressora', 'Aparece quando o módulo não está preso.', { scr: 'encaixe', pic: P, mod: false }, 300],
+  ['Ajustes', 'Tema, velocidade do GIF, grade e cor da foto.', { scr: 'ajustes' }, 300]];
+$('telas').innerHTML = LISTA.map((l, i) => `<div><button data-i="${i}" aria-label="Abrir: ${l[0]}"><canvas></canvas></button><h3>${l[0]}</h3><p>${l[1]}</p></div>`).join('');
+function quadros() { document.querySelectorAll('#telas canvas').forEach((c, i) => { const u = Tela(c, { S: { ...LISTA[i][2], tema: ui.S.tema } }); u.S.t = 10000; if (u.S.scr === 'home') u.S.pos = u.S.alvo; u.desenha(10000 + LISTA[i][3]); }); }
+$('telas').onclick = e => { const b = e.target.closest('button'); if (!b) return; const { scr, ...x } = LISTA[b.dataset.i][2]; if (x.mod === false) { $('mod').checked = false; ui.S.mod = false; frente(false); } else if (scr === 'imprime') { $('mod').checked = true; ui.S.mod = true; frente(true); } if (x.pic) x.pic = { ...x.pic }; ui.vai(scr, x); document.querySelector('.cam').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'center' }); };
+tema('Jardim'); ui.liga(); window.ui = ui;
+}
+</script>
+</body>
+</html>

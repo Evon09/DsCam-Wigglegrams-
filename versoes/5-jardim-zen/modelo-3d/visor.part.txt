@@ -1,0 +1,41 @@
+partdown 3
+part "Visor das lentes" {
+  use front = part("frente.part")
+  material "PLA"
+  color "#86d4e8"
+  made by print(walls: 3, infill: 20)
+  or made by print(walls: 3, infill: 20), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+
+  param reach = 12 mm in 10..18 mm "Quanto o visor avança"
+  param lens_open = 17 mm in 15..20 mm "Abertura de cada lente"
+  let lens_z = front.lens_z
+  let pitch = front.lens_pitch
+  let lens_at = row(from: [-2 * pitch, lens_z], to: [2 * pitch, lens_z], count: 5)
+
+  // Pílula que cobre as cinco lentes e serve de apoio para os dedos
+  sketch face on xz { outline = rect(182 mm, 33 mm, center: [0, lens_z], corner: 16.4 mm) }
+  body = extrude(face, reach)
+  bevel = chamfer(edges(body.front, body.sides), 2.4 mm)
+  soft = fillet(edges(bevel, body.sides), 3 mm)
+  hollow = shell(open: body.back, wall: 2.4 mm)
+
+  // Anéis que dão corpo aos cones de cada lente
+  sketch ring_plan on xz(reach - 6 mm) { rings = repeat(circle(d: 29 mm), at: lens_at) }
+  rings = extrude(ring_plan, 5 mm)
+  // Cone de 45 graus: protege a lente sem aparecer na foto
+  lens_holes = hole(body.front, at: lens_at, d: lens_open, countersink_d: 26 mm)
+
+  // Quatro pontinhos entre as lentes, no ritmo de luzes de um portátil
+  sketch dot_plan on xz(reach) { dots = repeat(circle(d: 2.4 mm), at: row(from: [-1.5 * pitch, lens_z], to: [1.5 * pitch, lens_z], count: 4)) }
+  dots = cut(dot_plan, depth: 0.6 mm)
+
+  // Torres dos parafusos, apertados por dentro da câmera
+  sketch boss_plan on xz { bosses = repeat(circle(d: 7.5 mm), at: front.visor_at) }
+  bosses = extrude(boss_plan, reach - 1 mm)
+  sketch pilot_plan on xz(reach - 3 mm) { pilots = repeat(circle(d: 2.6 mm), at: front.visor_at) }
+  pilots = cut(pilot_plan, depth: 14 mm)
+
+  frame here = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.front, at: [0, lens_z])
+}

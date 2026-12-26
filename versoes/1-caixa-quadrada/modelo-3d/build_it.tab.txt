@@ -1,0 +1,2037 @@
+{
+ "title": "Build it",
+ "about": "Imprimir, comprar, soldar e montar tudo",
+ "show": "build",
+ "format": "4.159",
+ "buy": [
+  {
+   "name": "{material} 1,75 mm, branco",
+   "parts": [
+    "frente.part",
+    "traseira.part",
+    "presilha.part",
+    "roda.part",
+    "moldura.part"
+   ],
+   "note": "Cerca de {parts.mass as mass}, mais a sobra. Para: {parts}",
+   "inputs": [
+    "material = PLA or PETG"
+   ]
+  },
+  {
+   "name": "{material} 1,75 mm, turquesa",
+   "parts": [
+    "visor.part",
+    "dial.part",
+    "base_impressora.part",
+    "tampa_impressora.part"
+   ],
+   "note": "Cerca de {parts.mass as mass}, mais a sobra. Para: {parts}",
+   "inputs": [
+    "material = PLA or PETG"
+   ]
+  },
+  {
+   "name": "{material} 1,75 mm, magenta",
+   "parts": [
+    "botao.part"
+   ],
+   "note": "Cerca de {parts.mass as mass}, mais a sobra. Para: {parts}",
+   "inputs": [
+    "material = PLA or PETG"
+   ]
+  },
+  {
+   "name": "Placa perfurada dupla face, 10 × 22 cm",
+   "note": "Furos metalizados dos dois lados, passo 2,54 mm. A de uma face só não serve aqui.",
+   "size": [
+    "220 mm",
+    "100 mm",
+    "1.6 mm"
+   ],
+   "color": "#2f7d4f",
+   "holdable": [
+    "60 mm",
+    "40 mm"
+   ],
+   "kerf": "1 mm",
+   "pieces": [
+    "placa.part"
+   ],
+   "step": {
+    "mark": {
+     "title": "Marque a placa perfurada",
+     "note": "Escolha um furo para ser o centro da CAM 3.\nMarque {placa.length / 2 as length} para cada lado dele.\nA borda de baixo fica {frente.lens_z - ov7670.lens_shift - ov7670.side / 2 + 2.33 mm - placa.zmin as length} abaixo da primeira linha de pinos das câmeras.",
+     "do": [
+      "ruler",
+      "square"
+     ]
+    },
+    "title": "Corte a placa perfurada",
+    "note": "Prenda na mesa e serre devagar, do lado de fora do risco.\nUse máscara e óculos: o pó de fibra de vidro irrita.\nLimpe o pó com pano úmido.",
+    "do": {
+     "tool": "hacksaw",
+     "in": "clamps"
+    }
+   }
+  },
+  {
+   "name": "Módulo OV7670 de reserva",
+   "note": "Compre os seis do mesmo vendedor.",
+   "count": 1
+  },
+  {
+   "name": "Resistor 4,7 kΩ, 1/4 W",
+   "count": 7
+  },
+  {
+   "name": "Resistor 1 kΩ, 1/4 W",
+   "count": 1
+  },
+  {
+   "name": "Diodo 1N5817",
+   "count": 1
+  },
+  {
+   "name": "Capacitor cerâmico 100 nF (104)",
+   "count": 1
+  },
+  {
+   "name": "Fio flexível fino, AWG 28 a 30, várias cores",
+   "note": "Cerca de 10 m"
+  },
+  {
+   "name": "Fio AWG 22, vermelho e preto",
+   "note": "0,5 m de cada, para os 5 V"
+  },
+  {
+   "name": "Cabo JST-XH fêmea de 4 vias, 20 cm",
+   "note": "Já crimpado. Para os dados da impressora (J1).",
+   "count": 1
+  },
+  {
+   "name": "Cabo JST-XH fêmea de 2 vias, 20 cm, AWG 22",
+   "note": "Já crimpado. Para a força da impressora (J2).",
+   "count": 1
+  },
+  {
+   "name": "Estanho fino com fluxo, 0,6 a 0,8 mm"
+  },
+  {
+   "name": "Bastão de cola quente",
+   "count": 1
+  },
+  {
+   "name": "Cabo USB-C e power bank de 5 V / 3 A",
+   "note": "Fica fora da câmera."
+  }
+ ],
+ "tools": [
+  "Impressora 3D",
+  "Chave Phillips para M3",
+  "Ferro de solda",
+  "Alicate de corte",
+  "Multímetro",
+  "Régua e esquadro",
+  "Serra de arco",
+  "Furadeira e broca de 3,5 mm",
+  "Pistola de cola quente",
+  "Máscara e óculos"
+ ],
+ "inputs": [
+  "54 mm <= tela.length <= 59 mm",
+  "33 mm <= tela.across <= 35.5 mm",
+  "24 mm <= dial.size <= 30 mm"
+ ],
+ "made": {
+  "placa.part": "saw"
+ },
+ "before": [
+  {
+   "title": "Meça as suas peças antes de imprimir",
+   "note": "Câmera: placa de {ov7670.side as length}, e {lente.lens_tip as length} da placa até a ponta da lente.\nTela: placa de {tela.length as length} × {tela.across as length}.\nESP32: {esp32.length as length} × {esp32.across as length}.\nSe a sua for diferente, mude a medida no modelo primeiro."
+  },
+  {
+   "title": "Imprima primeiro as peças pequenas",
+   "note": "Comece pelo dial, pelo botão e pelas {presilha.count} presilhas.\nTeste o dial no eixo do encoder e um M3 em uma presilha.\nSe entrarem bem, imprima as peças grandes."
+  }
+ ],
+ "making": [
+  {
+   "parts": [
+    "placa.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Fure para os quatro parafusos",
+     "note": "Marque os quatro furos perto da borda de baixo.\nFure com broca de 3,5 mm, com madeira por baixo.",
+     "do": [
+      {
+       "tool": "ruler",
+       "on": "screws"
+      },
+      {
+       "tool": "drill",
+       "on": "screws",
+       "in": "scrap_board"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "Solde as duas barras do ESP32",
+   "note": "Elas ficam no verso da placa.\nA de baixo vai na primeira linha livre acima dos pinos das câmeras.\nDeixe o ESP32 encaixado nelas enquanto solda, para ficarem retas.",
+   "moves": [
+    {
+     "add": "soquetes_esp",
+     "on": "placa",
+     "from": "+y",
+     "up": "+y"
+    },
+    {
+     "add": "soquetes_esp_2",
+     "on": "placa",
+     "from": "+y"
+    }
+   ],
+   "solder": {
+    "parts": [
+     "soquetes_esp",
+     "soquetes_esp_2"
+    ],
+    "on": "placa"
+   }
+  },
+  {
+   "title": "Solde as cinco barras das câmeras",
+   "note": "Elas ficam na frente da placa, a CAM 3 no centro.\nConte 14 furos do centro de uma ao centro da outra.\nSolde um pino, confira se está reta, depois solde o resto.",
+   "moves": [
+    {
+     "add": [
+      "soquete_cam3",
+      "soquete_cam2",
+      "soquete_cam4",
+      "soquete_cam1",
+      "soquete_cam5"
+     ],
+     "on": "placa",
+     "from": "-y",
+     "up": "-y"
+    }
+   ],
+   "solder": {
+    "parts": [
+     "soquete_cam1",
+     "soquete_cam2",
+     "soquete_cam3",
+     "soquete_cam4",
+     "soquete_cam5"
+    ],
+    "on": "placa"
+   }
+  },
+  {
+   "title": "Solde o resto no verso",
+   "note": "Soquete do MCP23017, ainda sem o chip.\nCapacitor deitado: a faixa clara é o GND.\nJ1 (4 vias) e J2 (2 vias) com a boca para baixo.",
+   "moves": [
+    {
+     "add": "mcp23017",
+     "on": "placa",
+     "from": "+y",
+     "up": "+y"
+    },
+    {
+     "add": "capacitor",
+     "on": "placa",
+     "from": "+y"
+    },
+    {
+     "add": [
+      "j1",
+      "j2"
+     ],
+     "on": "placa",
+     "from": "+y"
+    }
+   ],
+   "solder": {
+    "parts": [
+     "mcp23017",
+     "capacitor",
+     "j1",
+     "j2"
+    ],
+    "on": "placa"
+   }
+  },
+  {
+   "title": "Ligue 3V3 e GND",
+   "note": "ESP 3V3: pinos 1 e 17 das cinco câmeras, 9 e 18 do MCP.\nESP GND: pino 2 das câmeras, 10, 15, 16 e 17 do MCP.\n100 nF entre os pinos 9 e 10 do MCP.\nSiga os nomes escritos na sua câmera. Vista pelo verso, a ordem espelha.",
+   "wires": [
+    {
+     "color": [
+      "#ff6a3d",
+      "#ff6a3d",
+      "black"
+     ],
+     "d": "0.7 mm",
+     "ends": "solder",
+     "from": [
+      [
+       "placa",
+       "-81.28 mm",
+       "26.4 mm",
+       "32.00 mm"
+      ],
+      [
+       "placa",
+       "-60.96 mm",
+       "26.4 mm",
+       "32.00 mm"
+      ],
+      [
+       "placa",
+       "-81.28 mm",
+       "26.4 mm",
+       "30.80 mm"
+      ]
+     ],
+     "to": [
+      [
+       "placa",
+       "-45.72 mm",
+       "26.4 mm",
+       "32.00 mm"
+      ],
+      [
+       "placa",
+       "-25.40 mm",
+       "26.4 mm",
+       "32.00 mm"
+      ],
+      [
+       "placa",
+       "-45.72 mm",
+       "26.4 mm",
+       "30.80 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "#ff6a3d",
+      "#ff6a3d",
+      "black"
+     ],
+     "d": "0.7 mm",
+     "ends": "solder",
+     "from": [
+      [
+       "placa",
+       "-45.72 mm",
+       "26.4 mm",
+       "32.00 mm"
+      ],
+      [
+       "placa",
+       "-25.40 mm",
+       "26.4 mm",
+       "32.00 mm"
+      ],
+      [
+       "placa",
+       "-45.72 mm",
+       "26.4 mm",
+       "30.80 mm"
+      ]
+     ],
+     "to": [
+      [
+       "placa",
+       "-10.16 mm",
+       "26.4 mm",
+       "31.00 mm"
+      ],
+      [
+       "placa",
+       "10.16 mm",
+       "26.4 mm",
+       "31.00 mm"
+      ],
+      [
+       "placa",
+       "-10.16 mm",
+       "26.4 mm",
+       "29.80 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "#ff6a3d",
+      "#ff6a3d",
+      "black"
+     ],
+     "d": "0.7 mm",
+     "ends": "solder",
+     "from": [
+      [
+       "placa",
+       "-10.16 mm",
+       "26.4 mm",
+       "31.00 mm"
+      ],
+      [
+       "placa",
+       "10.16 mm",
+       "26.4 mm",
+       "31.00 mm"
+      ],
+      [
+       "placa",
+       "-10.16 mm",
+       "26.4 mm",
+       "29.80 mm"
+      ]
+     ],
+     "to": [
+      [
+       "placa",
+       "25.40 mm",
+       "26.4 mm",
+       "31.00 mm"
+      ],
+      [
+       "placa",
+       "45.72 mm",
+       "26.4 mm",
+       "31.00 mm"
+      ],
+      [
+       "placa",
+       "25.40 mm",
+       "26.4 mm",
+       "29.80 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "#ff6a3d",
+      "#ff6a3d",
+      "black"
+     ],
+     "d": "0.7 mm",
+     "ends": "solder",
+     "from": [
+      [
+       "placa",
+       "25.40 mm",
+       "26.4 mm",
+       "31.00 mm"
+      ],
+      [
+       "placa",
+       "45.72 mm",
+       "26.4 mm",
+       "31.00 mm"
+      ],
+      [
+       "placa",
+       "25.40 mm",
+       "26.4 mm",
+       "29.80 mm"
+      ]
+     ],
+     "to": [
+      [
+       "placa",
+       "60.96 mm",
+       "26.4 mm",
+       "32.00 mm"
+      ],
+      [
+       "placa",
+       "81.28 mm",
+       "26.4 mm",
+       "32.00 mm"
+      ],
+      [
+       "placa",
+       "60.96 mm",
+       "26.4 mm",
+       "30.80 mm"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ligue os 12 fios de imagem",
+   "note": "D0 a D3: GPIO 4, 5, 6, 7 nos pinos 16, 15, 14, 13.\nD4 a D7: GPIO 15, 16, 17, 18 nos pinos 12, 11, 10, 9.\nXCLK: GPIO 1 no 8. PCLK: GPIO 2 no 7.\nVSYNC: GPIO 42 no 5. HREF: GPIO 41 no 6.\nCada fio passa pelas cinco câmeras.",
+   "wires": [
+    {
+     "color": [
+      "#8d5a35",
+      "#e23b3b",
+      "#f28a1c",
+      "#f5d327",
+      "#3fae4f",
+      "#3b7de0",
+      "#9b59d0",
+      "#a9b0b5",
+      "#ffffff",
+      "#19c3c9",
+      "#ff8ac2",
+      "#b7e04a"
+     ],
+     "d": "0.7 mm",
+     "ends": "solder",
+     "from": [
+      [
+       "placa",
+       "-63.50 mm",
+       "26.4 mm",
+       "30.80 mm"
+      ],
+      [
+       "placa",
+       "-63.50 mm",
+       "26.4 mm",
+       "32.00 mm"
+      ],
+      [
+       "placa",
+       "-66.04 mm",
+       "26.4 mm",
+       "30.80 mm"
+      ],
+      [
+       "placa",
+       "-66.04 mm",
+       "26.4 mm",
+       "32.00 mm"
+      ],
+      [
+       "placa",
+       "-68.58 mm",
+       "26.4 mm",
+       "30.80 mm"
+      ],
+      [
+       "placa",
+       "-68.58 mm",
+       "26.4 mm",
+       "32.00 mm"
+      ],
+      [
+       "placa",
+       "-71.12 mm",
+       "26.4 mm",
+       "30.80 mm"
+      ],
+      [
+       "placa",
+       "-71.12 mm",
+       "26.4 mm",
+       "32.00 mm"
+      ],
+      [
+       "placa",
+       "-73.66 mm",
+       "26.4 mm",
+       "30.80 mm"
+      ],
+      [
+       "placa",
+       "-73.66 mm",
+       "26.4 mm",
+       "32.00 mm"
+      ],
+      [
+       "placa",
+       "-76.20 mm",
+       "26.4 mm",
+       "32.00 mm"
+      ],
+      [
+       "placa",
+       "-76.20 mm",
+       "26.4 mm",
+       "30.80 mm"
+      ]
+     ],
+     "to": [
+      [
+       "placa",
+       "-27.94 mm",
+       "26.4 mm",
+       "30.80 mm"
+      ],
+      [
+       "placa",
+       "-27.94 mm",
+       "26.4 mm",
+       "32.00 mm"
+      ],
+      [
+       "placa",
+       "-30.48 mm",
+       "26.4 mm",
+       "30.80 mm"
+      ],
+      [
+       "placa",
+       "-30.48 mm",
+       "26.4 mm",
+       "32.00 mm"
+      ],
+      [
+       "placa",
+       "-33.02 mm",
+       "26.4 mm",
+       "30.80 mm"
+      ],
+      [
+       "placa",
+       "-33.02 mm",
+       "26.4 mm",
+       "32.00 mm"
+      ],
+      [
+       "placa",
+       "-35.56 mm",
+       "26.4 mm",
+       "30.80 mm"
+      ],
+      [
+       "placa",
+       "-35.56 mm",
+       "26.4 mm",
+       "32.00 mm"
+      ],
+      [
+       "placa",
+       "-38.10 mm",
+       "26.4 mm",
+       "30.80 mm"
+      ],
+      [
+       "placa",
+       "-38.10 mm",
+       "26.4 mm",
+       "32.00 mm"
+      ],
+      [
+       "placa",
+       "-40.64 mm",
+       "26.4 mm",
+       "32.00 mm"
+      ],
+      [
+       "placa",
+       "-40.64 mm",
+       "26.4 mm",
+       "30.80 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "#8d5a35",
+      "#e23b3b",
+      "#f28a1c",
+      "#f5d327",
+      "#3fae4f",
+      "#3b7de0",
+      "#9b59d0",
+      "#a9b0b5",
+      "#ffffff",
+      "#19c3c9",
+      "#ff8ac2",
+      "#b7e04a"
+     ],
+     "d": "0.7 mm",
+     "ends": "solder",
+     "from": [
+      [
+       "placa",
+       "-27.94 mm",
+       "26.4 mm",
+       "30.80 mm"
+      ],
+      [
+       "placa",
+       "-27.94 mm",
+       "26.4 mm",
+       "32.00 mm"
+      ],
+      [
+       "placa",
+       "-30.48 mm",
+       "26.4 mm",
+       "30.80 mm"
+      ],
+      [
+       "placa",
+       "-30.48 mm",
+       "26.4 mm",
+       "32.00 mm"
+      ],
+      [
+       "placa",
+       "-33.02 mm",
+       "26.4 mm",
+       "30.80 mm"
+      ],
+      [
+       "placa",
+       "-33.02 mm",
+       "26.4 mm",
+       "32.00 mm"
+      ],
+      [
+       "placa",
+       "-35.56 mm",
+       "26.4 mm",
+       "30.80 mm"
+      ],
+      [
+       "placa",
+       "-35.56 mm",
+       "26.4 mm",
+       "32.00 mm"
+      ],
+      [
+       "placa",
+       "-38.10 mm",
+       "26.4 mm",
+       "30.80 mm"
+      ],
+      [
+       "placa",
+       "-38.10 mm",
+       "26.4 mm",
+       "32.00 mm"
+      ],
+      [
+       "placa",
+       "-40.64 mm",
+       "26.4 mm",
+       "32.00 mm"
+      ],
+      [
+       "placa",
+       "-40.64 mm",
+       "26.4 mm",
+       "30.80 mm"
+      ]
+     ],
+     "to": [
+      [
+       "placa",
+       "7.62 mm",
+       "26.4 mm",
+       "29.80 mm"
+      ],
+      [
+       "placa",
+       "7.62 mm",
+       "26.4 mm",
+       "31.00 mm"
+      ],
+      [
+       "placa",
+       "5.08 mm",
+       "26.4 mm",
+       "29.80 mm"
+      ],
+      [
+       "placa",
+       "5.08 mm",
+       "26.4 mm",
+       "31.00 mm"
+      ],
+      [
+       "placa",
+       "2.54 mm",
+       "26.4 mm",
+       "29.80 mm"
+      ],
+      [
+       "placa",
+       "2.54 mm",
+       "26.4 mm",
+       "31.00 mm"
+      ],
+      [
+       "placa",
+       "0.00 mm",
+       "26.4 mm",
+       "29.80 mm"
+      ],
+      [
+       "placa",
+       "0.00 mm",
+       "26.4 mm",
+       "31.00 mm"
+      ],
+      [
+       "placa",
+       "-2.54 mm",
+       "26.4 mm",
+       "29.80 mm"
+      ],
+      [
+       "placa",
+       "-2.54 mm",
+       "26.4 mm",
+       "31.00 mm"
+      ],
+      [
+       "placa",
+       "-5.08 mm",
+       "26.4 mm",
+       "31.00 mm"
+      ],
+      [
+       "placa",
+       "-5.08 mm",
+       "26.4 mm",
+       "29.80 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "#8d5a35",
+      "#e23b3b",
+      "#f28a1c",
+      "#f5d327",
+      "#3fae4f",
+      "#3b7de0",
+      "#9b59d0",
+      "#a9b0b5",
+      "#ffffff",
+      "#19c3c9",
+      "#ff8ac2",
+      "#b7e04a"
+     ],
+     "d": "0.7 mm",
+     "ends": "solder",
+     "from": [
+      [
+       "placa",
+       "7.62 mm",
+       "26.4 mm",
+       "29.80 mm"
+      ],
+      [
+       "placa",
+       "7.62 mm",
+       "26.4 mm",
+       "31.00 mm"
+      ],
+      [
+       "placa",
+       "5.08 mm",
+       "26.4 mm",
+       "29.80 mm"
+      ],
+      [
+       "placa",
+       "5.08 mm",
+       "26.4 mm",
+       "31.00 mm"
+      ],
+      [
+       "placa",
+       "2.54 mm",
+       "26.4 mm",
+       "29.80 mm"
+      ],
+      [
+       "placa",
+       "2.54 mm",
+       "26.4 mm",
+       "31.00 mm"
+      ],
+      [
+       "placa",
+       "0.00 mm",
+       "26.4 mm",
+       "29.80 mm"
+      ],
+      [
+       "placa",
+       "0.00 mm",
+       "26.4 mm",
+       "31.00 mm"
+      ],
+      [
+       "placa",
+       "-2.54 mm",
+       "26.4 mm",
+       "29.80 mm"
+      ],
+      [
+       "placa",
+       "-2.54 mm",
+       "26.4 mm",
+       "31.00 mm"
+      ],
+      [
+       "placa",
+       "-5.08 mm",
+       "26.4 mm",
+       "31.00 mm"
+      ],
+      [
+       "placa",
+       "-5.08 mm",
+       "26.4 mm",
+       "29.80 mm"
+      ]
+     ],
+     "to": [
+      [
+       "placa",
+       "43.18 mm",
+       "26.4 mm",
+       "29.80 mm"
+      ],
+      [
+       "placa",
+       "43.18 mm",
+       "26.4 mm",
+       "31.00 mm"
+      ],
+      [
+       "placa",
+       "40.64 mm",
+       "26.4 mm",
+       "29.80 mm"
+      ],
+      [
+       "placa",
+       "40.64 mm",
+       "26.4 mm",
+       "31.00 mm"
+      ],
+      [
+       "placa",
+       "38.10 mm",
+       "26.4 mm",
+       "29.80 mm"
+      ],
+      [
+       "placa",
+       "38.10 mm",
+       "26.4 mm",
+       "31.00 mm"
+      ],
+      [
+       "placa",
+       "35.56 mm",
+       "26.4 mm",
+       "29.80 mm"
+      ],
+      [
+       "placa",
+       "35.56 mm",
+       "26.4 mm",
+       "31.00 mm"
+      ],
+      [
+       "placa",
+       "33.02 mm",
+       "26.4 mm",
+       "29.80 mm"
+      ],
+      [
+       "placa",
+       "33.02 mm",
+       "26.4 mm",
+       "31.00 mm"
+      ],
+      [
+       "placa",
+       "30.48 mm",
+       "26.4 mm",
+       "31.00 mm"
+      ],
+      [
+       "placa",
+       "30.48 mm",
+       "26.4 mm",
+       "29.80 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "#8d5a35",
+      "#e23b3b",
+      "#f28a1c",
+      "#f5d327",
+      "#3fae4f",
+      "#3b7de0",
+      "#9b59d0",
+      "#a9b0b5",
+      "#ffffff",
+      "#19c3c9",
+      "#ff8ac2",
+      "#b7e04a"
+     ],
+     "d": "0.7 mm",
+     "ends": "solder",
+     "from": [
+      [
+       "placa",
+       "43.18 mm",
+       "26.4 mm",
+       "29.80 mm"
+      ],
+      [
+       "placa",
+       "43.18 mm",
+       "26.4 mm",
+       "31.00 mm"
+      ],
+      [
+       "placa",
+       "40.64 mm",
+       "26.4 mm",
+       "29.80 mm"
+      ],
+      [
+       "placa",
+       "40.64 mm",
+       "26.4 mm",
+       "31.00 mm"
+      ],
+      [
+       "placa",
+       "38.10 mm",
+       "26.4 mm",
+       "29.80 mm"
+      ],
+      [
+       "placa",
+       "38.10 mm",
+       "26.4 mm",
+       "31.00 mm"
+      ],
+      [
+       "placa",
+       "35.56 mm",
+       "26.4 mm",
+       "29.80 mm"
+      ],
+      [
+       "placa",
+       "35.56 mm",
+       "26.4 mm",
+       "31.00 mm"
+      ],
+      [
+       "placa",
+       "33.02 mm",
+       "26.4 mm",
+       "29.80 mm"
+      ],
+      [
+       "placa",
+       "33.02 mm",
+       "26.4 mm",
+       "31.00 mm"
+      ],
+      [
+       "placa",
+       "30.48 mm",
+       "26.4 mm",
+       "31.00 mm"
+      ],
+      [
+       "placa",
+       "30.48 mm",
+       "26.4 mm",
+       "29.80 mm"
+      ]
+     ],
+     "to": [
+      [
+       "placa",
+       "78.74 mm",
+       "26.4 mm",
+       "30.80 mm"
+      ],
+      [
+       "placa",
+       "78.74 mm",
+       "26.4 mm",
+       "32.00 mm"
+      ],
+      [
+       "placa",
+       "76.20 mm",
+       "26.4 mm",
+       "30.80 mm"
+      ],
+      [
+       "placa",
+       "76.20 mm",
+       "26.4 mm",
+       "32.00 mm"
+      ],
+      [
+       "placa",
+       "73.66 mm",
+       "26.4 mm",
+       "30.80 mm"
+      ],
+      [
+       "placa",
+       "73.66 mm",
+       "26.4 mm",
+       "32.00 mm"
+      ],
+      [
+       "placa",
+       "71.12 mm",
+       "26.4 mm",
+       "30.80 mm"
+      ],
+      [
+       "placa",
+       "71.12 mm",
+       "26.4 mm",
+       "32.00 mm"
+      ],
+      [
+       "placa",
+       "68.58 mm",
+       "26.4 mm",
+       "30.80 mm"
+      ],
+      [
+       "placa",
+       "68.58 mm",
+       "26.4 mm",
+       "32.00 mm"
+      ],
+      [
+       "placa",
+       "66.04 mm",
+       "26.4 mm",
+       "32.00 mm"
+      ],
+      [
+       "placa",
+       "66.04 mm",
+       "26.4 mm",
+       "30.80 mm"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ligue SDA e SCL",
+   "note": "SDA: GPIO 40 no pino 4 das câmeras e 13 do MCP.\nSCL: GPIO 39 no pino 3 das câmeras e 12 do MCP.\nUm resistor de 4,7 kΩ de cada fio para 3V3.",
+   "wires": [
+    {
+     "color": [
+      "#4aa3ff",
+      "#ffe45c"
+     ],
+     "d": "0.7 mm",
+     "ends": "solder",
+     "from": [
+      [
+       "placa",
+       "-78.74 mm",
+       "26.4 mm",
+       "30.80 mm"
+      ],
+      [
+       "placa",
+       "-78.74 mm",
+       "26.4 mm",
+       "32.00 mm"
+      ]
+     ],
+     "to": [
+      [
+       "placa",
+       "-43.18 mm",
+       "26.4 mm",
+       "30.80 mm"
+      ],
+      [
+       "placa",
+       "-43.18 mm",
+       "26.4 mm",
+       "32.00 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "#4aa3ff",
+      "#ffe45c"
+     ],
+     "d": "0.7 mm",
+     "ends": "solder",
+     "from": [
+      [
+       "placa",
+       "-43.18 mm",
+       "26.4 mm",
+       "30.80 mm"
+      ],
+      [
+       "placa",
+       "-43.18 mm",
+       "26.4 mm",
+       "32.00 mm"
+      ]
+     ],
+     "to": [
+      [
+       "placa",
+       "-7.62 mm",
+       "26.4 mm",
+       "29.80 mm"
+      ],
+      [
+       "placa",
+       "-7.62 mm",
+       "26.4 mm",
+       "31.00 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "#4aa3ff",
+      "#ffe45c"
+     ],
+     "d": "0.7 mm",
+     "ends": "solder",
+     "from": [
+      [
+       "placa",
+       "-7.62 mm",
+       "26.4 mm",
+       "29.80 mm"
+      ],
+      [
+       "placa",
+       "-7.62 mm",
+       "26.4 mm",
+       "31.00 mm"
+      ]
+     ],
+     "to": [
+      [
+       "placa",
+       "27.94 mm",
+       "26.4 mm",
+       "29.80 mm"
+      ],
+      [
+       "placa",
+       "27.94 mm",
+       "26.4 mm",
+       "31.00 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "#4aa3ff",
+      "#ffe45c"
+     ],
+     "d": "0.7 mm",
+     "ends": "solder",
+     "from": [
+      [
+       "placa",
+       "27.94 mm",
+       "26.4 mm",
+       "29.80 mm"
+      ],
+      [
+       "placa",
+       "27.94 mm",
+       "26.4 mm",
+       "31.00 mm"
+      ]
+     ],
+     "to": [
+      [
+       "placa",
+       "63.50 mm",
+       "26.4 mm",
+       "30.80 mm"
+      ],
+      [
+       "placa",
+       "63.50 mm",
+       "26.4 mm",
+       "32.00 mm"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ligue o PWDN de cada câmera",
+   "note": "Pinos 21, 22, 23, 24 e 25 do MCP, na ordem CAM 1 a CAM 5.\nVão no pino 18 de cada câmera, um fio só para cada.\nUm resistor de 4,7 kΩ de cada fio para 3V3.",
+   "wires": [
+    {
+     "color": [
+      "#ff9ec7"
+     ],
+     "d": "0.7 mm",
+     "ends": "solder",
+     "from": [
+      "placa",
+      "-44.0 mm",
+      "26.4 mm",
+      "27 mm"
+     ],
+     "to": [
+      "placa",
+      "-60.96 mm",
+      "26.4 mm",
+      "30.80 mm"
+     ]
+    },
+    {
+     "color": [
+      "#ffb46b"
+     ],
+     "d": "0.7 mm",
+     "ends": "solder",
+     "from": [
+      "placa",
+      "-41.5 mm",
+      "26.4 mm",
+      "27 mm"
+     ],
+     "to": [
+      "placa",
+      "-25.40 mm",
+      "26.4 mm",
+      "30.80 mm"
+     ]
+    },
+    {
+     "color": [
+      "#ffe98a"
+     ],
+     "d": "0.7 mm",
+     "ends": "solder",
+     "from": [
+      "placa",
+      "-38.9 mm",
+      "26.4 mm",
+      "27 mm"
+     ],
+     "to": [
+      "placa",
+      "10.16 mm",
+      "26.4 mm",
+      "29.80 mm"
+     ]
+    },
+    {
+     "color": [
+      "#a8e6a1"
+     ],
+     "d": "0.7 mm",
+     "ends": "solder",
+     "from": [
+      "placa",
+      "-36.4 mm",
+      "26.4 mm",
+      "27 mm"
+     ],
+     "to": [
+      "placa",
+      "45.72 mm",
+      "26.4 mm",
+      "29.80 mm"
+     ]
+    },
+    {
+     "color": [
+      "#a5c8ff"
+     ],
+     "d": "0.7 mm",
+     "ends": "solder",
+     "from": [
+      "placa",
+      "-33.8 mm",
+      "26.4 mm",
+      "27 mm"
+     ],
+     "to": [
+      "placa",
+      "81.28 mm",
+      "26.4 mm",
+      "30.80 mm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ligue os conectores da impressora",
+   "note": "J2: pino 1 nos 5 V, pino 2 no GND, com fio grosso.\nJ1: pino 3 no GPIO 8, pino 4 no GND, pino 1 livre.\nJ1 pino 2 no GPIO 3, passando pelo resistor de 1 kΩ.\nCapacitor entre 5 V e GND.",
+   "wires": [
+    {
+     "color": [
+      "red",
+      "black"
+     ],
+     "d": "1.2 mm",
+     "ends": "solder",
+     "from": [
+      "placa",
+      "61 mm",
+      "26.8 mm",
+      "18 mm"
+     ],
+     "to": [
+      "placa",
+      "35.5 mm",
+      "26.8 mm",
+      "20 mm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ligue os 5 V ao ESP32",
+   "note": "Fio grosso da entrada USB-C para os 5 V e o GND da placa.\nDos 5 V ao pino 5V do ESP, passe pelo diodo 1N5817.\nA faixa do diodo fica do lado do ESP.",
+   "wires": [
+    {
+     "color": [
+      "red",
+      "black"
+     ],
+     "d": "1.2 mm",
+     "ends": "solder",
+     "from": [
+      "usb_c",
+      "89.5 mm",
+      "34 mm",
+      "18.3 mm"
+     ],
+     "to": [
+      "placa",
+      "74 mm",
+      "26.8 mm",
+      "20 mm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Solde os fios da tela",
+   "note": "Fios de 12 cm. Corte os pinos da tela curtos e solde direto.\nVCC e LED em 3V3, GND no GND.\nSCK: GPIO 12. SDA: GPIO 11. A0: GPIO 14. CS: GPIO 10.\nRESET: pino 1 do MCP.\nSD_SCK: 12. SD_MOSI: 11. SD_MISO: 13. SD_CS: 9.",
+   "wires": [
+    {
+     "color": [
+      "red",
+      "black",
+      "#3fae4f",
+      "white",
+      "#f28a1c",
+      "#3b7de0",
+      "#f5d327",
+      "#ff6a3d"
+     ],
+     "d": "0.7 mm",
+     "ends": "solder",
+     "from": [
+      [
+       "tela",
+       "43.5 mm",
+       "36 mm",
+       "30.4 mm"
+      ],
+      [
+       "tela",
+       "43.5 mm",
+       "36 mm",
+       "48.1 mm"
+      ]
+     ],
+     "to": [
+      [
+       "placa",
+       "37 mm",
+       "26.6 mm",
+       "40 mm"
+      ],
+      [
+       "placa",
+       "37 mm",
+       "26.6 mm",
+       "57.8 mm"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Solde os fios do encoder e do botão",
+   "note": "Encoder: CLK no GPIO 47, DT no GPIO 21, SW no pino 3 do MCP.\nO + do encoder vai em 3V3, nunca em 5 V.\nBotão: um lado no pino 2 do MCP, o outro no GND.\nUse dois pinos em diagonal na chave.",
+   "wires": [
+    {
+     "color": [
+      "#19c3c9",
+      "#ff8ac2",
+      "#b7e04a",
+      "red",
+      "black"
+     ],
+     "d": "0.7 mm",
+     "ends": "solder",
+     "from": [
+      [
+       "encoder",
+       "-52 mm",
+       "33 mm",
+       "47 mm"
+      ],
+      [
+       "encoder",
+       "-52 mm",
+       "33 mm",
+       "37 mm"
+      ]
+     ],
+     "to": [
+      [
+       "placa",
+       "-38 mm",
+       "26.6 mm",
+       "50 mm"
+      ],
+      [
+       "placa",
+       "-38 mm",
+       "26.6 mm",
+       "40 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "#ff3f7f",
+      "black"
+     ],
+     "d": "0.7 mm",
+     "ends": "solder",
+     "from": [
+      [
+       "chave",
+       "-81 mm",
+       "30.5 mm",
+       "57 mm"
+      ],
+      [
+       "chave",
+       "-71 mm",
+       "38.5 mm",
+       "57 mm"
+      ]
+     ],
+     "to": [
+      [
+       "placa",
+       "-60 mm",
+       "26.6 mm",
+       "60 mm"
+      ],
+      [
+       "placa",
+       "-56 mm",
+       "26.6 mm",
+       "60 mm"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Procure curtos antes de ligar",
+   "note": "Tudo desligado, sem ESP, chip nem câmeras.\nMultímetro no apito: 5 V com GND e 3V3 com GND não podem apitar.\nConfira cada fio da lista de ponta a ponta.",
+   "show": [
+    "placa"
+   ]
+  },
+  {
+   "title": "Teste com uma câmera",
+   "note": "Encaixe o chip MCP23017, o ESP32 e só a CAM 3.\nPrograme pela porta USB do ESP. O programa da câmera ainda precisa ser escrito.\nTeste PSRAM, tela, cartão, encoder, botão e a imagem.\nAo programar pelo ESP, deixe o power bank desligado.",
+   "moves": [
+    {
+     "add": "esp32",
+     "on": "soquetes_esp",
+     "from": "+y",
+     "up": "+y",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": [
+      "cam3",
+      "lente3"
+     ],
+     "on": "soquete_cam3",
+     "from": "-y",
+     "up": "-y",
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Teste com duas câmeras",
+   "note": "Encaixe a CAM 2 e alterne entre as duas várias vezes.\nImagem limpa nas duas: siga em frente.\nRiscos ou falhas: pare aqui, antes de fechar a caixa.",
+   "moves": [
+    {
+     "add": [
+      "cam2",
+      "lente2"
+     ],
+     "on": "soquete_cam2",
+     "from": "-y",
+     "up": "-y",
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Encaixe as outras três câmeras",
+   "note": "Tire uma sequência com as cinco.\nTire a película das lentes.",
+   "moves": [
+    {
+     "add": [
+      "cam1",
+      "lente1",
+      "cam4",
+      "lente4",
+      "cam5",
+      "lente5"
+     ],
+     "on": "placa",
+     "from": "-y",
+     "up": "-y",
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Parafuse o visor na frente",
+   "note": "Quatro M3 × {parafuso.length as length}, por dentro.\nAperte só até encostar: a rosca é no plástico.",
+   "moves": [
+    {
+     "add": "visor",
+     "on": "frente",
+     "from": "-y",
+     "up": "+y"
+    },
+    {
+     "add": [
+      "m3_visor1",
+      "m3_visor2",
+      "m3_visor3",
+      "m3_visor4"
+     ],
+     "on": "frente",
+     "from": "+y",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Monte a placa na frente",
+   "note": "As lentes entram nos cinco furos do visor.\nConfira por fora se estão centradas.\nQuatro M3 × {parafuso.length as length} na borda de baixo.",
+   "moves": [
+    {
+     "add": "placa",
+     "on": "frente",
+     "from": "+y",
+     "up": "+y"
+    },
+    {
+     "add": "m3_placa",
+     "on": "placa",
+     "from": "+y",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Ponha a porca de 1/4 na traseira",
+   "note": "Ela cai no encaixe sextavado do piso.\nUm pingo de cola quente segura, sem entrar na rosca.",
+   "moves": [
+    {
+     "add": "porca_14",
+     "on": "traseira",
+     "from": "-y",
+     "up": "-y",
+     "slide": [
+      0,
+      0,
+      "8 mm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Monte o botão de foto",
+   "note": "Ponha o botão no furo, por dentro.\nDeslize a chave por baixo até passar o ressalto.\nAperte algumas vezes: tem de dar clique.",
+   "moves": [
+    {
+     "add": "botao",
+     "on": "traseira",
+     "from": "-y",
+     "up": "-y",
+     "slide": [
+      0,
+      0,
+      "-4.7 mm"
+     ]
+    },
+    {
+     "add": [
+      "chave",
+      "pino_chave"
+     ],
+     "on": "traseira",
+     "from": "-y",
+     "by": "snap",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Monte a tela",
+   "note": "Vidro para fora, leitor de cartão do lado da fenda.\nPonha um cartão para conferir o alinhamento e tire.\nQuatro presilhas, com M3 × {parafuso.length as length}.",
+   "moves": [
+    {
+     "add": "vidro_tela",
+     "on": "traseira",
+     "from": "-y",
+     "up": "-y"
+    },
+    {
+     "add": "tela",
+     "on": "traseira",
+     "from": "-y"
+    },
+    {
+     "add": "presilha_tela_a",
+     "on": "tela",
+     "from": "-y"
+    },
+    {
+     "add": "m3_tela_a",
+     "on": "presilha_tela_a",
+     "from": "-y",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "presilha_tela_b",
+     "on": "tela",
+     "from": "-y"
+    },
+    {
+     "add": "m3_tela_b",
+     "on": "presilha_tela_b",
+     "from": "-y",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "presilha_tela_c",
+     "on": "tela",
+     "from": "-y"
+    },
+    {
+     "add": "m3_tela_c",
+     "on": "presilha_tela_c",
+     "from": "-y",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "presilha_tela_d",
+     "on": "tela",
+     "from": "-y"
+    },
+    {
+     "add": "m3_tela_d",
+     "on": "presilha_tela_d",
+     "from": "-y",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Monte o encoder",
+   "note": "O eixo sai pelo furo redondo.\nDuas presilhas, com M3 × {parafuso.length as length}.",
+   "moves": [
+    {
+     "add": "eixo",
+     "on": "traseira",
+     "from": "-y",
+     "up": "-y"
+    },
+    {
+     "add": "encoder",
+     "on": "traseira",
+     "from": "-y"
+    },
+    {
+     "add": "presilha_dial_a",
+     "on": "encoder",
+     "from": "-y"
+    },
+    {
+     "add": "m3_dial_a",
+     "on": "presilha_dial_a",
+     "from": "-y",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "presilha_dial_b",
+     "on": "encoder",
+     "from": "-y"
+    },
+    {
+     "add": "m3_dial_b",
+     "on": "presilha_dial_b",
+     "from": "-y",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Encaixe a entrada USB-C",
+   "note": "Ela desliza na prateleira, com a boca no furo da lateral.\nTeste com um cabo e fixe com cola quente nas bordas.",
+   "moves": [
+    {
+     "add": "usb_c",
+     "on": "traseira",
+     "from": "-y",
+     "up": "-y",
+     "with": "glue_gun"
+    }
+   ]
+  },
+  {
+   "title": "Feche a câmera",
+   "note": "Dobre os fios para longe das lentes, das torres e da borda.\nTeste tudo mais uma vez com a caixa encostada.\nQuatro M3 × {m3_fecho.length as length} de cabeça chata.\nDepois de fechar, a porta USB do ESP fica por dentro.",
+   "moves": [
+    {
+     "add": "traseira",
+     "on": "frente",
+     "from": "+y",
+     "up": "+y"
+    },
+    {
+     "add": "m3_fecho",
+     "on": "traseira",
+     "from": "+y",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Ponha o dial e o cartão",
+   "note": "Alinhe o lado chato do eixo e empurre o dial.\nEle tem de apertar e dar clique.\nO cartão entra pela fenda da lateral.",
+   "moves": [
+    {
+     "add": "dial",
+     "on": "eixo",
+     "from": "+y",
+     "up": "+y",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "cartao_sd",
+     "on": "tela",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Monte a roda de aperto do módulo",
+   "note": "Encaixe a cabeça do parafuso na roda.\nPonha a roda antes da impressora: depois não passa mais.\nO parafuso sobe pelo furo de cima.",
+   "moves": [
+    {
+     "add": "modulo.parafuso_14",
+     "on": "modulo.roda",
+     "from": "-z",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "modulo.roda",
+     "on": "modulo.base",
+     "from": "+y",
+     "up": "+y",
+     "slide": [
+      0,
+      0,
+      "-15 mm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Monte a impressora",
+   "note": "Ela entra pela frente do módulo.\nA moldura branca vai por cima e segura a borda dela.\nQuatro M3 × {parafuso.length as length}, apertados por dentro.\nConfira se a porta do papel abre toda.",
+   "moves": [
+    {
+     "add": "modulo.impressora",
+     "on": "modulo.base",
+     "from": "-y",
+     "up": "-y"
+    },
+    {
+     "add": "modulo.moldura",
+     "on": "modulo.impressora",
+     "from": "-y"
+    },
+    {
+     "add": [
+      "modulo.m3_moldura1",
+      "modulo.m3_moldura2",
+      "modulo.m3_moldura3",
+      "modulo.m3_moldura4"
+     ],
+     "on": "modulo.base",
+     "from": "+y",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Confira os cabos da impressora",
+   "note": "Compare com o manual da sua: ela tem de aceitar 5 V.\nLigue-a sozinha e meça o TXD parado.\nTem de dar 3,3 V. Se der 5 V, não ligue no ESP.\nPasse os cabos J1 e J2 pela janela de cima.",
+   "show": [
+    "modulo.impressora"
+   ]
+  },
+  {
+   "title": "Feche o módulo",
+   "note": "A roda aparece pela fenda da tampa.\nQuatro M3 × {modulo.parafusos_tampa.length as length} de cabeça chata.",
+   "moves": [
+    {
+     "add": "modulo.tampa",
+     "on": "modulo.base",
+     "from": "+y",
+     "up": "+y"
+    },
+    {
+     "add": "modulo.parafusos_tampa",
+     "on": "modulo.tampa",
+     "from": "+y",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Ligue os cabos J1 e J2",
+   "note": "Com tudo desligado, encaixe os dois por baixo da câmera.\nJ1 são os dados, com 4 fios. J2 é a força, com 2.\nConfira a polaridade do J2 antes: trocada, queima a impressora.",
+   "wires": [
+    {
+     "color": [
+      "white",
+      "#b7e04a",
+      "#cfd3d6",
+      "black"
+     ],
+     "d": "1 mm",
+     "ends": [
+      "attached",
+      "plug"
+     ],
+     "from": [
+      "modulo.impressora",
+      "40 mm",
+      "34 mm",
+      "-30 mm"
+     ],
+     "to": [
+      "j1",
+      "47 mm",
+      "29.2 mm",
+      "4 mm"
+     ]
+    },
+    {
+     "color": [
+      "red",
+      "black"
+     ],
+     "d": "1.4 mm",
+     "ends": [
+      "attached",
+      "plug"
+     ],
+     "from": [
+      "modulo.impressora",
+      "48 mm",
+      "34 mm",
+      "-40 mm"
+     ],
+     "to": [
+      "j2",
+      "61 mm",
+      "29.2 mm",
+      "4 mm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Junte a câmera e o módulo",
+   "note": "Guie a sobra dos cabos para dentro do módulo.\nOs dois pinos entram nos furos.\nGire a roda até firmar.\nSem o módulo, a mesma rosca serve para tripé.",
+   "moves": [
+    {
+     "add": "modulo.base",
+     "on": "traseira",
+     "from": "-z",
+     "up": "+z"
+    }
+   ]
+  }
+ ]
+}

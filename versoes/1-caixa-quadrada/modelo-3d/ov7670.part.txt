@@ -1,0 +1,19 @@
+partdown 3
+part "Módulo OV7670" {
+  color "#1d4fa3"
+  mass 6 g
+  bought
+  designation "Módulo de câmera OV7670 sem FIFO, 18 pinos"
+  // rough: tamanhos típicos do módulo de 2 euros; medir um antes de imprimir
+  param side = 35 mm in 32..35.4 mm "Lado da placa"
+  param lens_shift = 4 mm in 0..6 mm "Lente acima do centro da placa"
+  // Placa: a origem fica no eixo da lente, na frente da placa
+  sketch board_plan on xz(-1.6 mm) { board = rect(side, side, center: [0, -lens_shift], corner: 1 mm) }
+  board = extrude(board_plan, 1.6 mm)
+  corner_holes = hole(board.front, at: grid(center: [0, -lens_shift], count: [2, 2], step: [side - 5 mm, side - 5 mm]), d: 3 mm)
+  // Conector de 18 pinos, virado para trás
+  sketch header_plan on xz(-4.1 mm) { header = rect(22.9 mm, 5.1 mm, center: [0, -lens_shift - side / 2 + 3.6 mm]) }
+  header = extrude(header_plan, 2.5 mm)
+  color header "#1b1b1d"
+  frame here = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

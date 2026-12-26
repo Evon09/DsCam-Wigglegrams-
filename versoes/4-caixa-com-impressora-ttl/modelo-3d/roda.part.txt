@@ -1,0 +1,20 @@
+partdown 3
+part "Roda de aperto" {
+  material "PLA"
+  color "#f4f3ee"
+  made by print(walls: 4, infill: 40)
+  or made by print(walls: 4, infill: 40), material "PETG"
+  param size = 40 mm in 38..42 mm "Diâmetro da roda"
+  // Disco recartilhado; a cabeça sextavada entra por baixo
+  sketch plan on xy { disc = circle(d: size) }
+  wheel = extrude(plan, 6.6 mm, down: true)
+  bevel = chamfer(edges(wheel.top + wheel.bottom, wheel.sides), 0.8 mm)
+  sketch flute_plan on wheel.top { flutes = spin(circle(d: 3 mm, center: [size / 2 + 0.5 mm, 0]), count: 30) }
+  flutes = cut(flute_plan)
+  bore = hole(wheel.top, at: [0, 0], d: 6.8 mm)
+  sketch hex_plan on wheel.bottom { hex = ngon(6, across: 11.4 mm) }
+  hex = cut(hex_plan, depth: 5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame head = place(origin: [0, 0, -1.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(wheel.top, at: [0, 0])
+}

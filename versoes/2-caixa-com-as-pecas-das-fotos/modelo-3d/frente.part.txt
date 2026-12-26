@@ -1,0 +1,76 @@
+partdown 3
+part "Frente da câmera" {
+  material "PLA"
+  color "#f4f3ee"
+  made by print(walls: 3, infill: 15)
+  or made by print(walls: 3, infill: 15), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+
+  param width = 208 mm in 206..214 mm "Largura da câmera"
+  param height = 72 mm in 72..84 mm "Altura da câmera"
+  param depth = 46 mm in 46..56 mm "Profundidade sem o visor"
+  param seam = 22 mm in 21..23 mm "Emenda, medida da frente"
+  param corner = 14 mm in 10..16 mm "Raio dos cantos"
+  param wall = 2.4 mm in 2..3 mm "Parede"
+  param lens_pitch = 35.56 mm in 35.5..37 mm "Distância entre lentes"
+  param lens_z = 51.5 mm in 50..53 mm "Altura das lentes"
+  param board_y = 24.6 mm in 23..27 mm "Frente da placa perfurada"
+  let post_x = width / 2 - 8.5 mm
+  let posts_at = mirrored([[post_x, 10 mm], [post_x, height - 10 mm]], across: y)
+  let screws_at = [[-84 mm, 9.5 mm], [-28 mm, 9.5 mm], [28 mm, 9.5 mm], [84 mm, 9.5 mm]]
+  let visor_at = [[-53.34 mm, lens_z + 9 mm], [-17.78 mm, lens_z - 9 mm], [17.78 mm, lens_z - 9 mm], [53.34 mm, lens_z + 9 mm]]
+
+  // Corpo com cantos redondos, como um portátil
+  sketch face on xz { outline = rect(width, height, center: [0, height / 2], corner: corner) }
+  body = extrude(face, seam, down: true)
+  // Chanfro de 45 graus, que imprime sem suporte com a frente na mesa
+  bevel = chamfer(edges(body.front, body.sides), 3 mm)
+  soft = fillet(edges(bevel, body.sides), 4 mm)
+  hollow = shell(open: body.back, wall: wall)
+  // Rebaixo que recebe a aba da traseira
+  seam_groove = lip(body.back, along: hollow, width: 1.4 mm, height: -2.7 mm)
+
+  // Passagem das cinco lentes, escondida atrás do visor
+  lens_holes = hole(body.front, at: row(from: [-2 * lens_pitch, lens_z], to: [2 * lens_pitch, lens_z], count: 5), d: 27 mm, depth: 4 mm)
+  visor_holes = hole(body.front, at: visor_at, d: 3.4 mm, depth: 4 mm)
+
+  // Frisos que continuam no módulo da impressora
+  sketch groove_plan on xz {
+    line = slot(from: [64 mm, 8 mm], to: [64 mm, 29 mm], width: 1.8 mm)
+    right = repeat(line, at: row(from: [0, 0], to: [28 mm, 0], count: 5))
+    outline = right + mirror(right, across: y)
+  }
+  grooves = cut(groove_plan, depth: 0.8 mm)
+
+  // Torres com degrau: a ponta fina passa ao lado da placa e recebe os parafusos que fecham a caixa
+  sketch post_plan on xz(-2.2 mm) { towers = repeat(circle(d: 10.6 mm), at: posts_at) }
+  towers = extrude(post_plan, seam - 5.2 mm, down: true)
+  sketch pin_plan on xz(-10 mm) { pins = repeat(circle(d: 7.2 mm), at: posts_at) }
+  pins = extrude(pin_plan, board_y - 8.2 mm, down: true)
+  sketch pin_pilot on xz(-12 mm) { pilots = repeat(circle(d: 2.6 mm), at: posts_at) }
+  pin_pilots = cut(pin_pilot, depth: 20 mm)
+
+  // Apoios da placa perfurada, com nervura até o fundo
+  sketch stand_plan on xz(-2.2 mm) { stands = repeat(circle(d: 7.5 mm), at: screws_at) }
+  stands = extrude(stand_plan, board_y - 2.2 mm, down: true)
+  sketch rib_plan on xz(-2.2 mm) { ribs = repeat(rect(2.4 mm, 8 mm, center: [0, -4 mm]), at: screws_at) }
+  ribs = extrude(rib_plan, 15 mm, down: true)
+  sketch stand_pilot on xz(-14 mm) { pilots = repeat(circle(d: 2.6 mm), at: screws_at) }
+  stand_pilots = cut(stand_pilot, depth: 14 mm)
+
+  // Lugar de cada câmera: eixo da lente, na frente da placa azul
+  param cam_y = 12 mm in 11..13 mm "Frente das placas das câmeras"
+  frame cam_1 = place(origin: [-2 * lens_pitch, cam_y, lens_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame cam_2 = place(origin: [-lens_pitch, cam_y, lens_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame cam_3 = place(origin: [0, cam_y, lens_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame cam_4 = place(origin: [lens_pitch, cam_y, lens_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame cam_5 = place(origin: [2 * lens_pitch, cam_y, lens_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame visor_seat_1 = place(origin: [-53.34 mm, wall, lens_z + 9 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame visor_seat_2 = place(origin: [-17.78 mm, wall, lens_z - 9 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame visor_seat_3 = place(origin: [17.78 mm, wall, lens_z - 9 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame visor_seat_4 = place(origin: [53.34 mm, wall, lens_z + 9 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame esp_row_2 = place(origin: [0, 0, 25.4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame here = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame dock = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame print_bed = place(body.front, at: [0, 20 mm])
+}

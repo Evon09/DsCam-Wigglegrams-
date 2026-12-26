@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Tela da dsiCam</title>
+<meta name="claude:search" content="Simulador da interface de uma câmera digital caseira de cinco lentes, em uma tela de 160 por 128 pontos. A pessoa gira o dial, aperta o botão verde, tira fotos, vê o wigglegram, abre o álbum e imprime. Visual de portátil dos anos 2000, branco, azul-água e verde-lima, com ondas de jardim zen e um tema vaporwave. Também: menu, protótipo, telas da câmera.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1a1f);--ink:light-dark(#173540,#e6f5f9);--soft:light-dark(#46656f,#a3c2cb);--pool:light-dark(#86d4e8,#12414f);--wave:light-dark(#a9e2f0,#1b5666);--line:light-dark(#c6e0e8,#27454f);--go:#b5dc3a;--goink:#22380a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 "M PLUS Rounded 1c","Nunito","Segoe UI",sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,3.4vw,52px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+.pool{background:var(--pool);position:relative;overflow:hidden}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.05;font-weight:800;margin:0 0 8px}
+h2{font-size:clamp(25px,3vw,34px);line-height:1.1;font-weight:800;margin:0 0 8px}
+h3{font-size:18px;line-height:1.25;font-weight:800;margin:10px 0 2px}
+p{margin:0 0 10px;max-width:66ch}
+button{font:inherit;font-weight:700;color:inherit;min-height:44px;border:2px solid var(--ink);background:var(--bg);border-radius:22px;padding:6px 18px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lime{background:var(--go);color:var(--goink)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+canvas{display:block;image-rendering:pixelated}
+.cam{position:relative;margin:clamp(40px,5vw,58px) 0 20px}
+.cam::before{content:"";position:absolute;inset:auto 2% -16px 2%;height:40px;border-radius:50%;background:#0d4a5c40}
+#botao{position:absolute;top:-24px;right:13%;width:132px;height:44px;min-height:0;border:0;border-radius:20px 20px 0 0;background:linear-gradient(#d6f27a,#a5cf2b);padding:0;color:#22380a;font-size:15px;line-height:1;padding-bottom:16px}
+#botao:active{top:-18px}
+.shell{position:relative;display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:clamp(14px,3vw,44px);align-items:center;background:linear-gradient(#ffffff,#eef4f6 55%,#dde8ec);border-radius:clamp(28px,5vw,58px);padding:clamp(16px,3.2vw,42px);overflow:hidden;box-shadow:inset 0 3px 0 #fff,inset 0 -8px 0 #c5d6dc}
+.lcd{position:relative;z-index:1;background:#22343b;padding:clamp(7px,1.1vw,14px);border-radius:clamp(10px,1.6vw,20px);box-shadow:0 0 0 clamp(5px,.8vw,10px) #f4f9fa,0 0 0 clamp(7px,1vw,13px) #5cc4de}
+.lcd canvas{width:100%;height:auto;border-radius:4px}
+.lado{position:relative;display:grid;place-items:center;aspect-ratio:1}
+.lado svg{position:absolute;width:190%;height:190%;left:-45%;top:-45%;pointer-events:none}
+#dial{position:relative;width:58%;aspect-ratio:1;border:0;border-radius:50%;padding:0;min-height:0;background:none;touch-action:none;cursor:grab}
+#dial:active{cursor:grabbing}#dial svg{position:static;width:100%;height:100%;pointer-events:none;display:block}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:26px}
+.duo{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.duo svg{width:100%;height:auto;display:block}
+label{display:inline-flex;align-items:center;gap:10px;font-weight:700;min-height:44px;cursor:pointer}
+input{width:24px;height:24px;accent-color:#7fae14;margin:0}
+.telas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:26px 24px;margin-top:20px}
+.telas button{display:block;width:100%;padding:8px;border:0;border-radius:16px;background:#22343b}
+.telas canvas{width:100%;height:auto;border-radius:3px}
+.telas p{font-size:15px;color:var(--soft);line-height:1.4;margin:0}
+.real{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center}
+.real canvas{width:35mm;height:28mm;image-rendering:auto;border-radius:2px;outline:6px solid #22343b}
+.real div{flex:1 1 300px}
+@media(max-width:640px){.shell{grid-template-columns:minmax(0,1fr)}.lado{aspect-ratio:1.7}.lado svg{width:130%;height:auto;left:-15%;top:-50%}#dial{width:44%}.duo{grid-template-columns:minmax(0,1fr)}#botao{right:50%;transform:translateX(50%)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band pool"><div class="in">
+<h1>Tela da dsiCam</h1>
+<p>Gire o dial para escolher e aperte o botão verde para abrir ou tirar a foto. Apertar o meio do dial volta. No teclado: setas, Enter e Esc.</p>
+<div class="cam">
+<button id="botao">Foto</button>
+<div class="shell">
+<div class="lcd"><canvas id="tela" width="160" height="128" role="img" aria-label="Tela da câmera"></canvas></div>
+<div class="lado"><svg id="ondas" viewBox="-190 -190 380 380" aria-hidden="true"></svg>
+<button id="dial" aria-label="Dial: arraste para girar, clique para voltar"><svg viewBox="-60 -60 120 120" aria-hidden="true"><g id="giro"></g></svg></button></div>
+</div></div>
+<div class="bar"><button id="menos">Girar para trás</button><button id="mais">Girar para a frente</button><button id="volta">Voltar</button><button id="temaJ">Tema Jardim</button><button id="temaV">Tema Vapor</button></div>
+</div></header>
+
+<section class="band"><div class="in duo">
+<svg id="frente" viewBox="-108 -88 216 184" role="img" aria-label="Frente da câmera com o módulo da impressora"></svg>
+<div><h2>A frente acompanha</h2>
+<p>No Wigglegram, as lentes disparam uma por vez, da 1 à 5. Ao imprimir, o papel sai do módulo.</p>
+<label for="mod"><input type="checkbox" id="mod" checked> Impressora encaixada</label>
+<p>Sem o módulo, a tela pede para encaixar.</p></div>
+</div></section>
+
+<section class="band pool"><div class="in">
+<h2>Todas as telas</h2>
+<p>Clique em uma para abrir na câmera lá em cima. As fotos são desenhos de exemplo.</p>
+<div class="telas" id="telas"></div>
+</div></section>
+
+<section class="band"><div class="in real">
+<canvas id="mini" width="160" height="128" role="img" aria-label="Tela em tamanho aproximado"></canvas>
+<div><h2>Tamanho de verdade</h2>
+<p>A área acesa da tela de 1,8 polegada mede 35 × 28 mm, mais ou menos como aqui ao lado. Por isso as letras são grandes e cada tela mostra poucas coisas.</p>
+<p>Tudo foi desenhado ponto a ponto, só com formas simples e as cores que a ST7735 mostra. O programa do ESP32 ainda precisa ser escrito.</p></div>
+</div></section>
+
+<script src="tela.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i), anel = (r, w, c) => `<circle r="${r}" fill="none" stroke="${c}" stroke-width="${w}"/>`;
+/* ondas e dial, com os mesmos raios da peça impressa */
+$('ondas').innerHTML = [[18, 2.2], [22.6, 2], [28, 1.8], [34.4, 1.6], [42, 1.4], [51, 1.3]].map(([r, w]) => anel(r * 3.7, w * 3.7, '#9fd9e8')).join('');
+$('giro').innerHTML = `<circle r="57" fill="#4aa3ba"/>` + Array.from({ length: 36 }, (_, i) => `<rect x="-2.4" y="-59" width="4.8" height="9" rx="2.4" fill="#86d4e8" transform="rotate(${i * 10})"/>`).join('') + `<circle r="53" fill="#86d4e8"/><path d="M-46-16A49 49 0 0 1 46-16A62 62 0 0 0-46-16Z" fill="#ffffff80"/>${anel(27, 3.5, '#4aa3ba')}<circle cy="-40" r="5" fill="#2f7d93"/>`;
+/* frente em milímetros, igual ao modelo 3D */
+const onda = (rs, sup) => rs.map(([r, w]) => `<path d="M${-80 - r} 0A${r} ${r} 0 0 ${sup ? 1 : 0} ${-80 + r} 0" fill="none" stroke="#8fd3e4" stroke-width="${w}"/>`).join('');
+const RS = [[9, 2.2], [13.6, 2], [18.8, 1.8], [24.6, 1.6], [31, 1.4], [38, 1.2]];
+function frente(mod) {
+  $('frente').innerHTML = `<defs><linearGradient id="b" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dfe9ed"/></linearGradient><linearGradient id="a" x2="0" y2="1"><stop stop-color="#a6e3f2"/><stop offset="1" stop-color="#6cc3da"/></linearGradient><clipPath id="c1"><path d="M-100.5-68.5H100.5V0H-100.5Z"/></clipPath><clipPath id="c2"><path d="M-100.5 0H-65.4V78.5H-100.5Z"/></clipPath><clipPath id="fenda"><rect x="-40" y="24" width="80" height="72"/></clipPath></defs>
+  <rect x="-85" y="-75.4" width="14" height="6" rx="2.5" fill="#a9d32f"/>
+  ${mod ? `<g><rect x="-104" y="0" width="208" height="82" rx="14" fill="url(#b)" stroke="#9fbcc6" stroke-width=".7"/><g clip-path="url(#c2)">${onda([...RS, [45.6, 1.1], [53.8, 1]], 0)}</g><g transform="translate(84.5 62)">${anel(4.6, 1.8, '#8fd3e4')}${anel(9, 1.5, '#8fd3e4')}${anel(13.4, 1.2, '#8fd3e4')}</g><rect x="-62.4" y="7.3" width="124.8" height="70.4" rx="6" fill="url(#a)" stroke="#4f9db3" stroke-width=".6"/><rect x="-55.5" y="12" width="111" height="61" rx="3" fill="#2b3135"/><rect x="-38" y="20" width="76" height="5" rx="1.5" fill="#0e1214"/><g clip-path="url(#fenda)"><g id="tira"></g></g></g>` : ''}
+  <rect x="-104" y="-72" width="208" height="72" rx="14" fill="url(#b)" stroke="#9fbcc6" stroke-width=".7"/><g clip-path="url(#c1)">${onda(RS, 1)}</g>
+  <rect x="-94" y="-71" width="188" height="39" rx="19.5" fill="#eef4f6"/><rect x="-91" y="-68" width="182" height="33" rx="16.4" fill="url(#a)" stroke="#4f9db3" stroke-width=".6"/>
+  ${[0, 1, 2, 3].map(i => `<circle cx="${-53.34 + i * 35.56}" cy="-51.5" r="1.2" fill="#4f9db3"/>`).join('')}
+  ${[0, 1, 2, 3, 4].map(i => `<g transform="translate(${(i - 2) * 35.56} -51.5)"><circle r="13" fill="#7fcadd"/><circle r="8.5" fill="#1d2529"/><circle r="5" fill="#33424a"/><circle cx="-2" cy="-2.2" r="1.6" fill="#ffffffa0"/><circle class="lz" r="8.5" fill="#d8ff4f" opacity="0"/></g>`).join('')}
+  ${[0, 1, 2, 3, 4].map(i => `<circle cx="${72 + i * 3}" cy="-14" r="3.6" fill="none" stroke="#5cc4de" stroke-width=".9"/>`).join('')}`;
+}
+const luz = i => document.querySelectorAll('.lz').forEach((e, k) => e.setAttribute('opacity', k === i ? .95 : 0));
+const papel = (p, pic) => { const t = $('tira'); if (!t) return; if (!p) { t.innerHTML = ''; return; } if (!t.firstChild) t.innerHTML = `<rect x="-28.5" y="-50" width="57" height="72" fill="#fff" stroke="#b9c4c8" stroke-width=".5"/><image x="-24" y="-18" width="48" height="36" style="image-rendering:pixelated"/>`; if (pic && pic.bw) t.querySelector('image').setAttribute('href', pic.url || (pic.url = pic.bw.toDataURL())); t.setAttribute('transform', `translate(0 ${23 + p * 47 - 22})`); };
+frente(true);
+const mini = $('mini').getContext('2d');
+const nomes = { boot: 'ligando', home: 'menu', visor: 'câmera', dispara: 'tirando a foto', ficou: 'foto pronta', album: 'álbum', ver: 'foto aberta', encaixe: 'encaixe a impressora', imprime: 'imprimindo', ajustes: 'ajustes' };
+const ui = Tela($('tela'), { on: { luz, papel, muda(S) { $('tela').setAttribute('aria-label', 'Tela da câmera: ' + nomes[S.scr]); $('temaJ').setAttribute('aria-pressed', S.tema === 'Jardim'); $('temaV').setAttribute('aria-pressed', S.tema === 'Vapor'); } }, visivel: () => !document.hidden, quadro() { mini.drawImage($('tela'), 0, 0); } });
+let ang = 0; const gira = d => { ang += d * 20; $('giro').setAttribute('transform', `rotate(${ang})`); ui.gira(d); };
+$('menos').onclick = () => gira(-1); $('mais').onclick = () => gira(1); $('volta').onclick = () => ui.volta(); $('botao').onclick = () => ui.foto();
+const tema = n => { ui.S.tema = n; $('temaJ').setAttribute('aria-pressed', n === 'Jardim'); $('temaV').setAttribute('aria-pressed', n === 'Vapor'); quadros(); };
+$('temaJ').onclick = () => tema('Jardim'); $('temaV').onclick = () => tema('Vapor');
+$('mod').onchange = e => { ui.S.mod = e.target.checked; frente(ui.S.mod); };
+/* arrastar em volta do dial gira; clique sem girar volta */
+const dial = $('dial'); let a0 = null, soma = 0, girou = false; const pos = e => { const r = dial.getBoundingClientRect(); return Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2) * 180 / Math.PI; };
+dial.onpointerdown = e => { a0 = pos(e); soma = 0; girou = false; dial.setPointerCapture(e.pointerId); };
+dial.onpointermove = e => { if (a0 === null) return; const a = pos(e); soma += ((a - a0 + 540) % 360) - 180; a0 = a; while (Math.abs(soma) >= 20) { const d = Math.sign(soma); soma -= d * 20; girou = true; gira(d); } };
+dial.onpointerup = dial.onpointercancel = () => { a0 = null; };
+dial.onclick = () => { if (!girou) ui.volta(); girou = false; };
+let roda = 0; dial.addEventListener('wheel', e => { e.preventDefault(); roda += e.deltaY; if (Math.abs(roda) > 40) { gira(Math.sign(roda)); roda = 0; } }, { passive: false });
+addEventListener('keydown', e => { if (e.target.matches('input')) return; const k = e.key; if (k === 'ArrowRight' || k === 'ArrowDown') gira(1); else if (k === 'ArrowLeft' || k === 'ArrowUp') gira(-1); else if (k === 'Escape' || k === 'Backspace') ui.volta(); else if (k === 'Enter' && !e.target.matches('button:not(#dial)')) ui.foto(); else return; e.preventDefault(); });
+/* quadros parados de cada tela */
+const P = { v: 0, w: 1 }, LISTA = [
+  ['Ligando', 'As cinco lentes viram cinco anéis.', { scr: 'boot' }, 1500],
+  ['Menu', 'O dial passa os ícones. O verde abre.', { scr: 'home', alvo: 0, pos: 0 }, 400],
+  ['Câmera', 'O dial troca o modo. O verde tira a foto.', { scr: 'visor', mode: 0 }, 900],
+  ['Sobreposição', 'A foto anterior aparece por cima, para alinhar.', { scr: 'visor', mode: 2, cena: 2 }, 900],
+  ['Tirando', 'Uma lente por vez, da 1 à 5.', { scr: 'dispara', mode: 0 }, 430],
+  ['Foto pronta', 'O GIF já toca. Guarde, imprima ou apague.', { scr: 'ficou', pic: P }, 500],
+  ['Álbum', 'A etiqueta de anéis marca os GIFs.', { scr: 'album', alb: 1 }, 400],
+  ['Foto aberta', 'O verde manda para a impressora.', { scr: 'ver', alb: 2 }, 400],
+  ['Imprimindo', 'A foto sai em preto e branco, com pontinhos.', { scr: 'imprime', pic: P }, 2700],
+  ['Sem impressora', 'Aparece quando o módulo não está preso.', { scr: 'encaixe', pic: P, mod: false }, 300],
+  ['Ajustes', 'Tema, velocidade do GIF, grade e cor da foto.', { scr: 'ajustes' }, 300]];
+$('telas').innerHTML = LISTA.map((l, i) => `<div><button data-i="${i}" aria-label="Abrir: ${l[0]}"><canvas></canvas></button><h3>${l[0]}</h3><p>${l[1]}</p></div>`).join('');
+function quadros() { document.querySelectorAll('#telas canvas').forEach((c, i) => { const u = Tela(c, { S: { ...LISTA[i][2], tema: ui.S.tema } }); u.S.t = 10000; if (u.S.scr === 'home') u.S.pos = u.S.alvo; u.desenha(10000 + LISTA[i][3]); }); }
+$('telas').onclick = e => { const b = e.target.closest('button'); if (!b) return; const { scr, ...x } = LISTA[b.dataset.i][2]; if (x.mod === false) { $('mod').checked = false; ui.S.mod = false; frente(false); } else if (scr === 'imprime') { $('mod').checked = true; ui.S.mod = true; frente(true); } if (x.pic) x.pic = { ...x.pic }; ui.vai(scr, x); document.querySelector('.cam').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'center' }); };
+tema('Jardim'); ui.liga(); window.ui = ui;
+}
+</script>
+</body>
+</html>

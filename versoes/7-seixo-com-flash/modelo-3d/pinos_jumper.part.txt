@@ -1,0 +1,23 @@
+partdown 3
+part "Pinos do J1, para cabo jumper" {
+  param pins: count = 3 in 2..6 "Número de pinos"
+  param at_x = 45.72 mm "Lugar na placa"
+  param at_z = 12.72 mm "Altura dos furos de solda"
+  color "#1b1b1d"
+  bought
+  // rough: massa estimada
+  mass 0.6 g
+  designation "Barra de pinos macho 2,54 mm, 90 graus, {pins} pinos"
+  // Plástico preto, deitado no verso da placa
+  sketch plan on xz(-26.2 mm) { housing = rect(pins * 2.54 mm, 2.54 mm, center: [at_x, at_z - 2.77 mm]) }
+  body = extrude(plan, 2.54 mm, down: true)
+  // Pinos virados para baixo; as pontas ficam recolhidas dentro da caixa
+  sketch tip_plan on xy(at_z + 0.32 mm) { tips = repeat(rect(0.64 mm, 0.64 mm), at: grid(center: [at_x, 27.47 mm], count: [pins, 1], step: [2.54 mm, 2.54 mm])) }
+  tips = extrude(tip_plan, 10.36 mm, down: true)
+  // Pernas dobradas que entram nos furos da placa
+  sketch leg_plan on xz(-26.2 mm) { legs = repeat(rect(0.64 mm, 0.64 mm), at: grid(center: [at_x, at_z], count: [pins, 1], step: [2.54 mm, 2.54 mm])) }
+  legs = extrude(leg_plan, 1.59 mm, down: true)
+  color tips "#d8b25c"
+  color legs "#d8b25c"
+  frame here = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

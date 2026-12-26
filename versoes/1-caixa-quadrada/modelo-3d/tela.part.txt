@@ -1,0 +1,27 @@
+partdown 3
+part "Tela TFT 1,8 ST7735" {
+  use back = part("traseira.part")
+  color "#b3262d"
+  mass 12 g
+  bought
+  designation "Módulo TFT 1,8 pol ST7735 128x160 SPI com leitor SD"
+  // rough: medidas comuns deste módulo; confira com régua a sua tela
+  param length = 58 mm in 54..59 mm "Comprimento da placa"
+  param across = 34.5 mm in 33..35.5 mm "Largura da placa"
+  let cx = back.screen_x
+  let cz = back.screen_z
+  // Placa vermelha
+  sketch plan on xz(-38.7 mm) { board = rect(length, across, center: [cx, cz], corner: 1 mm) }
+  board = extrude(plan, 1.6 mm, down: true)
+  // Leitor de cartão SD, com a boca para a lateral
+  sketch sd_plan on xz(-35.7 mm) { sd = rect(27 mm, 28 mm, center: [cx + length / 2 - 14 mm, cz]) }
+  sd = extrude(sd_plan, 3 mm, down: true)
+  sketch slot_plan on yz(cx + length / 2 + 1 mm) { slit = rect(2.2 mm, 24.4 mm, center: [37.2 mm, cz]) }
+  slit = cut(slot_plan, depth: 27 mm)
+  // Pinos do display, com fios soldados
+  sketch pins_plan on xz(-36.2 mm) { pins = rect(2.5 mm, 20.3 mm, center: [cx - length / 2 + 2.5 mm, cz]) }
+  pins = extrude(pins_plan, 2.6 mm, down: true)
+  color sd "#c9ccd1"
+  color pins "#1b1b1d"
+  frame here = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "Botão de foto" {
+  material "PLA"
+  color "#b5dc3a"
+  made by print(walls: 3, infill: 40)
+  or made by print(walls: 3, infill: 40), material "PETG"
+  // Botão com aba por baixo, para não sair pelo furo
+  sketch flange_plan on xy(73.35 mm) { flange = circle(d: 17 mm, center: [-76 mm, 34.5 mm]) - rect(20 mm, 4 mm, center: [-76 mm, 43.7 mm]) }
+  flange = extrude(flange_plan, 1.9 mm)
+  sketch cap_plan on xy(73.35 mm) { cap = circle(d: 14 mm, center: [-76 mm, 34.5 mm]) }
+  cap = extrude(cap_plan, 7.4 mm)
+  soft = fillet(edges(cap.top, cap.sides), 1.6 mm)
+  frame axis_z = place(origin: [-76 mm, 34.5 mm, 73.35 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(flange.bottom, at: [-76 mm, 34.5 mm])
+}

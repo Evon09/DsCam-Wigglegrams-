@@ -1,0 +1,108 @@
+partdown 3
+part "Vidro da tela" {
+  use back = part("traseira.part")
+  color "#e3e5e8"
+  bought
+  // rough: massa estimada
+  mass 10 g
+  designation "Display que já vem no módulo TFT de 1,8 pol"
+  let cx = back.screen_x
+  let cz = back.screen_z
+  // Moldura branca do display, encostada na janela
+  sketch frame_plan on xz(-40.3 mm) {
+    ring = rect(44.4 mm, 34.6 mm, center: [cx - 0.5 mm, cz], corner: 0.6 mm) - rect(4 mm, 28 mm, center: [cx + 22.2 mm, cz])
+  }
+  ring = extrude(frame_plan, 3.25 mm, down: true)
+  // Vidro preto
+  sketch glass_plan on xz(-43.2 mm) { glass = rect(42 mm, 32.4 mm, center: [cx - 1 mm, cz]) }
+  glass = cut(glass_plan, depth: 1 mm)
+  // Área que acende: 35 x 28 mm, fora do centro da placa
+  sketch lit_plan on xz(-43.05 mm) { lit = rect(35 mm, 28 mm, center: [cx - back.lit_shift, cz]) }
+  lit = cut(lit_plan, depth: 1 mm)
+  // Fita laranja do display, do lado dos 8 pinos
+  sketch flex_plan on xz(-40.3 mm) { flex = rect(2.6 mm, 18 mm, center: [cx + 21.4 mm, cz + 1.1 mm]) }
+  flex = extrude(flex_plan, 1.6 mm, down: true)
+  color glass.start "#15161a"
+  color lit.start "#eef7fa"
+  color flex "#c98a2b"
+  // Menu desenhado na tela, só para mostrar como fica; no vidro de verdade é a luz
+  sketch barra_plan on xz(-43.04 mm) {
+    barra0 = move(rect(35.000 mm, 3.062 mm, center: [0.000 mm, 12.469 mm]), by: [cx - back.lit_shift, cz])
+    barra1 = move(rect(35.000 mm, 3.281 mm, center: [0.000 mm, -12.359 mm]), by: [cx - back.lit_shift, cz])
+  }
+  barra = extrude(barra_plan, 0.04 mm, down: true)
+  color barra "#dcecf1"
+  sketch onda_plan on xz(-43.04 mm) {
+    onda0 = move((circle(d: 13.125 mm, center: [0.000 mm, -6.781 mm]) - circle(d: 12.425 mm, center: [0.000 mm, -6.781 mm])) & rect(35.000 mm, 6.562 mm, center: [0.000 mm, -7.219 mm]), by: [cx - back.lit_shift, cz])
+    onda1 = move((circle(d: 20.125 mm, center: [0.000 mm, -6.781 mm]) - circle(d: 19.425 mm, center: [0.000 mm, -6.781 mm])) & rect(35.000 mm, 6.562 mm, center: [0.000 mm, -7.219 mm]), by: [cx - back.lit_shift, cz])
+    onda2 = move((circle(d: 27.125 mm, center: [0.000 mm, -6.781 mm]) - circle(d: 26.425 mm, center: [0.000 mm, -6.781 mm])) & rect(35.000 mm, 6.562 mm, center: [0.000 mm, -7.219 mm]), by: [cx - back.lit_shift, cz])
+  }
+  onda = extrude(onda_plan, 0.04 mm, down: true)
+  color onda "#a9dcea"
+  sketch quadro_plan on xz(-43.04 mm) {
+    quadro0 = move(rect(9.625 mm, 9.625 mm, center: [0.000 mm, -0.875 mm], corner: 1.969 mm), by: [cx - back.lit_shift, cz])
+    quadro1 = move(rect(6.344 mm, 6.344 mm, center: [11.266 mm, -1.859 mm], corner: 1.312 mm), by: [cx - back.lit_shift, cz])
+    quadro2 = move(rect(6.344 mm, 6.344 mm, center: [-11.266 mm, -1.859 mm], corner: 1.312 mm), by: [cx - back.lit_shift, cz])
+    quadro3 = move(rect(1.094 mm, 5.688 mm, center: [16.953 mm, -1.969 mm]), by: [cx - back.lit_shift, cz])
+    quadro4 = move(rect(1.094 mm, 5.688 mm, center: [-16.953 mm, -1.969 mm]), by: [cx - back.lit_shift, cz])
+  }
+  quadro = extrude(quadro_plan, 0.06 mm, down: true)
+  color quadro "#ffffff"
+  sketch balao_plan on xz(-43.04 mm) {
+    balao0 = move(rect(16.188 mm, 4.156 mm, center: [0.000 mm, 7.547 mm], corner: 1.750 mm), by: [cx - back.lit_shift, cz])
+  }
+  balao = extrude(balao_plan, 0.06 mm, down: true)
+  color balao "#27a5c6"
+  sketch azul_plan on xz(-43.04 mm) {
+    azul0 = move(rect(8.750 mm, 8.750 mm, center: [0.000 mm, -0.875 mm], corner: 1.750 mm), by: [cx - back.lit_shift, cz])
+  }
+  azul = extrude(azul_plan, 0.09 mm, down: true)
+  color azul "#2fb0d2"
+  sketch lima_plan on xz(-43.04 mm) {
+    lima0 = move(rect(5.688 mm, 5.688 mm, center: [-11.266 mm, -1.859 mm], corner: 1.094 mm), by: [cx - back.lit_shift, cz])
+    lima1 = move(circle(d: 1.750 mm, center: [15.531 mm, -12.359 mm]), by: [cx - back.lit_shift, cz])
+  }
+  lima = extrude(lima_plan, 0.09 mm, down: true)
+  color lima "#a4d62a"
+  sketch cinza_plan on xz(-43.04 mm) {
+    cinza0 = move(rect(5.688 mm, 5.688 mm, center: [11.266 mm, -1.859 mm], corner: 1.094 mm), by: [cx - back.lit_shift, cz])
+  }
+  cinza = extrude(cinza_plan, 0.09 mm, down: true)
+  color cinza "#a3b6bf"
+  sketch lilas_plan on xz(-43.04 mm) {
+    lilas0 = move(rect(0.875 mm, 4.812 mm, center: [-17.062 mm, -1.969 mm]), by: [cx - back.lit_shift, cz])
+  }
+  lilas = extrude(lilas_plan, 0.09 mm, down: true)
+  color lilas "#a592e6"
+  sketch amarelo_plan on xz(-43.04 mm) {
+    amarelo0 = move(rect(0.875 mm, 4.812 mm, center: [17.062 mm, -1.969 mm]), by: [cx - back.lit_shift, cz])
+  }
+  amarelo = extrude(amarelo_plan, 0.09 mm, down: true)
+  color amarelo "#f2ae3a"
+  sketch branco_plan on xz(-43.04 mm) {
+    branco0 = move(rect(15.531 mm, 3.500 mm, center: [0.000 mm, 7.547 mm], corner: 1.531 mm), by: [cx - back.lit_shift, cz])
+    branco1 = move(circle(d: 5.688 mm, center: [0.000 mm, -0.875 mm]), by: [cx - back.lit_shift, cz])
+    branco2 = move(rect(3.719 mm, 2.844 mm, center: [-11.266 mm, -1.859 mm], corner: 0.656 mm), by: [cx - back.lit_shift, cz])
+    branco3 = move(rect(4.156 mm, 0.525 mm, center: [11.266 mm, -0.481 mm], corner: 0.219 mm), by: [cx - back.lit_shift, cz])
+    branco4 = move(rect(4.156 mm, 0.525 mm, center: [11.266 mm, -1.903 mm], corner: 0.219 mm), by: [cx - back.lit_shift, cz])
+    branco5 = move(rect(4.156 mm, 0.525 mm, center: [11.266 mm, -3.325 mm], corner: 0.219 mm), by: [cx - back.lit_shift, cz])
+  }
+  branco = extrude(branco_plan, 0.11 mm, down: true)
+  color branco "#ffffff"
+  sketch escuro_plan on xz(-43.04 mm) {
+    escuro0 = move(circle(d: 3.938 mm, center: [0.000 mm, -0.875 mm]), by: [cx - back.lit_shift, cz])
+    escuro1 = move(circle(d: 1.575 mm, center: [-11.266 mm, -1.859 mm]), by: [cx - back.lit_shift, cz])
+    escuro2 = move(move(mirror(text("Wigglegram", height: 1.5 mm, font: sans, at: [0, 0], align: center), across: y), by: [0, 6.672 mm]), by: [cx - back.lit_shift, cz])
+    escuro3 = move(move(mirror(text("dsiCam", height: 1.3 mm, font: sans, at: [0, 0], align: center), across: y), by: [11.812 mm, 11.681 mm]), by: [cx - back.lit_shift, cz])
+    escuro4 = move(move(mirror(text("Abrir", height: 1.3 mm, font: sans, at: [0, 0], align: center), across: y), by: [11.594 mm, -13.256 mm]), by: [cx - back.lit_shift, cz])
+    escuro5 = move(move(mirror(text("Câmera", height: 1.3 mm, font: sans, at: [0, 0], align: center), across: y), by: [-12.250 mm, -13.256 mm]), by: [cx - back.lit_shift, cz])
+  }
+  escuro = extrude(escuro_plan, 0.15 mm, down: true)
+  color escuro "#24434e"
+  sketch brilho_plan on xz(-43.04 mm) {
+    brilho0 = move(circle(d: 1.312 mm, center: [0.656 mm, -0.219 mm]), by: [cx - back.lit_shift, cz])
+  }
+  brilho = extrude(brilho_plan, 0.18 mm, down: true)
+  color brilho "#86e2f2"
+  frame here = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

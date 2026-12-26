@@ -1,0 +1,15 @@
+partdown 3
+part "Parafuso M3" {
+  param length = 8 mm in 5..40 mm "Comprimento"
+  material "304 stainless"
+  bought
+  designation "Parafuso M3 x {length:mm} cabeça panela, para plástico"
+  // Cabeça e corpo; a origem fica embaixo da cabeça
+  sketch head_plan on xy { head = circle(d: 5.6 mm) }
+  head = extrude(head_plan, 2 mm)
+  soft = fillet(edges(head.top, head.sides), 0.8 mm)
+  sketch body_plan on xy { body = circle(d: 3 mm) }
+  body = extrude(body_plan, length, down: true)
+  drive = hole(head.top, at: [0, 0], d: 2.2 mm, depth: 1.2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

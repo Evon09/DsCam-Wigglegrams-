@@ -1,0 +1,29 @@
+partdown 3
+part "Vidro da tela" {
+  use back = part("traseira.part")
+  color "#e3e5e8"
+  bought
+  // rough: massa estimada
+  mass 10 g
+  designation "Display que já vem no módulo TFT de 1,8 pol"
+  let cx = back.screen_x
+  let cz = back.screen_z
+  // Moldura branca do display, encostada na janela
+  sketch frame_plan on xz(-40.3 mm) {
+    ring = rect(44.4 mm, 34.6 mm, center: [cx - 0.5 mm, cz], corner: 0.6 mm) - rect(4 mm, 28 mm, center: [cx + 22.2 mm, cz])
+  }
+  ring = extrude(frame_plan, 3.25 mm, down: true)
+  // Vidro preto
+  sketch glass_plan on xz(-43.2 mm) { glass = rect(42 mm, 32.4 mm, center: [cx - 1 mm, cz]) }
+  glass = cut(glass_plan, depth: 1 mm)
+  // Área que acende: 35 x 28 mm, fora do centro da placa
+  sketch lit_plan on xz(-43.05 mm) { lit = rect(35 mm, 28 mm, center: [cx - back.lit_shift, cz]) }
+  lit = cut(lit_plan, depth: 1 mm)
+  // Fita laranja do display, do lado dos 8 pinos
+  sketch flex_plan on xz(-40.3 mm) { flex = rect(2.6 mm, 18 mm, center: [cx + 21.4 mm, cz + 1.1 mm]) }
+  flex = extrude(flex_plan, 1.6 mm, down: true)
+  color glass.start "#15161a"
+  color lit.start "#39455c"
+  color flex "#c98a2b"
+  frame here = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

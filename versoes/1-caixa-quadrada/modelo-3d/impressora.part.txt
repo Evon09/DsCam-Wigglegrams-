@@ -1,0 +1,24 @@
+partdown 3
+part "Impressora térmica CSN-A2" {
+  color "#2c2c30"
+  mass 300 g
+  bought
+  designation "Impressora térmica de painel CSN-A2, 58 mm, 5 a 9 V, TTL"
+  let cz = -42.5 mm
+  // Moldura de 111 x 65 mm, que fica para fora
+  sketch bezel_plan on xz(16 mm) { bezel = rect(111 mm, 65 mm, center: [0, cz], corner: 4 mm) }
+  bezel = extrude(bezel_plan, 7 mm)
+  soft = chamfer(edges(bezel.front, bezel.sides), 1.5 mm)
+  // Corpo que entra no módulo
+  sketch body_plan on xz(16 mm) { body = rect(103 mm, 57 mm, center: [0, cz]) }
+  body = extrude(body_plan, 50 mm, down: true)
+  // Porta do papel, saída do papel e botão
+  sketch door_plan on xz(23 mm) { door = rect(74 mm, 50 mm, center: [-12 mm, cz], corner: 3 mm) - rect(72.8 mm, 48.8 mm, center: [-12 mm, cz], corner: 2.6 mm) }
+  door = cut(door_plan, depth: 0.8 mm)
+  sketch slit_plan on xz(23 mm) { slit = rect(60 mm, 2 mm, center: [-12 mm, cz + 17 mm]) }
+  slit = cut(slit_plan, depth: 5 mm)
+  sketch key_plan on xz(23 mm) { key = circle(d: 9 mm, center: [40 mm, cz - 14 mm]) }
+  key = extrude(key_plan, 0.8 mm)
+  color key.end "#28b5c0"
+  frame here = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

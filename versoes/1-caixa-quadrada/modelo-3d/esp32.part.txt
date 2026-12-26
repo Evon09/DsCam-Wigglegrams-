@@ -1,0 +1,29 @@
+partdown 3
+part "ESP32-S3 N16R8" {
+  color "#232326"
+  mass 12 g
+  bought
+  designation "Placa ESP32-S3 DevKitC N16R8, 44 pinos, 63 x 28 mm"
+  // rough: medida comum das placas clone de 44 pinos
+  param length = 63 mm in 57..70 mm "Comprimento da placa"
+  param across = 28 mm in 25.5..28.5 mm "Largura da placa"
+  let y0 = 37.2 mm
+  // why: meio furo para o lado e uma fileira acima, para não dividir furos com as câmeras
+  let z0 = 50.11 mm
+  let x0 = 1.27 mm
+  // Placa deitada atrás da placa perfurada
+  sketch plan on xz(-y0) { board = rect(length, across, center: [x0, z0], corner: 1 mm) }
+  board = extrude(plan, 1.6 mm, down: true)
+  // Pinos soldados, plástico de 2,5 mm
+  sketch pin_plan on xz(-34.7 mm) { rows = repeat(rect(55.9 mm, 2.5 mm, center: [x0, z0]), at: [[0, -12.7 mm], [0, 12.7 mm]]) }
+  pins = extrude(pin_plan, 2.6 mm, down: true)
+  // Módulo com antena
+  sketch module_plan on xz(-(y0 + 1.6 mm)) { can = rect(25.5 mm, 18 mm, center: [x0 - length / 2 + 14 mm, z0]) }
+  can = extrude(module_plan, 3.1 mm, down: true)
+  // Duas portas USB-C
+  sketch port_plan on xz(-(y0 + 1.6 mm)) { ports = repeat(rect(7.4 mm, 9 mm, center: [x0 + length / 2 - 2.7 mm, z0]), at: [[0, -7 mm], [0, 7 mm]]) }
+  ports = extrude(port_plan, 3.2 mm, down: true)
+  color can "#c9ccd1"
+  color ports "#c9ccd1"
+  frame here = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

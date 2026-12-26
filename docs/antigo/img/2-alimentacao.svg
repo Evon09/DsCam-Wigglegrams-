@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" font-family="Segoe UI,Arial,sans-serif"><rect width="100%" height="100%" fill="#fff"/><text xml:space="preserve" x="24" y="34" font-size="18" fill="#1a1a1a" text-anchor="start" font-weight="700">2. Alimentação</text>
+<rect x="30" y="120" width="130" height="90" rx="4" fill="#f7f7f5" stroke="#1a1a1a" stroke-width="1.8"/>
+<text xml:space="preserve" x="95.0" y="142" font-size="14" fill="#1a1a1a" text-anchor="middle" font-weight="700">BT1</text>
+<text xml:space="preserve" x="95.0" y="160" font-size="12" fill="#666" text-anchor="middle" font-weight="400">18650 3500 mAh</text>
+<text xml:space="preserve" x="95.0" y="176" font-size="12" fill="#666" text-anchor="middle" font-weight="400">descarga ≥ 5 A</text>
+<polyline points="95,210 95,236" fill="none" stroke="#1a1a1a" stroke-width="1.8"/>
+<polyline points="84,236 106,236" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+<polyline points="88,240 102,240" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+<polyline points="92,244 98,244" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+<polyline points="160,150 300,150" fill="none" stroke="#b3261e" stroke-width="1.8"/>
+<rect x="178" y="142" width="40" height="16" rx="8" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/>
+<text xml:space="preserve" x="198" y="134" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="400">F1 5 A</text>
+<rect x="300" y="100" width="170" height="130" rx="4" fill="#f7f7f5" stroke="#1a1a1a" stroke-width="1.8"/>
+<text xml:space="preserve" x="385.0" y="122" font-size="14" fill="#1a1a1a" text-anchor="middle" font-weight="700">Módulo IP5306</text>
+<text xml:space="preserve" x="385" y="190" font-size="12" fill="#666" text-anchor="middle" font-weight="400">carga 2,1 A</text>
+<text xml:space="preserve" x="385" y="206" font-size="12" fill="#666" text-anchor="middle" font-weight="400">boost 5 V / 2,4 A</text>
+<text xml:space="preserve" x="308" y="154" font-size="11" fill="#666" text-anchor="start" font-weight="400">BAT+</text>
+<text xml:space="preserve" x="462" y="154" font-size="11" fill="#666" text-anchor="end" font-weight="400">5V OUT</text>
+<polyline points="385,100 385,72" fill="none" stroke="#b3261e" stroke-width="1.8"/>
+<text xml:space="preserve" x="385" y="64" font-size="12" fill="#b3261e" text-anchor="middle" font-weight="400">USB-C 5 V (carga)</text>
+<polyline points="385,230 385,250" fill="none" stroke="#1a1a1a" stroke-width="1.8"/>
+<polyline points="374,250 396,250" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+<polyline points="378,254 392,254" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+<polyline points="382,258 388,258" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+<polyline points="470,150 510,150" fill="none" stroke="#b3261e" stroke-width="1.8"/>
+<circle cx="510" cy="150" r="3.6" fill="#1a1a1a"/>
+<circle cx="548" cy="150" r="3.6" fill="#1a1a1a"/>
+<polyline points="510,150 545,134" fill="none" stroke="#1a1a1a" stroke-width="2.2"/>
+<text xml:space="preserve" x="529" y="122" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="400">S1 ≥ 3 A</text>
+<polyline points="548,150 660,150" fill="none" stroke="#b3261e" stroke-width="1.8"/>
+<circle cx="600" cy="150" r="3.6" fill="#b3261e"/>
+<polyline points="600,150 600,187" fill="none" stroke="#b3261e" stroke-width="1.8"/>
+<polyline points="590,187 610,187" fill="none" stroke="#1a1a1a" stroke-width="2.4"/>
+<polyline points="590,193 610,193" fill="none" stroke="#1a1a1a" stroke-width="2.4"/>
+<text xml:space="preserve" x="585" y="195" font-size="11" fill="#1a1a1a" text-anchor="end" font-weight="400">C1 1000 µF 10 V</text>
+<polyline points="600,193 600,216" fill="none" stroke="#1a1a1a" stroke-width="1.8"/>
+<polyline points="589,216 611,216" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+<polyline points="593,220 607,220" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+<polyline points="597,224 603,224" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+<text xml:space="preserve" x="612" y="142" font-size="12" fill="#b3261e" text-anchor="start" font-weight="700">5V_SYS</text>
+<polyline points="660,100 660,610" fill="none" stroke="#b3261e" stroke-width="3"/>
+<circle cx="245" cy="150" r="3.6" fill="#b3261e"/>
+<polyline points="245,150 245,300" fill="none" stroke="#b3261e" stroke-width="1.8"/>
+<rect x="239" y="300" width="12" height="34" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/>
+<text xml:space="preserve" x="257" y="321" font-size="11" fill="#1a1a1a" text-anchor="start" font-weight="400">R1 100 k</text>
+<polyline points="245,334 245,390" fill="none" stroke="#1a1a1a" stroke-width="1.8"/>
+<circle cx="245" cy="362" r="3.6" fill="#1a1a1a"/>
+<rect x="239" y="390" width="12" height="34" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/>
+<text xml:space="preserve" x="257" y="411" font-size="11" fill="#1a1a1a" text-anchor="start" font-weight="400">R2 100 k</text>
+<polyline points="245,424 245,444" fill="none" stroke="#1a1a1a" stroke-width="1.8"/>
+<polyline points="234,444 256,444" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+<polyline points="238,448 252,448" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+<polyline points="242,452 248,452" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+<polyline points="245,362 130,362" fill="none" stroke="#1f4e8c" stroke-width="1.8"/>
+<text xml:space="preserve" x="124" y="366" font-size="12" fill="#1f4e8c" text-anchor="end" font-weight="400">GPIO1 (VBAT)</text>
+<circle cx="180" cy="362" r="3.6" fill="#1f4e8c"/>
+<polyline points="180,362 180,400" fill="none" stroke="#1a1a1a" stroke-width="1.8"/>
+<polyline points="170,400 190,400" fill="none" stroke="#1a1a1a" stroke-width="2.4"/>
+<polyline points="170,406 190,406" fill="none" stroke="#1a1a1a" stroke-width="2.4"/>
+<text xml:space="preserve" x="165" y="408" font-size="11" fill="#1a1a1a" text-anchor="end" font-weight="400">100 nF</text>
+<polyline points="180,406 180,444" fill="none" stroke="#1a1a1a" stroke-width="1.8"/>
+<polyline points="169,444 191,444" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+<polyline points="173,448 187,448" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+<polyline points="177,452 183,452" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+<polyline points="660,100 790,100" fill="none" stroke="#b3261e" stroke-width="1.8"/>
+<polygon points="706,91 706,109 723,100" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/>
+<polyline points="723,91 723,109" fill="none" stroke="#1a1a1a" stroke-width="2.4"/>
+<text xml:space="preserve" x="715" y="86" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="400">D1 1N5817</text>
+<rect x="790" y="72" width="170" height="56" rx="4" fill="#f7f7f5" stroke="#1a1a1a" stroke-width="1.8"/>
+<text xml:space="preserve" x="875.0" y="94" font-size="14" fill="#1a1a1a" text-anchor="middle" font-weight="700">DevKitC-1</text>
+<text xml:space="preserve" x="875.0" y="112" font-size="12" fill="#666" text-anchor="middle" font-weight="400">pino 5V</text>
+<polyline points="960,100 1010,100" fill="none" stroke="#2e7d32" stroke-width="1.8"/>
+<text xml:space="preserve" x="985" y="92" font-size="12" fill="#2e7d32" text-anchor="middle" font-weight="700">3V3</text>
+<rect x="1010" y="64" width="160" height="72" rx="4" fill="#f7f7f5" stroke="#1a1a1a" stroke-width="1.8"/>
+<text xml:space="preserve" x="1090.0" y="86" font-size="14" fill="#1a1a1a" text-anchor="middle" font-weight="700">Lógica 3V3</text>
+<text xml:space="preserve" x="1090.0" y="104" font-size="12" fill="#666" text-anchor="middle" font-weight="400">microSD, MCP23017,</text>
+<text xml:space="preserve" x="1090.0" y="120" font-size="12" fill="#666" text-anchor="middle" font-weight="400">U2 e U3 (74AHC125)</text>
+<circle cx="660" cy="175" r="3.6" fill="#b3261e"/>
+<polyline points="660,175 790,175" fill="none" stroke="#b3261e" stroke-width="1.8"/>
+<rect x="790" y="150" width="170" height="50" rx="4" fill="#f7f7f5" stroke="#1a1a1a" stroke-width="1.8"/>
+<text xml:space="preserve" x="875.0" y="172" font-size="14" fill="#1a1a1a" text-anchor="middle" font-weight="700">LCD</text>
+<text xml:space="preserve" x="875.0" y="190" font-size="12" fill="#666" text-anchor="middle" font-weight="400">VCC = 5 V, J1 aberto</text>
+<rect x="648" y="206" width="24" height="20" rx="4" fill="#fff" stroke="#b3261e" stroke-width="1.8"/>
+<text xml:space="preserve" x="680" y="221" font-size="12" fill="#b3261e" text-anchor="start" font-weight="400">J_PWR (JST-XH 2 vias)</text>
+<circle cx="660" cy="262" r="3.6" fill="#b3261e"/>
+<polyline points="660,262 900,262" fill="none" stroke="#b3261e" stroke-width="1.8"/>
+<polygon points="706,253 706,271 723,262" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/>
+<polyline points="723,253 723,271" fill="none" stroke="#1a1a1a" stroke-width="2.4"/>
+<text xml:space="preserve" x="715" y="248" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="400">D2 1N5817</text>
+<circle cx="800" cy="262" r="3.6" fill="#b3261e"/>
+<polyline points="800,262 800,279" fill="none" stroke="#b3261e" stroke-width="1.8"/>
+<polyline points="790,279 810,279" fill="none" stroke="#1a1a1a" stroke-width="2.4"/>
+<polyline points="790,285 810,285" fill="none" stroke="#1a1a1a" stroke-width="2.4"/>
+<text xml:space="preserve" x="785" y="287" font-size="11" fill="#1a1a1a" text-anchor="end" font-weight="400">C2 100 µF</text>
+<polyline points="800,285 800,296" fill="none" stroke="#1a1a1a" stroke-width="1.8"/>
+<polyline points="789,296 811,296" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+<polyline points="793,300 807,300" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+<polyline points="797,304 803,304" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+<rect x="900" y="238" width="170" height="48" rx="4" fill="#f7f7f5" stroke="#1a1a1a" stroke-width="1.8"/>
+<text xml:space="preserve" x="985.0" y="260" font-size="14" fill="#1a1a1a" text-anchor="middle" font-weight="700">XIAO 1</text>
+<text xml:space="preserve" x="985.0" y="278" font-size="12" fill="#666" text-anchor="middle" font-weight="400">pino 5V</text>
+<circle cx="660" cy="336" r="3.6" fill="#b3261e"/>
+<polyline points="660,336 900,336" fill="none" stroke="#b3261e" stroke-width="1.8"/>
+<polygon points="706,327 706,345 723,336" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/>
+<polyline points="723,327 723,345" fill="none" stroke="#1a1a1a" stroke-width="2.4"/>
+<text xml:space="preserve" x="715" y="322" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="400">D3 1N5817</text>
+<circle cx="800" cy="336" r="3.6" fill="#b3261e"/>
+<polyline points="800,336 800,353" fill="none" stroke="#b3261e" stroke-width="1.8"/>
+<polyline points="790,353 810,353" fill="none" stroke="#1a1a1a" stroke-width="2.4"/>
+<polyline points="790,359 810,359" fill="none" stroke="#1a1a1a" stroke-width="2.4"/>
+<text xml:space="preserve" x="785" y="361" font-size="11" fill="#1a1a1a" text-anchor="end" font-weight="400">C3 100 µF</text>
+<polyline points="800,359 800,370" fill="none" stroke="#1a1a1a" stroke-width="1.8"/>
+<polyline points="789,370 811,370" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+<polyline points="793,374 807,374" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+<polyline points="797,378 803,378" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+<rect x="900" y="312" width="170" height="48" rx="4" fill="#f7f7f5" stroke="#1a1a1a" stroke-width="1.8"/>
+<text xml:space="preserve" x="985.0" y="334" font-size="14" fill="#1a1a1a" text-anchor="middle" font-weight="700">XIAO 2</text>
+<text xml:space="preserve" x="985.0" y="352" font-size="12" fill="#666" text-anchor="middle" font-weight="400">pino 5V</text>
+<circle cx="660" cy="410" r="3.6" fill="#b3261e"/>
+<polyline points="660,410 900,410" fill="none" stroke="#b3261e" stroke-width="1.8"/>
+<polygon points="706,401 706,419 723,410" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/>
+<polyline points="723,401 723,419" fill="none" stroke="#1a1a1a" stroke-width="2.4"/>
+<text xml:space="preserve" x="715" y="396" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="400">D4 1N5817</text>
+<circle cx="800" cy="410" r="3.6" fill="#b3261e"/>
+<polyline points="800,410 800,427" fill="none" stroke="#b3261e" stroke-width="1.8"/>
+<polyline points="790,427 810,427" fill="none" stroke="#1a1a1a" stroke-width="2.4"/>
+<polyline points="790,433 810,433" fill="none" stroke="#1a1a1a" stroke-width="2.4"/>
+<text xml:space="preserve" x="785" y="435" font-size="11" fill="#1a1a1a" text-anchor="end" font-weight="400">C4 100 µF</text>
+<polyline points="800,433 800,444" fill="none" stroke="#1a1a1a" stroke-width="1.8"/>
+<polyline points="789,444 811,444" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+<polyline points="793,448 807,448" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+<polyline points="797,452 803,452" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+<rect x="900" y="386" width="170" height="48" rx="4" fill="#f7f7f5" stroke="#1a1a1a" stroke-width="1.8"/>
+<text xml:space="preserve" x="985.0" y="408" font-size="14" fill="#1a1a1a" text-anchor="middle" font-weight="700">XIAO 3</text>
+<text xml:space="preserve" x="985.0" y="426" font-size="12" fill="#666" text-anchor="middle" font-weight="400">pino 5V</text>
+<circle cx="660" cy="484" r="3.6" fill="#b3261e"/>
+<polyline points="660,484 900,484" fill="none" stroke="#b3261e" stroke-width="1.8"/>
+<polygon points="706,475 706,493 723,484" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/>
+<polyline points="723,475 723,493" fill="none" stroke="#1a1a1a" stroke-width="2.4"/>
+<text xml:space="preserve" x="715" y="470" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="400">D5 1N5817</text>
+<circle cx="800" cy="484" r="3.6" fill="#b3261e"/>
+<polyline points="800,484 800,501" fill="none" stroke="#b3261e" stroke-width="1.8"/>
+<polyline points="790,501 810,501" fill="none" stroke="#1a1a1a" stroke-width="2.4"/>
+<polyline points="790,507 810,507" fill="none" stroke="#1a1a1a" stroke-width="2.4"/>
+<text xml:space="preserve" x="785" y="509" font-size="11" fill="#1a1a1a" text-anchor="end" font-weight="400">C5 100 µF</text>
+<polyline points="800,507 800,518" fill="none" stroke="#1a1a1a" stroke-width="1.8"/>
+<polyline points="789,518 811,518" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+<polyline points="793,522 807,522" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+<polyline points="797,526 803,526" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+<rect x="900" y="460" width="170" height="48" rx="4" fill="#f7f7f5" stroke="#1a1a1a" stroke-width="1.8"/>
+<text xml:space="preserve" x="985.0" y="482" font-size="14" fill="#1a1a1a" text-anchor="middle" font-weight="700">XIAO 4</text>
+<text xml:space="preserve" x="985.0" y="500" font-size="12" fill="#666" text-anchor="middle" font-weight="400">pino 5V</text>
+<polyline points="660,558 900,558" fill="none" stroke="#b3261e" stroke-width="1.8"/>
+<polygon points="706,549 706,567 723,558" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/>
+<polyline points="723,549 723,567" fill="none" stroke="#1a1a1a" stroke-width="2.4"/>
+<text xml:space="preserve" x="715" y="544" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="400">D6 1N5817</text>
+<circle cx="800" cy="558" r="3.6" fill="#b3261e"/>
+<polyline points="800,558 800,575" fill="none" stroke="#b3261e" stroke-width="1.8"/>
+<polyline points="790,575 810,575" fill="none" stroke="#1a1a1a" stroke-width="2.4"/>
+<polyline points="790,581 810,581" fill="none" stroke="#1a1a1a" stroke-width="2.4"/>
+<text xml:space="preserve" x="785" y="583" font-size="11" fill="#1a1a1a" text-anchor="end" font-weight="400">C6 100 µF</text>
+<polyline points="800,581 800,592" fill="none" stroke="#1a1a1a" stroke-width="1.8"/>
+<polyline points="789,592 811,592" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+<polyline points="793,596 807,596" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+<polyline points="797,600 803,600" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+<rect x="900" y="534" width="170" height="48" rx="4" fill="#f7f7f5" stroke="#1a1a1a" stroke-width="1.8"/>
+<text xml:space="preserve" x="985.0" y="556" font-size="14" fill="#1a1a1a" text-anchor="middle" font-weight="700">XIAO 5</text>
+<text xml:space="preserve" x="985.0" y="574" font-size="12" fill="#666" text-anchor="middle" font-weight="400">pino 5V</text>
+<polyline points="660,558 660,610" fill="none" stroke="#fff" stroke-width="5"/>
+<text xml:space="preserve" x="1090" y="410" font-size="11" fill="#666" text-anchor="start" font-weight="400">Um diodo por placa:</text>
+<text xml:space="preserve" x="1090" y="426" font-size="11" fill="#666" text-anchor="start" font-weight="400">sem ele, o USB de</text>
+<text xml:space="preserve" x="1090" y="442" font-size="11" fill="#666" text-anchor="start" font-weight="400">programação devolve</text>
+<text xml:space="preserve" x="1090" y="458" font-size="11" fill="#666" text-anchor="start" font-weight="400">5 V para o rail</text>
+<polyline points="24,640 1176,640" fill="none" stroke="#666" stroke-width="1.2" stroke-dasharray="6 5"/>
+<text xml:space="preserve" x="24" y="664" font-size="13" fill="#1a1a1a" text-anchor="start" font-weight="700">Acessório impressora: alimentação separada, só o GND é comum com a câmera</text>
+<rect x="40" y="690" width="170" height="72" rx="4" fill="#f7f7f5" stroke="#1a1a1a" stroke-width="1.8"/>
+<text xml:space="preserve" x="125.0" y="712" font-size="14" fill="#1a1a1a" text-anchor="middle" font-weight="700">BT2 · 2S 18650</text>
+<text xml:space="preserve" x="125.0" y="730" font-size="12" fill="#666" text-anchor="middle" font-weight="400">6,0–8,4 V, com BMS 2S</text>
+<polyline points="210,714 480,714" fill="none" stroke="#b3261e" stroke-width="1.8"/>
+<rect x="250" y="706" width="40" height="16" rx="8" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/>
+<text xml:space="preserve" x="270" y="698" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="400">F2 3 A</text>
+<circle cx="380" cy="714" r="3.6" fill="#b3261e"/>
+<polyline points="380,714 380,731" fill="none" stroke="#b3261e" stroke-width="1.8"/>
+<polyline points="370,731 390,731" fill="none" stroke="#1a1a1a" stroke-width="2.4"/>
+<polyline points="370,737 390,737" fill="none" stroke="#1a1a1a" stroke-width="2.4"/>
+<text xml:space="preserve" x="365" y="739" font-size="11" fill="#1a1a1a" text-anchor="end" font-weight="400">1000 µF 16 V</text>
+<polyline points="380,737 380,750" fill="none" stroke="#1a1a1a" stroke-width="1.8"/>
+<polyline points="210,750 480,750" fill="none" stroke="#1a1a1a" stroke-width="1.8"/>
+<rect x="480" y="690" width="180" height="72" rx="4" fill="#f7f7f5" stroke="#1a1a1a" stroke-width="1.8"/>
+<text xml:space="preserve" x="570.0" y="712" font-size="14" fill="#1a1a1a" text-anchor="middle" font-weight="700">Impressora 58 mm</text>
+<text xml:space="preserve" x="570.0" y="730" font-size="12" fill="#666" text-anchor="middle" font-weight="400">VH 5–9 V · GND</text>
+<polyline points="660,726 800,726" fill="none" stroke="#1f4e8c" stroke-width="1.8"/>
+<text xml:space="preserve" x="730" y="718" font-size="12" fill="#1f4e8c" text-anchor="middle" font-weight="400">TX · RX · GND · DET</text>
+<rect x="800" y="700" width="150" height="52" rx="4" fill="#f7f7f5" stroke="#1a1a1a" stroke-width="1.8"/>
+<text xml:space="preserve" x="875.0" y="722" font-size="14" fill="#1a1a1a" text-anchor="middle" font-weight="700">J_PRN</text>
+<text xml:space="preserve" x="875.0" y="740" font-size="12" fill="#666" text-anchor="middle" font-weight="400">na câmera</text></svg>

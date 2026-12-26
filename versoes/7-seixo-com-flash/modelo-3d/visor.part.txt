@@ -1,0 +1,47 @@
+partdown 3
+part "Aro das lentes" {
+  use front = part("frente.part")
+  material "PLA"
+  color "#7fd0e6"
+  made by print(walls: 3, infill: 20)
+  or made by print(walls: 3, infill: 20), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+
+  param reach = 12 mm in 10..18 mm "Quanto o visor avança"
+  let lens_z = front.lens_z
+  let pitch = front.lens_pitch
+
+  // Pílula de laterais um pouco abauladas, na mesma família de curvas do corpo
+  // why: no lugar de cinco cones há uma fenda só; o olho vê um traço contínuo
+  param tall = 42 mm in 40..44 mm "Altura do visor no meio"
+  let half = 90 mm
+  let cap = tall / 2 - 3.4 mm
+  let bow = 760 mm
+  let cap_x = half - cap
+  let bow_z = tall / 2 - bow
+  // Ponto onde a curva comprida encontra a ponta redonda
+  let edge_z = bow_z + sqrt(bow * bow - cap_x * cap_x)
+  let pill = formula(d, is: round(circle(d: 2 * (bow + d), center: [0, lens_z + bow_z]) & circle(d: 2 * (bow + d), center: [0, lens_z - bow_z]) & rect(2 * (half + d), 60 mm, center: [0, lens_z]), edge_z + d - 0.3 mm))
+  sketch face on xz { outline = pill(0 mm) }
+  body = extrude(face, reach)
+  bevel = chamfer(edges(body.front, body.sides), 2.4 mm)
+  soft = fillet(edges(bevel, body.sides), 3 mm)
+  hollow = shell(open: body.back, wall: 2.4 mm)
+
+  // Parede da fenda, com um assento em rampa onde o painel das lentes se apoia
+  // why: a rampa de 45 graus imprime sem suporte com a frente na mesa
+  param slot_deep = 3.4 mm in 2.4..4 mm "Profundidade da fenda"
+  param slot_h = 24 mm in 23..25 mm "Altura da fenda"
+  let groove = formula(d, is: slot(from: [-2 * pitch, lens_z], to: [2 * pitch, lens_z], width: slot_h + 2 * d))
+  sketch seat_plan on xz(reach - slot_deep - 4 mm) { seat = groove(2.4 mm) }
+  seat = extrude(seat_plan, slot_deep + 2.6 mm)
+  sketch slot_plan on xz(reach) { slot = groove(0 mm) }
+  slot = cut(slot_plan, depth: slot_deep)
+  sketch inner_plan on xz(reach) { inner = groove(-3.2 mm) }
+  inner = cut(inner_plan, depth: reach + 1 mm)
+  ramp = chamfer(edges(slot.floor, inner.walls), 3 mm)
+  slot_edge = chamfer(edges(body.front, slot.walls), 1.6 mm)
+
+  frame here = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.front, at: [0, lens_z])
+}

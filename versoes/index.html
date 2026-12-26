@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>dsiCam: todas as versões</title>
+<style>
+:root{--f:#eef2f3;--c:#fafafa;--t:#23303a;--s:#51626e;--l:#0b6f8a;--b:#d3dcdf;--av:#a3322b}
+*{box-sizing:border-box}body{margin:0;background:var(--f);color:var(--t);font:16px/1.5 system-ui,"Segoe UI",sans-serif}
+main{max-width:980px;margin:0 auto;padding:32px 16px 48px}h1{margin:0 0 4px;font-size:28px}main>p{margin:0 0 24px;color:var(--s);max-width:62ch}
+article{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px;align-items:center;background:var(--c);border:1px solid var(--b);border-radius:18px;padding:14px;margin-bottom:16px}
+img{width:100%;display:block;border-radius:10px}h2{margin:0 0 4px;font-size:20px}article p{margin:0 0 8px}.av{color:var(--av);font-weight:600}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px}a{color:var(--l);padding:4px 0}a:focus-visible{outline:3px solid var(--l);outline-offset:2px;border-radius:4px}
+@media(max-width:640px){article{grid-template-columns:minmax(0,1fr)}}
+</style></head><body><main><h1>dsiCam: todas as versões</h1>
+<p>Cada pasta tem os arquivos de impressão, o circuito, o texto do projeto e o modelo 3D daquela época. A primeira ideia, bem mais cara, está em <a href="../docs/antigo/">docs/antigo</a>.</p>
+<article><img src="1-caixa-quadrada/foto.png" alt="Caixa quadrada: frente e costas" loading="lazy"><div><h2>1. Caixa quadrada</h2><p>A primeira de 5 lentes, desenhada antes de conhecer a tela e as câmeras de verdade.</p><p class="av">Não imprima esta: a janela da tela e o buraco do cartão não batem com a tela usada no projeto.</p><nav><a href="1-caixa-quadrada/3d/">Arquivos para imprimir</a><a href="1-caixa-quadrada/docs/camera.html">Circuito e peças</a></nav></div></article>
+<article><img src="2-caixa-com-as-pecas-das-fotos/foto.png" alt="Com as peças reais: frente e costas" loading="lazy"><div><h2>2. Com as peças reais</h2><p>Mesma caixa, ajustada para a tela, as OV7670 e uma impressora RS232, com a plaquinha MAX3232.</p><nav><a href="2-caixa-com-as-pecas-das-fotos/3d/">Arquivos para imprimir</a><a href="2-caixa-com-as-pecas-das-fotos/docs/camera.html">Circuito e peças</a></nav></div></article>
+<article><img src="3-caixa-com-cabo-jumper/foto.png" alt="Com cabo jumper: frente e costas" loading="lazy"><div><h2>3. Com cabo jumper</h2><p>A ligação com a impressora passou a usar cabo jumper macho e fêmea.</p><nav><a href="3-caixa-com-cabo-jumper/3d/">Arquivos para imprimir</a><a href="3-caixa-com-cabo-jumper/docs/camera.html">Circuito e peças</a></nav></div></article>
+<article><img src="4-caixa-com-impressora-ttl/foto.png" alt="Com a impressora TTL: frente e costas" loading="lazy"><div><h2>4. Com a impressora TTL</h2><p>Impressora QR701 TTL, já sem a plaquinha MAX3232.</p><nav><a href="4-caixa-com-impressora-ttl/3d/">Arquivos para imprimir</a><a href="4-caixa-com-impressora-ttl/docs/camera.html">Circuito e peças</a><a href="https://claude.ai/artifact/RgKbZhBa4S7kqxjU7b3NTU">Girar em 3D (link privado)</a></nav></div></article>
+<article><img src="5-jardim-zen/foto.png" alt="Jardim zen: frente e costas" loading="lazy"><div><h2>5. Jardim zen</h2><p>Branca e azul-água, com os círculos em relevo. É daqui que vem a tela no estilo DSi.</p><nav><a href="5-jardim-zen/3d/">Arquivos para imprimir</a><a href="5-jardim-zen/docs/camera.html">Circuito e peças</a><a href="5-jardim-zen/docs/interface.html">Testar a tela</a><a href="https://claude.ai/artifact/YSLf9zcPsPPxNAteqgeYJb">Girar em 3D (link privado)</a></nav></div></article>
+<article><img src="6-nuvem/foto.png" alt="Nuvem: frente e costas" loading="lazy"><div><h2>6. Nuvem</h2><p>Contorno ondulado e costas azuis transparentes.</p><nav><a href="6-nuvem/3d/">Arquivos para imprimir</a><a href="6-nuvem/docs/camera.html">Circuito e peças</a><a href="6-nuvem/docs/interface.html">Testar a tela</a><a href="https://claude.ai/artifact/A7jDzVUo43CNAmKW1Q7BEJ">Girar em 3D (link privado)</a></nav></div></article>
+<article><img src="7-seixo-com-flash/foto.png" alt="Seixo com flash: frente e costas" loading="lazy"><div><h2>7. Seixo com flash</h2><p>A atual: lisa e arredondada, com flash opcional em cima e encaixes mais orgânicos.</p><nav><a href="7-seixo-com-flash/3d/">Arquivos para imprimir</a><a href="7-seixo-com-flash/docs/camera.html">Circuito e peças</a><a href="7-seixo-com-flash/docs/interface.html">Testar a tela</a><a href="https://claude.ai/artifact/WuJhaKgzRktMkLcf6irVHE">Girar em 3D (link privado)</a></nav></div></article>
+</main>
+<script>
+/* o GitHub Pages não lista pastas: lá, os links de pasta vão para o repositório */
+if (location.hostname.endsWith('.github.io')) {
+  const dono = location.hostname.split('.')[0], [, repo] = location.pathname.split('/');
+  document.querySelectorAll('a[href$="/"]').forEach(a => { a.href = `https://github.com/${dono}/${repo}/tree/HEAD/` + new URL(a.href).pathname.split('/').slice(2).join('/'); });
+}
+</script></body></html>

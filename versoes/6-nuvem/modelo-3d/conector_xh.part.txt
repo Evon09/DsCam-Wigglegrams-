@@ -1,0 +1,17 @@
+partdown 3
+part "Conector JST-XH" {
+  param pins: count = 2 in 2..6 "Número de pinos"
+  param at_x = 47 mm "Lugar na placa"
+  color "#efe9d8"
+  bought
+  // rough: massa estimada
+  mass 1 g
+  designation "JST-XH 2,54 mm lateral (S{pins}B-XH-A), {pins} pinos"
+  let w = (pins - 1) * 2.5 mm + 4.9 mm
+  // Conector deitado, com a boca para baixo
+  sketch plan on xz(-26.2 mm) { shell_box = rect(w, 11.5 mm, center: [at_x, 9.75 mm]) }
+  body = extrude(plan, 6.1 mm, down: true)
+  sketch mouth_plan on xy(11 mm) { mouth = rect(w - 1.8 mm, 4.3 mm, center: [at_x, 29.2 mm]) }
+  mouth = cut(mouth_plan, depth: 8 mm)
+  frame here = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

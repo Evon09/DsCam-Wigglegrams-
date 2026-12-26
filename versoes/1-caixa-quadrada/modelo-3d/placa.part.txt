@@ -1,0 +1,17 @@
+partdown 3
+part "Placa perfurada" {
+  use front = part("frente.part")
+  color "#2f7d4f"
+  bought
+  // rough: massa estimada
+  mass 28 g
+  designation "Placa perfurada dupla face 10 x 22 cm, cortada em 182 x 62 mm"
+  param length = 182 mm in 178..182 mm "Comprimento cortado"
+  param tall = 62 mm in 58..62 mm "Altura cortada"
+  // Placa com os furos dos parafusos nos quatro apoios
+  sketch plan on xz(-front.board_y) { board = rect(length, tall, center: [0, 5 mm + tall / 2], corner: 2 mm) }
+  board = extrude(plan, 1.6 mm, down: true)
+  screws = hole(board.back, at: front.screws_at, d: 3.4 mm)
+  frame seats = axis(screws, at: board.back)
+  frame here = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

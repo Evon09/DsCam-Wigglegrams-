@@ -1,0 +1,42 @@
+partdown 3
+part "Tampa do módulo da impressora" {
+  use tub = part("base_impressora.part")
+  use front = part("frente.part")
+  use back = part("traseira.part")
+  material "PLA"
+  color "#f7f9fa"
+  made by print(walls: 3, infill: 15)
+  or made by print(walls: 3, infill: 15), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+
+  param thick = 6 mm in 6..14 mm "Profundidade da tampa"
+  let back_y = tub.seam_y + thick
+  let in_y = back_y - front.wall
+  // Fundo com a mesma silhueta
+  sketch face on xz(-tub.seam_y) { outline = rect(tub.width, tub.tall, center: [0, -tub.tall / 2], corner: front.corner) }
+  body = extrude(face, thick, down: true)
+  bevel = chamfer(edges(body.back, body.sides), 2.4 mm)
+  hollow = shell(open: body.front, wall: front.wall)
+  seam_lip = lip(body.front, along: hollow, width: 1.2 mm, height: 2.4 mm)
+  // Torres e furos dos parafusos
+  sketch post_plan on xz(-(tub.seam_y + 0.2 mm)) { towers = repeat(circle(d: 10.6 mm), at: tub.posts_at) }
+  towers = extrude(post_plan, thick - front.wall, down: true)
+  close_holes = hole(body.back, at: tub.posts_at, d: 3.4 mm, countersink_d: 6.4 mm)
+  // Fenda por onde aparece a roda que prende a câmera
+  sketch wheel_plan on xz(-(in_y - 0.5 mm)) { slit = rect(38 mm, 8.4 mm, center: [0, -9 mm], corner: 1.5 mm) }
+  wheel_slot = cut(wheel_plan, depth: 4 mm)
+
+  // As ondas do dial chegam até aqui
+  let wave = formula(r, w, is: circle(d: 2 * r + w) - circle(d: 2 * r - w))
+  sketch wave_plan on xz(-(back_y - 0.6 mm)) {
+    waves = move(wave(51 mm, 1.3 mm) + wave(61.4 mm, 1.2 mm) + wave(73.2 mm, 1.1 mm), by: [back.dial_x, back.dial_z])
+    calm = repeat(circle(d: 13 mm), at: tub.posts_at) + rect(44 mm, 14 mm, center: [0, -9 mm], corner: 4 mm)
+    outline = (waves - calm) & rect(tub.width - 7 mm, tub.tall - 7 mm, center: [0, -tub.tall / 2], corner: 10.5 mm)
+  }
+  waves = cut(wave_plan, depth: 2 mm)
+
+  color waves.start "#5cc4de"
+  frame close_seats = axis(close_holes, at: body.back)
+  frame here = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.back, at: [0, -40 mm])
+}

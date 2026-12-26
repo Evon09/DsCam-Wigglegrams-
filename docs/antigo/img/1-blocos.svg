@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 600" width="1120" height="600" font-family="Segoe UI,Arial,sans-serif"><rect width="100%" height="100%" fill="#fff"/><text xml:space="preserve" x="24" y="34" font-size="18" fill="#1a1a1a" text-anchor="start" font-weight="700">1. Diagrama de blocos</text>
+<rect x="40" y="70" width="1040" height="190" rx="4" fill="#eef4fb" stroke="#1f4e8c" stroke-width="1.8"/>
+<text xml:space="preserve" x="56" y="92" font-size="13" fill="#1f4e8c" text-anchor="start" font-weight="700">Placa de câmeras (frente)</text>
+<rect x="70" y="106" width="170" height="72" rx="4" fill="#f7f7f5" stroke="#1a1a1a" stroke-width="1.8"/>
+<text xml:space="preserve" x="155.0" y="128" font-size="14" fill="#1a1a1a" text-anchor="middle" font-weight="700">CAM1 · XIAO Sense</text>
+<text xml:space="preserve" x="155.0" y="146" font-size="12" fill="#666" text-anchor="middle" font-weight="400">OV5640 + ESP32-S3 + PSRAM</text>
+<text xml:space="preserve" x="155.0" y="162" font-size="12" fill="#666" text-anchor="middle" font-weight="400">nó idêntico</text>
+<polyline points="155,178 155,214" fill="none" stroke="#1f4e8c" stroke-width="1.8"/>
+<rect x="270" y="106" width="170" height="72" rx="4" fill="#f7f7f5" stroke="#1a1a1a" stroke-width="1.8"/>
+<text xml:space="preserve" x="355.0" y="128" font-size="14" fill="#1a1a1a" text-anchor="middle" font-weight="700">CAM2 · XIAO Sense</text>
+<text xml:space="preserve" x="355.0" y="146" font-size="12" fill="#666" text-anchor="middle" font-weight="400">OV5640 + ESP32-S3 + PSRAM</text>
+<text xml:space="preserve" x="355.0" y="162" font-size="12" fill="#666" text-anchor="middle" font-weight="400">nó idêntico</text>
+<polyline points="355,178 355,214" fill="none" stroke="#1f4e8c" stroke-width="1.8"/>
+<rect x="470" y="106" width="170" height="72" rx="4" fill="#f7f7f5" stroke="#1a1a1a" stroke-width="1.8"/>
+<text xml:space="preserve" x="555.0" y="128" font-size="14" fill="#1a1a1a" text-anchor="middle" font-weight="700">CAM3 · XIAO Sense</text>
+<text xml:space="preserve" x="555.0" y="146" font-size="12" fill="#666" text-anchor="middle" font-weight="400">OV5640 + ESP32-S3 + PSRAM</text>
+<text xml:space="preserve" x="555.0" y="162" font-size="12" fill="#666" text-anchor="middle" font-weight="400">central: preview e foto normal</text>
+<polyline points="555,178 555,214" fill="none" stroke="#1f4e8c" stroke-width="1.8"/>
+<rect x="670" y="106" width="170" height="72" rx="4" fill="#f7f7f5" stroke="#1a1a1a" stroke-width="1.8"/>
+<text xml:space="preserve" x="755.0" y="128" font-size="14" fill="#1a1a1a" text-anchor="middle" font-weight="700">CAM4 · XIAO Sense</text>
+<text xml:space="preserve" x="755.0" y="146" font-size="12" fill="#666" text-anchor="middle" font-weight="400">OV5640 + ESP32-S3 + PSRAM</text>
+<text xml:space="preserve" x="755.0" y="162" font-size="12" fill="#666" text-anchor="middle" font-weight="400">nó idêntico</text>
+<polyline points="755,178 755,214" fill="none" stroke="#1f4e8c" stroke-width="1.8"/>
+<rect x="870" y="106" width="170" height="72" rx="4" fill="#f7f7f5" stroke="#1a1a1a" stroke-width="1.8"/>
+<text xml:space="preserve" x="955.0" y="128" font-size="14" fill="#1a1a1a" text-anchor="middle" font-weight="700">CAM5 · XIAO Sense</text>
+<text xml:space="preserve" x="955.0" y="146" font-size="12" fill="#666" text-anchor="middle" font-weight="400">OV5640 + ESP32-S3 + PSRAM</text>
+<text xml:space="preserve" x="955.0" y="162" font-size="12" fill="#666" text-anchor="middle" font-weight="400">nó idêntico</text>
+<polyline points="955,178 955,214" fill="none" stroke="#1f4e8c" stroke-width="1.8"/>
+<polyline points="155,214 955,214" fill="none" stroke="#1f4e8c" stroke-width="3"/>
+<text xml:space="preserve" x="560" y="238" font-size="13" fill="#1f4e8c" text-anchor="middle" font-weight="400">SPI (SCK, MOSI, MISO via 74AHC125) · CS1–CS5 · TRIG · READY</text>
+<polyline points="560,246 560,320" fill="none" stroke="#1f4e8c" stroke-width="3"/>
+<text xml:space="preserve" x="574" y="290" font-size="12" fill="#1f4e8c" text-anchor="start" font-weight="400">J_CAM (flat 16 vias, até 10 cm)</text>
+<rect x="430" y="320" width="260" height="130" rx="4" fill="#f7f7f5" stroke="#1a1a1a" stroke-width="1.8"/>
+<text xml:space="preserve" x="560.0" y="342" font-size="14" fill="#1a1a1a" text-anchor="middle" font-weight="700">ESP32-S3-DevKitC-1 N16R8</text>
+<text xml:space="preserve" x="560.0" y="360" font-size="12" fill="#666" text-anchor="middle" font-weight="400">modos, interface, GIF/AVI</text>
+<text xml:space="preserve" x="560.0" y="376" font-size="12" fill="#666" text-anchor="middle" font-weight="400">composição do onion skin</text>
+<text xml:space="preserve" x="560.0" y="392" font-size="12" fill="#666" text-anchor="middle" font-weight="400">coordena ALIGN e disparo</text>
+<rect x="840" y="300" width="240" height="56" rx="4" fill="#f7f7f5" stroke="#1a1a1a" stroke-width="1.8"/>
+<text xml:space="preserve" x="960.0" y="322" font-size="14" fill="#1a1a1a" text-anchor="middle" font-weight="700">LCD 2,8" 320×240</text>
+<text xml:space="preserve" x="960.0" y="340" font-size="12" fill="#666" text-anchor="middle" font-weight="400">SPI2 · ILI9341</text>
+<polyline points="690,340 740,340 740,328 840,328" fill="none" stroke="#1f4e8c" stroke-width="1.8"/>
+<rect x="840" y="372" width="240" height="56" rx="4" fill="#f7f7f5" stroke="#1a1a1a" stroke-width="1.8"/>
+<text xml:space="preserve" x="960.0" y="394" font-size="14" fill="#1a1a1a" text-anchor="middle" font-weight="700">microSD</text>
+<text xml:space="preserve" x="960.0" y="412" font-size="12" fill="#666" text-anchor="middle" font-weight="400">SDMMC 1 bit</text>
+<polyline points="690,372 770,372 770,400 840,400" fill="none" stroke="#1f4e8c" stroke-width="1.8"/>
+<rect x="840" y="444" width="240" height="56" rx="4" fill="#f7f7f5" stroke="#1a1a1a" stroke-width="1.8"/>
+<text xml:space="preserve" x="960.0" y="466" font-size="14" fill="#1a1a1a" text-anchor="middle" font-weight="700">MCP23017</text>
+<text xml:space="preserve" x="960.0" y="484" font-size="12" fill="#666" text-anchor="middle" font-weight="400">I²C · 7 botões</text>
+<polyline points="690,404 770,404 770,472 840,472" fill="none" stroke="#1f4e8c" stroke-width="1.8"/>
+<rect x="840" y="516" width="240" height="56" rx="4" fill="#f7f7f5" stroke="#1a1a1a" stroke-width="1.8"/>
+<text xml:space="preserve" x="960.0" y="538" font-size="14" fill="#1a1a1a" text-anchor="middle" font-weight="700">J_PRN · impressora</text>
+<text xml:space="preserve" x="960.0" y="556" font-size="12" fill="#666" text-anchor="middle" font-weight="400">UART · bateria própria</text>
+<polyline points="690,436 740,436 740,544 840,544" fill="none" stroke="#1f4e8c" stroke-width="1.8"/>
+<rect x="40" y="300" width="240" height="150" rx="4" fill="#fdf1f0" stroke="#b3261e" stroke-width="1.8"/>
+<text xml:space="preserve" x="160.0" y="322" font-size="14" fill="#1a1a1a" text-anchor="middle" font-weight="700">Alimentação</text>
+<text xml:space="preserve" x="160.0" y="340" font-size="12" fill="#666" text-anchor="middle" font-weight="400">18650 3500 mAh</text>
+<text xml:space="preserve" x="160.0" y="356" font-size="12" fill="#666" text-anchor="middle" font-weight="400">IP5306: carga USB-C</text>
+<text xml:space="preserve" x="160.0" y="372" font-size="12" fill="#666" text-anchor="middle" font-weight="400">e boost 5 V / 2,4 A</text>
+<text xml:space="preserve" x="160.0" y="388" font-size="12" fill="#666" text-anchor="middle" font-weight="400">rail 5V_SYS</text>
+<polyline points="280,385 430,385" fill="none" stroke="#b3261e" stroke-width="3"/>
+<text xml:space="preserve" x="355" y="376" font-size="12" fill="#b3261e" text-anchor="middle" font-weight="400">5 V</text>
+<polyline points="120,300 120,260" fill="none" stroke="#b3261e" stroke-width="3"/>
+<text xml:space="preserve" x="132" y="284" font-size="12" fill="#b3261e" text-anchor="start" font-weight="400">J_PWR 5 V</text>
+<rect x="430" y="500" width="260" height="50" rx="4" fill="#f7f7f5" stroke="#1a1a1a" stroke-width="1.8"/>
+<text xml:space="preserve" x="560.0" y="522" font-size="14" fill="#1a1a1a" text-anchor="middle" font-weight="700">Botão de disparo</text>
+<text xml:space="preserve" x="560.0" y="540" font-size="12" fill="#666" text-anchor="middle" font-weight="400">GPIO2, direto</text>
+<polyline points="560,500 560,450" fill="none" stroke="#1f4e8c" stroke-width="1.8"/></svg>
