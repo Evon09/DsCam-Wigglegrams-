@@ -191,6 +191,11 @@ part "Traseira da câmera" {
   // why: caixinhas fechadas por dentro, para não se ver o miolo da câmera pelas fendas
   sketch latch_box_plan on xz(-(tooth_y - 2.9 mm)) { boxes = repeat(rect(11.9 mm, 7.5 mm, center: [-0.35 mm, 4.75 mm]), at: [[tooth_x, 0], [-tooth_x, 0]]) }
   latch_boxes = extrude(latch_box_plan, in_y + 0.3 mm - tooth_y + 2.9 mm, down: true)
+  // Rampa em cima de cada caixinha, para o peso da impressora não abrir as camadas junto da parede
+  param rib_h = 12 mm in 11..14 mm "Altura do reforço da trava"
+  sketch latch_rib_plan on yz(0 mm) { ramp = polygon([[tooth_y - 2.9 mm, 8.3 mm], [in_y + 0.3 mm, 8.3 mm], [in_y + 0.3 mm, 8.5 mm + rib_h], [in_y - 1.2 mm, 8.5 mm + rib_h]]) }
+  latch_ribs_a = extrude(latch_rib_plan, 11.9 mm, from: tooth_x - 6.3 mm)
+  latch_ribs_b = extrude(latch_rib_plan, 11.9 mm, from: -tooth_x - 6.3 mm)
   let floor_a = sqrt((front.arch + front.wall) * (front.arch + front.wall) - (tooth_x + 2.5 mm) * (tooth_x + 2.5 mm)) - front.arch
   let floor_b = sqrt((front.arch + front.wall) * (front.arch + front.wall) - (tooth_x - 4.1 mm) * (tooth_x - 4.1 mm)) - front.arch
   sketch room_a_plan on xy(7.2 mm) { room_a = rect(9.6 mm, 3.9 mm, center: [tooth_x - 0.3 mm, tooth_y], corner: 0.6 mm) }
