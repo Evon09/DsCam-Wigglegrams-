@@ -120,9 +120,9 @@ Abra uma [issue](https://github.com/Evon09/DsCam-Wigglegrams-/issues) em portugu
 
 ## Como o desenho mudou
 
-| 1 a 4. Caixa quadrada | 5. Jardim zen | 6. Nuvem | 7. Seixo | 10. Encaixe com clique (atual) |
+| 1 a 4. Caixa quadrada | 5. Jardim zen | 6. Nuvem | 7. Seixo | 11. Anel verde (atual) |
 |---|---|---|---|---|
-| ![Caixa quadrada](versoes/4-caixa-com-impressora-ttl/foto.png) | ![Jardim zen](versoes/5-jardim-zen/foto.png) | ![Nuvem](versoes/6-nuvem/foto.png) | ![Seixo](versoes/7-seixo-com-flash/foto.png) | ![Encaixe com clique](versoes/10-encaixe-com-clique/foto.png) |
+| ![Caixa quadrada](versoes/4-caixa-com-impressora-ttl/foto.png) | ![Jardim zen](versoes/5-jardim-zen/foto.png) | ![Nuvem](versoes/6-nuvem/foto.png) | ![Seixo](versoes/7-seixo-com-flash/foto.png) | ![Anel verde](versoes/11-anel-verde/foto.png) |
 
 Todas as versões estão guardadas em [versoes](versoes), com os arquivos de impressão e o circuito de cada época.
 

@@ -39,6 +39,7 @@ As entradas têm acabamento próprio:
 
 - **Cartão, USB-C e flash:** cada um tem uma moldura oval branca, impressa à parte e colada por fora. A do cartão é um poço fechado com a fenda no fundo, então não se vê o miolo da câmera.
 - **Botão de foto:** um anel branco inclinado, que acompanha a curva do teto. Cole o anel antes de pôr o botão.
+- **Lente do meio:** um anel verde-lima colado no painel, como na abertura da tela. Cole antes de montar as câmeras, porque o vapor da cola embaça as lentes.
 - **Encaixe da impressora:** uma moldura oval igual às outras, com um conector de 6 furos dentro, embaixo da lente do meio.
 - Prove as molduras com as peças de verdade antes de colar: o lugar do leitor de cartão e o tamanho da plaquinha USB-C são estimados.
 
@@ -50,7 +51,7 @@ Cada peça usa uma cor só, para impressora sem multicor. Nenhuma precisa de sup
 | 2 | branco brilhante | flash, dial, presilhas, pé do conector e molduras do cartão, do botão, do USB-C e do flash |
 | 3 | azul-água transparente | traseira da câmera e tampa do módulo |
 | 4 | azul-água transparente | aro das lentes, moldura e tampa do flash |
-| 5 | verde-lima | botão de foto e trava da impressora |
+| 5 | verde-lima | botão de foto, trava da impressora e anel da lente do meio |
 
 Sem o flash ou sem a impressora, imprima só as peças que quiser, uma a uma, em `3d/stl`.
 
@@ -58,7 +59,7 @@ Sem o flash ou sem a impressora, imprima só as peças que quiser, uma a uma, em
 - Se entrar luz de lado nas fotos, imprima o aro das lentes em branco.
 - Imprimir a frente sobre vidro limpo deixa o branco mais brilhante.
 
-Os arquivos para a Ender 3 estão em [../3d](../3d). Para girar a câmera e ver por dentro, abra o [modelo 3D](https://evon09.github.io/DsCam-Wigglegrams-/docs/modelo.html). A montagem passo a passo está em [montagem.md](montagem.md), e os arquivos do modelo em [versoes/10-encaixe-com-clique/modelo-3d](../versoes/10-encaixe-com-clique/modelo-3d). Meça as suas peças antes de imprimir.
+Os arquivos para a Ender 3 estão em [../3d](../3d). Para girar a câmera e ver por dentro, abra o [modelo 3D](https://evon09.github.io/DsCam-Wigglegrams-/docs/modelo.html). A montagem passo a passo está em [montagem.md](montagem.md), e os arquivos do modelo em [versoes/11-anel-verde/modelo-3d](../versoes/11-anel-verde/modelo-3d). Meça as suas peças antes de imprimir.
 
 ## Ligações
 

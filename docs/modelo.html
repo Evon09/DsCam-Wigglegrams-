@@ -58,7 +58,7 @@ aside a{color:inherit;font-weight:700}
 <script src="ver3d.js"></script>
 <script src="vr3d.js"></script>
 <script>
-const V = [['1-caixa-quadrada', 'Caixa quadrada'], ['2-caixa-com-as-pecas-das-fotos', 'Com as peças reais'], ['3-caixa-com-cabo-jumper', 'Com cabo jumper'], ['4-caixa-com-impressora-ttl', 'Com a impressora TTL'], ['5-jardim-zen', 'Jardim zen'], ['6-nuvem', 'Nuvem'], ['7-seixo-com-flash', 'Seixo com flash'], ['8-conectores-com-moldura', 'Conectores com moldura'], ['9-botao-com-moldura', 'Botão com moldura'], ['10-encaixe-com-clique', 'Encaixe com clique']];
+const V = [['1-caixa-quadrada', 'Caixa quadrada'], ['2-caixa-com-as-pecas-das-fotos', 'Com as peças reais'], ['3-caixa-com-cabo-jumper', 'Com cabo jumper'], ['4-caixa-com-impressora-ttl', 'Com a impressora TTL'], ['5-jardim-zen', 'Jardim zen'], ['6-nuvem', 'Nuvem'], ['7-seixo-com-flash', 'Seixo com flash'], ['8-conectores-com-moldura', 'Conectores com moldura'], ['9-botao-com-moldura', 'Botão com moldura'], ['10-encaixe-com-clique', 'Encaixe com clique'], ['11-anel-verde', 'Anel verde']];
 const $ = i => document.getElementById(i), palco = $('palco'), nome = $('nome');
 $('v').innerHTML = V.map((x, i) => `<option value="${i + 1}">${i + 1}. ${x[1]}${i === V.length - 1 ? ' (atual)' : ''}</option>`).reverse().join('');
 const q = +new URLSearchParams(location.search).get('v'); $('v').value = V[q - 1] ? q : V.length;

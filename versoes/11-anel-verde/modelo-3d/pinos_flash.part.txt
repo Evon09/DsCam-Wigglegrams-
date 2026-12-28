@@ -1,0 +1,15 @@
+partdown 3
+part "Pinos do flash" {
+  color "#1b1b1d"
+  bought
+  // rough: massa estimada
+  mass 0.6 g
+  designation "Barra de pinos macho 2,54 mm, reta, 3 pinos"
+  // Plástico preto; a origem fica embaixo dele
+  sketch plan on xy { housing = rect(7.62 mm, 2.54 mm) }
+  body = extrude(plan, 2.54 mm)
+  sketch pin_plan on xy(5.5 mm) { pins = repeat(rect(0.64 mm, 0.64 mm), at: row(from: [-2.54 mm, 0], to: [2.54 mm, 0], count: 3)) }
+  pins = extrude(pin_plan, 11.5 mm, down: true)
+  color pins "#d8b25c"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

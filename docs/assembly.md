@@ -193,6 +193,7 @@ Prices are in [parts-and-wiring.md](parts-and-wiring.md#parts).
 ### 16. Fit the lens ring and panel
 
 - Put the ring on the front and the panel inside it.
+- Glue the green ring into the middle hole with a tiny drop of super glue. Let it dry with the window open: the fumes fog the lenses, which go in later.
 - Four M3 × 8 mm screws, from inside, pull the two together.
 - Tighten only until they touch: the thread is in the plastic.
 

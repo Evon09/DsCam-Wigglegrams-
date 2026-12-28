@@ -1,0 +1,247 @@
+partdown 3
+part "Traseira da câmera" {
+  use front = part("frente.part")
+  material "PLA"
+  color "#7fd0e6"
+  made by print(walls: 3, infill: 15)
+  or made by print(walls: 3, infill: 15), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+
+  param screen_x = 68 mm in 67..69 mm "Centro da placa da tela"
+  param screen_z = 47 mm in 46.6..47.4 mm "Altura da tela"
+  // rough: medidas tiradas da foto pelo passo dos pinos; medir a tela real antes de imprimir
+  param board_w = 58 mm in 54..59 mm "Comprimento da placa da tela"
+  param board_h = 34 mm in 33..35.5 mm "Largura da placa da tela"
+  param lit_shift = 2.8 mm in 0..4 mm "Imagem fora do centro da placa"
+  param sd_shift = 3.3 mm in 0..5 mm "Leitor SD fora do centro da placa"
+  param window_w = 37.4 mm in 34..42 mm "Janela da tela, largura"
+  param window_h = 30 mm in 27..33 mm "Janela da tela, altura"
+  param dial_x = -70 mm in -74..-66 mm "Lugar do encoder"
+  param dial_z = 46 mm in 45..47 mm "Altura do encoder"
+  let width = front.width
+  let height = front.height
+  let seam = front.seam
+  let back_y = front.depth
+  let in_y = back_y - front.wall
+  let in_x = width / 2 - front.wall
+  let shutter_x = -76 mm
+  let shutter_y = 34.5 mm
+  // why: o teto é curvo; a prateleira do botão fica 6 mm abaixo do ponto mais alto
+  let shutter_z = height - 6 mm
+  // Altura do teto em cima do leitor de cartão
+  let card_roof = front.dome_z + sqrt(front.dome * front.dome - (screen_x - sd_shift) * (screen_x - sd_shift))
+
+  // Molduras brancas dos conectores: o mesmo aro em todos, encaixado por fora
+  // why: o usuário achou que os conectores pareciam só buracos; o aro é peça separada porque a impressora faz uma cor por vez
+  param trim_wall = 1.2 mm in 1.2..1.6 mm "Parede das molduras"
+  param trim_flare = 0.6 mm in 0.4..0.8 mm "Aba das molduras"
+  param trim_fit = 0.2 mm in 0.15..0.3 mm "Folga das molduras"
+  param trim_sink = 0.3 mm in 0.2..0.5 mm "Recuo das molduras"
+  // Quanto o furo é maior que o miolo da moldura, e quanto a boca dele abre a 45 graus
+  let trim_out = trim_wall + trim_fit
+  let trim_lead = trim_flare + trim_sink
+
+  // Metade de trás do corpo, com o mesmo contorno da frente
+  sketch face on xz(-seam) { outline = path([-front.low_p[0], front.low_p[1]], arc([front.low_p[0], front.low_p[1]], radius: front.arch, way: cw), arc([front.width / 2, front.low_z], radius: front.heel, way: ccw), line([front.width / 2, front.top_z]), arc([front.top_p[0], front.top_p[1]], radius: front.shoulder, way: ccw), arc([-front.top_p[0], front.top_p[1]], radius: front.dome, way: ccw), arc([-front.width / 2, front.top_z], radius: front.shoulder, way: ccw), line([-front.width / 2, front.low_z]), arc([-front.low_p[0], front.low_p[1]], radius: front.heel, way: ccw)) }
+  body = extrude(face, back_y - seam, down: true)
+  bevel = chamfer(edges(body.back, body.sides), 3 mm)
+  soft = fillet(edges(bevel, body.sides), 4 mm)
+  hollow = shell(open: body.front, wall: front.wall)
+  // Aba que entra na frente e fecha a emenda
+  seam_lip = lip(body.front, along: hollow, width: 1.2 mm, height: 2.4 mm)
+
+  // Janela da tela, com borda chanfrada
+  sketch window_plan on xz(-(in_y - 0.5 mm)) { window = rect(window_w, window_h, center: [screen_x - lit_shift, screen_z], corner: 1.5 mm) }
+  window = cut(window_plan, depth: 4 mm)
+  window_edge = chamfer(edges(body.back, window), 1.2 mm)
+
+  // Grelha em pílula, como o alto-falante de um controle, por onde sai o calor do ESP32
+  param grille_z = 47 mm in 44..50 mm "Altura da grelha"
+  sketch vent_plan on xz(-(in_y - 0.5 mm)) { vents = repeat(circle(d: 2.6 mm), at: spread(rect(46 mm, 19 mm, center: [0, grille_z], corner: 9.4 mm), step: 4.6 mm, margin: 1.4 mm, stagger: true)) }
+  vents = cut(vent_plan, depth: 4 mm)
+
+  // Torres que prensam as pontas da placa e guiam os parafusos de fechar
+  sketch post_plan on xz(-26.6 mm) { towers = repeat(circle(d: 10.6 mm), at: front.posts_at) }
+  towers = extrude(post_plan, in_y + 0.3 mm - 26.6 mm, down: true)
+  close_holes = hole(body.back, at: front.posts_at, d: 3.4 mm, countersink_d: 6.4 mm)
+
+  // Torres da tela: as presilhas seguram a placa pelas bordas longas
+  // why: as de cima ficam mais abertas, para o leitor de cartão passar entre elas
+  let screen_low = [screen_x - 20 mm, screen_x + 12 mm]
+  let screen_up = [screen_x - 24.2 mm, screen_x + 16.5 mm]
+  let grip_z = board_h / 2 + 4.5 mm
+  sketch screen_plan on xz(-(in_y - 4.9 mm)) {
+    up = repeat(circle(d: 7.5 mm, center: [0, screen_z + grip_z]), at: [[screen_up[0], 0], [screen_up[1], 0]])
+    low = repeat(circle(d: 7.5 mm, center: [0, screen_z - grip_z]), at: [[screen_low[0], 0], [screen_low[1], 0]])
+    outline = up + low
+  }
+  screen_posts = extrude(screen_plan, 5.2 mm, down: true)
+  sketch screen_pilot on xz(-(in_y - 6 mm)) {
+    up = repeat(circle(d: 2.6 mm, center: [0, screen_z + grip_z]), at: [[screen_up[0], 0], [screen_up[1], 0]])
+    low = repeat(circle(d: 2.6 mm, center: [0, screen_z - grip_z]), at: [[screen_low[0], 0], [screen_low[1], 0]])
+    outline = up + low
+  }
+  screen_pilots = cut(screen_pilot, depth: 7 mm)
+  // Guias que centram a tela de lado
+  sketch guide_plan on xz(-(in_y - 5.5 mm)) { guides = repeat(rect(1.8 mm, 16 mm), at: [[screen_x - board_w / 2 - 1.4 mm, screen_z], [screen_x + board_w / 2 + 1.4 mm, screen_z]]) }
+  screen_guides = extrude(guide_plan, 5.8 mm, down: true)
+
+  // Furo da moldura do cartão SD, paralelo à curva do teto
+  // why: neste módulo a boca do leitor fica na borda longa da placa, não na ponta
+  let slot_x = screen_x - sd_shift
+  // why: 0,4 mm para o lado, porque o poço desce inclinado e o cartão desce reto
+  let card_x = slot_x + 0.4 mm
+  let card_y = 35.1 mm
+  let card_long = 30.6 mm
+  let card_wide = 11 mm
+  // Direção do teto naquele ponto
+  let card_up = [card_x / front.dome, sqrt(front.dome * front.dome - card_x * card_x) / front.dome]
+  frame card_top = place(origin: [card_x, card_y, front.dome_z + front.dome * card_up[1]], z: [card_up[0], 0, card_up[1]], x: [card_up[1], 0, -card_up[0]])
+  let card_half = (card_long - card_wide) / 2
+  sketch card_plan on card_top { hole_c = slot(from: [-card_half, 0], to: [card_half, 0], width: card_wide + 2 * trim_out) }
+  card_hole = cut(card_plan, depth: 6 mm)
+  sketch card_lead_plan on card_top { lead_c = slot(from: [-card_half, 0], to: [card_half, 0], width: card_wide + 2 * trim_out + 2 * trim_lead) }
+  card_lead = cut(card_lead_plan, depth: trim_lead, draft: 45 deg)
+
+  // Prateleira da entrada USB-C, com batente para o cabo não empurrar a placa
+  // why: 3 mm de altura, porque o furo da moldura come a ponta de cima da prateleira
+  sketch usb_plan on xz(-27.5 mm) {
+    floor = rect(in_x - 86 mm + 0.4 mm, 3 mm, center: [(in_x + 86 mm + 0.4 mm) / 2, 14.7 mm])
+    stop = rect(1.6 mm, 6 mm, center: [86.8 mm, 17.4 mm])
+  }
+  usb_shelf = extrude(usb_plan, in_y + 0.3 mm - 27.5 mm, down: true)
+  // Lábio que não deixa a placa USB subir; um pingo de cola quente termina de fixar
+  sketch usb_lip_plan on xz(-38.5 mm) { keeper = rect(3.4 mm, 1.6 mm, center: [87.7 mm, 19 mm]) }
+  usb_lip = extrude(usb_lip_plan, in_y + 0.3 mm - 38.5 mm, down: true)
+  // Furo da moldura do USB-C, com o mesmo aro do cartão
+  let usb_at = [34 mm, 19.5 mm]
+  let usb_size = [12.8 mm, 7.2 mm]
+  sketch usb_hole_plan on yz(width / 2) { port = rect(usb_size[0] + 2 * trim_out, usb_size[1] + 2 * trim_out, center: usb_at, corner: 3.4 mm + trim_out) }
+  usb_hole = cut(usb_hole_plan, depth: front.wall + 0.2 mm)
+  sketch usb_lead_plan on yz(width / 2) { lead_u = rect(usb_size[0] + 2 * trim_out + 2 * trim_lead, usb_size[1] + 2 * trim_out + 2 * trim_lead, center: usb_at, corner: 3.4 mm + trim_out + trim_lead) }
+  usb_lead = cut(usb_lead_plan, depth: trim_lead, draft: 45 deg)
+
+  // Encoder: quatro torres por dentro e duas presilhas por trás
+  sketch dial_hole_plan on xz(-(in_y - 0.5 mm)) { hole_d = circle(d: 8 mm, center: [dial_x, dial_z]) }
+  dial_hole = cut(dial_hole_plan, depth: 4 mm)
+  sketch dial_plan on xz(-(in_y - 10.5 mm)) {
+    legs = repeat(circle(d: 4.6 mm, center: [dial_x, dial_z]), at: [[-9 mm, -8.4 mm], [-9 mm, 8.4 mm], [12.2 mm, -9.2 mm], [12.2 mm, 9.2 mm]])
+  }
+  dial_legs = extrude(dial_plan, 10.8 mm, down: true)
+  sketch dial_post_plan on xz(-(in_y - 12.1 mm)) {
+    posts = repeat(circle(d: 7.5 mm, center: [dial_x, dial_z]), at: [[0, -14 mm], [10 mm, 14 mm]])
+  }
+  dial_posts = extrude(dial_post_plan, 12.4 mm, down: true)
+  sketch dial_pilot_plan on xz(-(in_y - 13.1 mm)) {
+    pilots = repeat(circle(d: 2.6 mm, center: [dial_x, dial_z]), at: [[0, -14 mm], [10 mm, 14 mm]])
+  }
+  dial_pilots = cut(dial_pilot_plan, depth: 10 mm)
+
+  // why: as paredes sobem só 1,3 mm acima do piso, para o botão entrar por dentro antes da chave
+  // Prateleira do botão de foto: a chave de 12 x 12 entra pela frente e encaixa atrás do ressalto
+  sketch shutter_plan on xz(-27.5 mm) {
+    floor = rect(17 mm, 2.4 mm, center: [shutter_x, shutter_z - 12.9 mm])
+    left = rect(2 mm, 8 mm, center: [shutter_x - 7.5 mm, shutter_z - 14.4 mm])
+    right = rect(2 mm, 8 mm, center: [shutter_x + 7.5 mm, shutter_z - 14.4 mm])
+  }
+  shutter_shelf = extrude(shutter_plan, in_y + 0.3 mm - 27.5 mm, down: true)
+  sketch leg_plan on xy(shutter_z - 11 mm) {
+    slots = repeat(rect(3 mm, 12 mm, center: [shutter_x, shutter_y]), at: [[-5 mm, 0], [5 mm, 0]])
+  }
+  leg_slots = cut(leg_plan, depth: 4 mm)
+  sketch catch_plan on xz(-27.5 mm) { bump = rect(7 mm, 1.4 mm, center: [shutter_x, shutter_z - 11.7 mm]) }
+  shutter_catch = extrude(catch_plan, 0.8 mm, down: true)
+  sketch shutter_stop_plan on xy(shutter_z - 11.9 mm) { stop = rect(13 mm, 3.2 mm, center: [shutter_x, in_y - 1.4 mm]) }
+  shutter_stop = extrude(shutter_stop_plan, 2 mm)
+  // Furo da moldura do botão, inclinado para acompanhar a curva do teto
+  // why: o recorte plano que havia aqui saía cortado em meia-lua, porque o teto desce para o canto
+  let shutter_bore = 13 mm
+  let ring_r = shutter_bore / 2 + trim_wall + trim_flare
+  let ring_right = front.dome_z + sqrt(front.dome * front.dome - (shutter_x + ring_r) * (shutter_x + ring_r))
+  let ring_left = front.top_z + sqrt(front.shoulder * front.shoulder - (shutter_x - ring_r + front.top_x) * (shutter_x - ring_r + front.top_x))
+  let ring_rise = ring_right - ring_left
+  let ring_len = sqrt(4 * ring_r * ring_r + ring_rise * ring_rise)
+  let ring_up = [-ring_rise / ring_len, 2 * ring_r / ring_len]
+  // Meio caminho entre a corda e o ponto mais alto da curva
+  let ring_z = (ring_right + ring_left) / 2 + 0.07 mm
+  frame ring_top = place(origin: [shutter_x, shutter_y, ring_z], z: [ring_up[0], 0, ring_up[1]], x: [ring_up[1], 0, -ring_up[0]])
+  // why: começa 1 mm acima, porque o meio do teto passa um fio acima do plano da moldura
+  frame ring_above = place(origin: [shutter_x + 1 mm * ring_up[0], shutter_y, ring_z + 1 mm * ring_up[1]], z: [ring_up[0], 0, ring_up[1]], x: [ring_up[1], 0, -ring_up[0]])
+  sketch button_plan on ring_above { bore = circle(d: shutter_bore + 2 * trim_out) }
+  button_hole = cut(button_plan, depth: 6 mm)
+  sketch button_flat_plan on ring_above { flat_b = circle(d: shutter_bore + 2 * trim_out + 2 * trim_lead) }
+  button_flat = cut(button_flat_plan, depth: 1 mm)
+  sketch button_lead_plan on ring_top { lead_b = circle(d: shutter_bore + 2 * trim_out + 2 * trim_lead) }
+  button_lead = cut(button_lead_plan, depth: trim_lead, draft: 45 deg)
+
+  // Encaixe da impressora: uma moldura oval no centro, igual à do flash, com o conector no fundo dela
+  // why: o usuário achou ruim ligar cabo na mão; aqui os fios se ligam sozinhos quando o módulo encosta
+  let dock_y = 33 mm
+  let dock_size = [20.6 mm, 7.4 mm]
+  sketch dock_block_plan on xz(-(dock_y - 6.3 mm)) { block = rect(29.2 mm, 8.4 mm, center: [0, 5.2 mm]) }
+  dock_block = extrude(dock_block_plan, in_y + 0.3 mm - dock_y + 6.3 mm, down: true)
+  sketch dock_hole_plan on xy(10 mm) { mouth_d = rect(dock_size[0] + 2 * trim_out, dock_size[1] + 2 * trim_out, center: [0, dock_y], corner: 3.6 mm + trim_out) }
+  dock_hole = cut(dock_hole_plan, depth: 12 mm)
+  frame dock_mouth = place(origin: [0, dock_y, -0.2 mm], z: [0, 0, -1], x: [1, 0, 0])
+  sketch dock_lead_plan on dock_mouth { lead_d = rect(dock_size[0] + 2 * trim_out + 2 * trim_lead + 0.4 mm, dock_size[1] + 2 * trim_out + 2 * trim_lead + 0.4 mm, corner: 3.8 mm + trim_out + trim_lead) }
+  dock_lead = cut(dock_lead_plan, depth: trim_lead + 0.2 mm, draft: 45 deg)
+  // Duas fendas onde os dentes da trava dão o clique
+  let tooth_x = 21 mm
+  let tooth_y = 38.9 mm
+  // why: caixinhas fechadas por dentro, para não se ver o miolo da câmera pelas fendas
+  sketch latch_box_plan on xz(-(tooth_y - 2.9 mm)) { boxes = repeat(rect(11.9 mm, 7.5 mm, center: [-0.35 mm, 4.75 mm]), at: [[tooth_x, 0], [-tooth_x, 0]]) }
+  latch_boxes = extrude(latch_box_plan, in_y + 0.3 mm - tooth_y + 2.9 mm, down: true)
+  // Rampa em cima de cada caixinha, para o peso da impressora não abrir as camadas junto da parede
+  param rib_h = 12 mm in 11..14 mm "Altura do reforço da trava"
+  sketch latch_rib_plan on yz(0 mm) { ramp = polygon([[tooth_y - 2.9 mm, 8.3 mm], [in_y + 0.3 mm, 8.3 mm], [in_y + 0.3 mm, 8.5 mm + rib_h], [in_y - 1.2 mm, 8.5 mm + rib_h]]) }
+  latch_ribs_a = extrude(latch_rib_plan, 11.9 mm, from: tooth_x - 6.3 mm)
+  latch_ribs_b = extrude(latch_rib_plan, 11.9 mm, from: -tooth_x - 6.3 mm)
+  let floor_a = sqrt((front.arch + front.wall) * (front.arch + front.wall) - (tooth_x + 2.5 mm) * (tooth_x + 2.5 mm)) - front.arch
+  let floor_b = sqrt((front.arch + front.wall) * (front.arch + front.wall) - (tooth_x - 4.1 mm) * (tooth_x - 4.1 mm)) - front.arch
+  sketch room_a_plan on xy(7.2 mm) { room_a = rect(9.6 mm, 3.9 mm, center: [tooth_x - 0.3 mm, tooth_y], corner: 0.6 mm) }
+  room_a = cut(room_a_plan, depth: 7.2 mm - floor_a)
+  sketch room_b_plan on xy(7.2 mm) { room_b = rect(9.6 mm, 3.9 mm, center: [-tooth_x - 0.3 mm, tooth_y], corner: 0.6 mm) }
+  room_b = cut(room_b_plan, depth: 7.2 mm - floor_b)
+  sketch latch_plan on xy(4 mm) { slots = repeat(rect(7.7 mm, 3.6 mm, corner: 0.6 mm), at: [[tooth_x - 1.15 mm, tooth_y], [-tooth_x - 1.15 mm, tooth_y]]) }
+  latch_slots = cut(latch_plan, depth: 9 mm)
+  // Furos cegos que casam com os dois pinos do módulo
+  // why: tampados por dentro, para não se ver o miolo da câmera por eles
+  sketch peg_cap_plan on xz(-27 mm) { caps = repeat(rect(15 mm, 3.4 mm, center: [0, -0.9 mm]), at: mirrored([[80 mm, 0]], across: y)) }
+  peg_caps = extrude(peg_cap_plan, in_y + 0.3 mm - 27 mm, down: true)
+  sketch peg_plan on xy(-0.6 mm) { pegs = repeat(circle(d: 11 mm), at: mirrored([[80 mm, dock_y]], across: y)) }
+  peg_holes = cut(peg_plan, depth: 8 mm)
+  // O mesmo chanfro em todas as aberturas de baixo
+  low_rims = chamfer(edges(body.side(seg[0]), latch_slots + peg_holes), 0.8 mm)
+
+  // Encaixe do flash: a moldura oval guia o módulo, e o conector fêmea fica no fundo dela
+  let flash_y = 34.5 mm
+  let magnet_at = [[-21 mm, 30 mm], [21 mm, 30 mm]]
+  // why: o bloco fecha o furo por todos os lados, para a moldura ter onde colar
+  sketch flash_block_plan on xz(-(flash_y - 6.8 mm)) { block = rect(19.6 mm, 13 mm, center: [0, height - 8 mm]) }
+  flash_block = extrude(flash_block_plan, in_y + 0.3 mm - flash_y + 6.8 mm, down: true)
+  let flash_size = [13.4 mm, 7.4 mm]
+  sketch flash_key_plan on xy(height) { mouth = rect(flash_size[0] + 2 * trim_out, flash_size[1] + 2 * trim_out, center: [0, flash_y], corner: 3.6 mm + trim_out) }
+  flash_key = cut(flash_key_plan, depth: 4.05 mm)
+  sketch flash_lead_plan on xy(height) { lead_f = rect(flash_size[0] + 2 * trim_out + 2 * trim_lead, flash_size[1] + 2 * trim_out + 2 * trim_lead, center: [0, flash_y], corner: 3.6 mm + trim_out + trim_lead) }
+  flash_lead = cut(flash_lead_plan, depth: trim_lead, draft: 45 deg)
+  sketch flash_plug_plan on xy(height - 2 mm) { housing = rect(8 mm, 2.9 mm, center: [0, flash_y]) }
+  flash_plug = cut(flash_plug_plan, depth: 14 mm)
+  // Dois ímãs entram por dentro e somem: sobra 1 mm de plástico por fora
+  sketch magnet_plan on xy(height - 1.4 mm) { magnets = repeat(circle(d: 10.4 mm), at: magnet_at) }
+  magnet_pockets = cut(magnet_plan, depth: 3 mm)
+
+  frame close_seats = axis(close_holes, at: body.back)
+  frame screen_low_a = place(origin: [screen_low[0], in_y - 4.9 mm, screen_z - grip_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame screen_low_b = place(origin: [screen_low[1], in_y - 4.9 mm, screen_z - grip_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame screen_up_a = place(origin: [screen_up[0], in_y - 4.9 mm, screen_z + grip_z], z: [0, -1, 0], x: [-1, 0, 0])
+  frame screen_up_b = place(origin: [screen_up[1], in_y - 4.9 mm, screen_z + grip_z], z: [0, -1, 0], x: [-1, 0, 0])
+  frame dial_low = place(origin: [dial_x, in_y - 12.1 mm, dial_z - 14 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame dial_up = place(origin: [dial_x + 10 mm, in_y - 12.1 mm, dial_z + 14 mm], z: [0, -1, 0], x: [-1, 0, 0])
+  frame magnet_1 = place(origin: [-21 mm, 30 mm, height - 1.45 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame magnet_2 = place(origin: [21 mm, 30 mm, height - 1.45 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame flash_socket = place(origin: [0, flash_y, height - 2.8 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame dock_socket = place(origin: [0, dock_y, 0.8 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame button_seat = place(origin: [shutter_x, shutter_y, shutter_z - 4.65 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame here = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.back, at: [0, 20 mm])
+}

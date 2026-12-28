@@ -193,6 +193,7 @@ Os preços estão em [projeto.md](projeto.md#peças).
 ### 16. Monte o aro e o painel das lentes
 
 - Ponha o aro na frente e o painel dentro dele.
+- Cole o anel verde no furo do meio com uma gotinha de cola instantânea. Deixe secar com a janela aberta: o vapor embaça as lentes, que entram depois.
 - Quatro M3 × 8 mm, por dentro, puxam os dois.
 - Aperte só até encostar: a rosca é no plástico.
 

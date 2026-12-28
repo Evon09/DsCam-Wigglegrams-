@@ -122,9 +122,9 @@ Open an [issue](https://github.com/Evon09/DsCam-Wigglegrams-/issues) in English 
 
 ## How the design changed
 
-| 1 to 4. Square box | 5. Zen garden | 6. Cloud | 7. Pebble | 10. Click dock (current) |
+| 1 to 4. Square box | 5. Zen garden | 6. Cloud | 7. Pebble | 11. Green ring (current) |
 |---|---|---|---|---|
-| ![Square box](versoes/4-caixa-com-impressora-ttl/foto.png) | ![Zen garden](versoes/5-jardim-zen/foto.png) | ![Cloud](versoes/6-nuvem/foto.png) | ![Pebble](versoes/7-seixo-com-flash/foto.png) | ![Click dock](versoes/10-encaixe-com-clique/foto.png) |
+| ![Square box](versoes/4-caixa-com-impressora-ttl/foto.png) | ![Zen garden](versoes/5-jardim-zen/foto.png) | ![Cloud](versoes/6-nuvem/foto.png) | ![Pebble](versoes/7-seixo-com-flash/foto.png) | ![Green ring](versoes/11-anel-verde/foto.png) |
 
 Every version is kept in [versoes](versoes), with its own print files and circuit.
 
