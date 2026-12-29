@@ -12,7 +12,7 @@ It has not been built or tested yet.
 
 ## Parts
 
-The prices below are early estimates. For checked prices, pack sizes and shop links, see the [shopping list](compras-dsicam.xlsx) (Excel, in Portuguese).
+The prices below are early estimates. For newer prices, pack sizes and shop links (TME prices still need checking), see the [shopping list](compras-dsicam.xlsx) (Excel, in Portuguese).
 
 | Part | Qty | Approx. € |
 |---|---|---|

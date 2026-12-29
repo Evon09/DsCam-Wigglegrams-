@@ -12,7 +12,7 @@ Ainda não foi montado nem testado.
 
 ## Peças
 
-Os preços abaixo são estimativas do começo. Os preços vistos nas lojas, os pacotes mínimos e os links estão na [lista de compras](compras-dsicam.xlsx).
+Os preços abaixo são estimativas do começo. Os preços mais novos (os da TME ainda por confirmar), os pacotes mínimos e os links estão na [lista de compras](compras-dsicam.xlsx).
 
 | Peça | Qtd | € aprox. |
 |---|---|---|

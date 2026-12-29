@@ -40,7 +40,7 @@ Estes foram feitos por outras pessoas, para mostrar a ideia. A dsiCam ainda não
 - **Caixa impressa em 3D** numa Ender 3, sem suporte e com uma cor por peça
 - **Energia por USB-C**, com power bank por fora
 
-As peças da câmera somam **cerca de 62 €**, ou **79 € com envio e taxas de importação** para Portugal continental (dezembro de 2026). Isso não conta a tela, o botão de foto, os capacitores, o power bank, o filamento, a entrada USB-C e a porca do tripé. A impressora custa mais uns 24 €. Cada peça, loja e preço está na [lista de compras](docs/compras-dsicam.xlsx).
+As peças da câmera somam **cerca de 62 €**, ou **79 € com envio e taxas de importação** para Portugal continental (dezembro de 2026). Isso não conta a tela, o botão de foto, os capacitores, o power bank, o filamento, a entrada USB-C e a porca do tripé. A impressora custa mais uns 24 €. As peças, as lojas, os preços e o que falta confirmar estão na [lista de compras](docs/compras-dsicam.xlsx).
 
 | Completa | Só a câmera | Por dentro | Costas |
 |---|---|---|---|

@@ -40,7 +40,7 @@ These were made by other people, to show the idea. The dsiCam has not taken its 
 - **3D-printed case** for an Ender 3, with no supports and one color per part
 - **USB-C power** from an external power bank
 
-The camera parts add up to **about €62**, or **€79 with shipping and import fees** to mainland Portugal (December 2026). That does not count the screen, shutter button, capacitors, power bank, filament, the USB-C input and the tripod nut. The printer is about €24 more. Every part, shop and price is in the [shopping list](docs/compras-dsicam.xlsx).
+The camera parts add up to **about €62**, or **€79 with shipping and import fees** to mainland Portugal (December 2026). That does not count the screen, shutter button, capacitors, power bank, filament, the USB-C input and the tripod nut. The printer is about €24 more. Parts, shops, prices and what still needs checking are in the [shopping list](docs/compras-dsicam.xlsx).
 
 | Complete | Camera only | Inside | Back |
 |---|---|---|---|
