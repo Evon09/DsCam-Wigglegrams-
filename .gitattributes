@@ -3,6 +3,7 @@
 *.gif binary
 *.stl binary
 *.3mf binary
+*.xlsx binary
 *.mesh.txt -diff linguist-generated
 versoes/** linguist-vendored
 docs/lib/** linguist-vendored

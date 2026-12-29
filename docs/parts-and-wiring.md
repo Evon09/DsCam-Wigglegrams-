@@ -12,6 +12,8 @@ It has not been built or tested yet.
 
 ## Parts
 
+The prices below are early estimates. For checked prices, pack sizes and shop links, see the [shopping list](compras-dsicam.xlsx) (Excel, in Portuguese).
+
 | Part | Qty | Approx. € |
 |---|---|---|
 | OV7670 **without FIFO**, 18 pins (5 and one spare) | 6 | 12 |

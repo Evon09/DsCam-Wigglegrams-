@@ -12,6 +12,8 @@ Ainda não foi montado nem testado.
 
 ## Peças
 
+Os preços abaixo são estimativas do começo. Os preços vistos nas lojas, os pacotes mínimos e os links estão na [lista de compras](compras-dsicam.xlsx).
+
 | Peça | Qtd | € aprox. |
 |---|---|---|
 | OV7670 **sem FIFO**, 18 pinos (5 e uma de reserva) | 6 | 12 |

@@ -40,7 +40,7 @@ Estes foram feitos por outras pessoas, para mostrar a ideia. A dsiCam ainda não
 - **Caixa impressa em 3D** numa Ender 3, sem suporte e com uma cor por peça
 - **Energia por USB-C**, com power bank por fora
 
-As peças da câmera somam **cerca de 40 €**, sem contar a tela, a impressora (uns 24 €) e o power bank. Quase todos os preços são estimativas.
+As peças da câmera somam **cerca de 62 €**, ou **79 € com envio e taxas de importação** para Portugal continental (dezembro de 2026). Isso não conta a tela, o botão de foto, os capacitores, o power bank, o filamento, a entrada USB-C e a porca do tripé. A impressora custa mais uns 24 €. Cada peça, loja e preço está na [lista de compras](docs/compras-dsicam.xlsx).
 
 | Completa | Só a câmera | Por dentro | Costas |
 |---|---|---|---|
@@ -90,6 +90,7 @@ Antes de ligar qualquer coisa:
 | Quero... | Vá em |
 |---|---|
 | Ver as peças, os pinos e os cuidados | [Peças e ligações](docs/projeto.md) |
+| Comprar as peças | [Lista de compras](docs/compras-dsicam.xlsx) em Excel, com lojas em Portugal, links e avisos |
 | Montar passo a passo | [Montagem](docs/montagem.md) |
 | Testar cada peça ao ligar | [Códigos de teste](codigo/README.pt.md) para o Arduino IDE |
 | Imprimir a caixa | [3d](3d): mesas prontas em `.3mf` e peças soltas em [3d/stl](3d/stl) |
