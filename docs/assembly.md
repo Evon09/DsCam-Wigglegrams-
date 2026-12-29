@@ -33,10 +33,9 @@ Prices are in [parts-and-wiring.md](parts-and-wiring.md#parts).
 | 4 | **Printer:** neodymium magnet, 10 × 3 mm disc | same as the flash ones |
 | 1 | **Printer:** 57 × 30 mm thermal roll | 57 × 40 doesn't fit |
 | 1 | USB-C cable and 5 V / 3 A power bank | stay outside the camera |
-| 18 | M3 × 8 mm screw | screen, encoder, lens ring, board and printer bezel |
-| 4 | M3 × 30 mm countersunk screw | close the camera |
-| 4 | M3 × 16 mm countersunk screw | close the printer module |
-| 2 | M3 × 12 mm countersunk screw | close the flash |
+| 10 | M3 × 8 mm screw | screen, encoder, lens ring, board and printer bezel |
+| 2 | M3 × 30 mm countersunk screw | close the camera at the bottom |
+| 3 | M3 × 16 mm countersunk screw | 2 for the printer module and 1 for the flash |
 | 1 | 1/4" nut | tripod thread, in the camera |
 |  | Double-sided perfboard, 10 × 22 cm | Plated holes on both sides, 2.54 mm pitch. Single-sided won't work here. |
 | 7 | 4.7 kΩ resistor, 1/4 W |  |
@@ -51,7 +50,7 @@ Prices are in [parts-and-wiring.md](parts-and-wiring.md#parts).
 | 1 | Hot glue stick |  |
 | 1 | Super glue | One drop at each end of the five trims (button, card, USB-C, flash and printer) and around the connector foot. |
 
-**Filament:** about 250 g of white, 170 g of transparent aqua and a tiny bit of lime green, plus waste.
+**Filament:** about 250 g of white, 220 g of transparent aqua and a tiny bit of lime green, plus waste.
 
 **Tools:** 3D printer, Phillips screwdriver for M3, soldering iron, flush cutters, multimeter, ruler and square, hacksaw, drill and 3.5 mm bit, hot glue gun, mask and goggles.
 
@@ -67,13 +66,13 @@ Prices are in [parts-and-wiring.md](parts-and-wiring.md#parts).
 
 ### Print the small parts first
 
-- Start with the dial, the button and the 6 clips.
+- Start with the dial, the button and the 4 clips.
 - Try the dial on the encoder shaft and an M3 screw in a clip.
 - If they fit well, print the large parts.
 
 ### Make the blue parts nice and clear
 
-- Use 100% infill and 0.28 mm layers.
+- Use 100% infill and 0.28 mm layers. For the two covers, the camera back and the module cover, this is a must: their hooks have to be solid.
 - Print slowly and about 10 °C hotter than usual.
 - They come out translucent, like jelly, not like glass.
 - Test with a 2.4 mm thick square first.
@@ -81,7 +80,7 @@ Prices are in [parts-and-wiring.md](parts-and-wiring.md#parts).
 ### Cut and drill the perfboard
 
 - Cut it to 18.2 × 6.2 cm. Wear a mask and goggles: the board dust is harmful.
-- Mark the four holes near the bottom edge.
+- Mark the two holes, one at each end of the bottom edge.
 - Drill with a 3.5 mm bit, with wood underneath.
 
 ## Board
@@ -194,7 +193,8 @@ Prices are in [parts-and-wiring.md](parts-and-wiring.md#parts).
 
 - Put the ring on the front and the panel inside it.
 - Glue the green ring into the middle hole with a tiny drop of super glue. Let it dry with the window open: the fumes fog the lenses, which go in later.
-- Four M3 × 8 mm screws, from inside, pull the two together.
+- The two pegs on the panel go into the middle holes.
+- Two M3 × 8 mm screws, from inside, pull the two together.
 - Tighten only until they touch: the thread is in the plastic.
 
 ### 17. Put the nut and magnets in the front
@@ -208,7 +208,7 @@ Prices are in [parts-and-wiring.md](parts-and-wiring.md#parts).
 
 - The lenses go into the five holes of the ring.
 - Check from outside that they are centered.
-- Four M3 × 8 mm screws along the bottom edge.
+- Two M3 × 8 mm screws at the ends of the bottom edge. The middle just rests.
 
 ### 19. Prepare the flash mount
 
@@ -238,7 +238,8 @@ Prices are in [parts-and-wiring.md](parts-and-wiring.md#parts).
 ### 22. Mount the screen
 
 - Glass facing out, with the card opening facing up.
-- Four clips, with M3 × 8 mm screws.
+- Tilt the screen in: the bottom edge goes first, under the two hooks. Then push the top flat.
+- Two clips at the top, with M3 × 8 mm screws. To take the screen out, undo only these.
 
 ### 23. Glue the card and flash trims
 
@@ -261,9 +262,11 @@ Prices are in [parts-and-wiring.md](parts-and-wiring.md#parts).
 
 ### 26. Close the camera
 
-- Bend the wires away from the lenses, the screw posts and the edge.
+- Bend the wires away from the lenses, the screw posts and the two hooks at the top.
 - Test everything once more with the case held together.
-- Four M3 × 30 mm countersunk screws.
+- Tilt the back about 15 degrees, catch the two hooks at the top and lower the bottom until it closes.
+- Two M3 × 30 mm countersunk screws, at the bottom.
+- To open it, do the reverse: undo the two screws and pull from the bottom. Never pull from the top, or the hooks break.
 - Once closed, the ESP's USB port stays inside.
 
 ### 27. Fit the dial and the card
@@ -285,7 +288,8 @@ Prices are in [parts-and-wiring.md](parts-and-wiring.md#parts).
 
 - Solder the wires to S, + and G on the LED board. Read the names on yours.
 - The LED faces the thin window. A dab of hot glue at each corner.
-- Two M3 × 12 mm countersunk screws close the cover.
+- Place the cover 2 mm off toward the screw side and slide it into line: the hook holds the other end.
+- One M3 × 16 mm countersunk screw closes it.
 
 ### 30. Attach the flash to the camera
 
@@ -323,7 +327,7 @@ Prices are in [parts-and-wiring.md](parts-and-wiring.md#parts).
 
 - It goes in through the front of the module. Retract the gray latches at the ends.
 - The blue bezel holds the long edges, with its opening on the hinge side.
-- Four M3 × 8 mm screws, tightened from inside.
+- The four pegs on the bezel go into the corner holes. Two M3 × 8 mm screws, tightened from inside.
 - Check that the paper door opens fully.
 
 ### 35. Plug in the printer cable
@@ -335,8 +339,8 @@ Prices are in [parts-and-wiring.md](parts-and-wiring.md#parts).
 ### 36. Fit the latch and close the module
 
 - The green latch goes in from inside, and its two teeth come up through the slots.
-- Put the cover on with the key showing through its window. The tip of each spring goes between two posts on the cover.
-- Four M3 × 16 mm countersunk screws.
+- Tilt the cover and catch the two bottom hooks first. Close it upward, with the key showing through its window. The tip of each spring goes between two posts on the cover.
+- Two M3 × 16 mm countersunk screws, at the top.
 - Push the key toward the arrow: it should spring back by itself.
 
 ### 37. Check the pins before docking

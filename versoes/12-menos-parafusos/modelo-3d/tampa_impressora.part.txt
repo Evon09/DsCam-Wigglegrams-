@@ -1,0 +1,52 @@
+partdown 3
+part "Tampa do módulo da impressora" {
+  use tub = part("base_impressora.part")
+  use front = part("frente.part")
+  use lock = part("trava.part")
+  material "PLA"
+  color "#7fd0e6"
+  made by print(walls: 3, infill: 100)
+  or made by print(walls: 3, infill: 100), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+
+  param thick = 6 mm in 6..14 mm "Profundidade da tampa"
+  let back_y = tub.seam_y + thick
+  let in_y = back_y - front.wall
+  // Fundo com a mesma silhueta
+  sketch face on xz(-tub.seam_y) { outline = path([-tub.width / 2, tub.tip_z], line([-tub.hug_x, tub.tip_z]), arc([-tub.hug_p[0], tub.hug_p[1]], radius: front.heel + tub.fit, way: ccw), arc([tub.hug_p[0], tub.hug_p[1]], radius: front.arch - tub.fit, way: cw), arc([tub.hug_x, tub.tip_z], radius: front.heel + tub.fit, way: ccw), line([tub.width / 2, tub.tip_z]), line([tub.width / 2, tub.bowl - tub.tall]), arc([tub.width / 2 - tub.bowl, -tub.tall], radius: tub.bowl, way: cw), line([tub.bowl - tub.width / 2, -tub.tall]), arc([-tub.width / 2, tub.bowl - tub.tall], radius: tub.bowl, way: cw)) }
+  body = extrude(face, thick, down: true)
+  bevel = chamfer(edges(body.back, body.side(seg[5]) + body.side(seg[6]) + body.side(seg[7]) + body.side(seg[8]) + body.side(seg[9])), 2.4 mm)
+  neck = chamfer(edges(body.back, body.side(seg[2])), 2.4 mm)
+  hollow = shell(open: body.front, wall: front.wall)
+  seam_lip = lip(body.front, along: hollow, width: 1.2 mm, height: 2.4 mm)
+  // Torres e furos dos dois parafusos
+  sketch post_plan on xz(-(tub.seam_y + 0.2 mm)) { towers = repeat(circle(d: 10.6 mm), at: tub.posts_at) }
+  towers = extrude(post_plan, thick - front.wall, down: true)
+  close_holes = hole(body.back, at: tub.posts_at, d: 3.4 mm, countersink_d: 6.4 mm)
+  // Dois ganchos embaixo: entram primeiro, com a tampa inclinada, e travam quando ela encosta
+  let hf = tub.hook_floor
+  let sy = tub.seam_y
+  sketch hook_plan on yz { hook = polygon([[in_y + 0.3 mm, hf - 0.5 mm], [sy, hf - 0.5 mm], [sy, hf + 0.5 mm], [sy - 2.9 mm, hf + 3.4 mm], [sy - 5.41 mm, hf + 3.4 mm], [sy - 7.81 mm, hf + 1 mm], [sy - 9.1 mm, hf + 1 mm], [sy - 11.5 mm, hf + 4.4 mm], [sy - 11.5 mm, hf + 9.8 mm], [sy - 3 mm, hf + 9.8 mm], [in_y + 0.3 mm, hf + 16.7 mm]]) }
+  hook_a = extrude(hook_plan, 14 mm, from: tub.hook_x - 7 mm)
+  hook_b = extrude(hook_plan, 14 mm, from: -tub.hook_x - 7 mm)
+  // Janela da chavinha que solta o módulo
+  sketch key_plan on xz(-(in_y - 0.5 mm)) { window = rect(19.2 mm, 7.8 mm, center: [-1.2 mm, lock.key_z], corner: 3.8 mm) }
+  key_window = cut(key_plan, depth: 4 mm)
+  key_rim = chamfer(edges(body.back, key_window), 0.8 mm)
+  // Seta que mostra para que lado soltar
+  sketch arrow_plan on xz(0.5 mm - back_y) { arrow = polygon([[-18.6 mm, lock.key_z], [-15 mm, lock.key_z + 2.4 mm], [-15 mm, lock.key_z - 2.4 mm]], corner: 0.4 mm) }
+  arrow = cut(arrow_plan, depth: 2 mm)
+  // Apoios da trava: prateleira embaixo, encosto atrás e quatro pinos que prendem a ponta das molas
+  sketch shelf_plan on xz(-(lock.near_y + 0.2 mm)) {
+    shelves = repeat(rect(10 mm, 2.4 mm, center: [0, lock.low_z - 1.4 mm]), at: [[-11 mm, 0], [11 mm, 0]])
+    stops = repeat(rect(3 mm, 7 mm, center: [0, lock.tip_z + 2.5 mm]), at: [[lock.leaf_x - lock.leaf / 2 - 1.7 mm, 0], [lock.leaf_x + lock.leaf / 2 + 1.7 mm, 0], [-lock.leaf_x - lock.leaf / 2 - 1.7 mm, 0], [-lock.leaf_x + lock.leaf / 2 + 1.7 mm, 0]])
+    outline = shelves + stops
+  }
+  latch_rests = extrude(shelf_plan, in_y + 0.3 mm - lock.near_y - 0.2 mm, down: true)
+  sketch back_plan on xz(-(lock.far_y + 0.3 mm)) { backs = repeat(rect(3 mm, 7 mm, center: [0, lock.key_z + 1 mm]), at: [[-25 mm, 0], [25 mm, 0]]) }
+  latch_backs = extrude(back_plan, in_y - lock.far_y, down: true)
+
+  frame close_seats = axis(close_holes, at: body.back)
+  frame here = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.back, at: [0, -40 mm])
+}

@@ -1,0 +1,18 @@
+partdown 3
+assembly "Módulo de flash" {
+  use corpo = part("flash_corpo.part")
+  use tampa = part("flash_tampa.part")
+  use led = part("led_flash.part")
+  use pinos = part("pinos_flash.part")
+  use ima_a = part("ima.part")
+  use ima_b = part("ima.part")
+  use parafusos = part("parafuso_chato.part", length: 16 mm, copies: 1)
+
+  joint tampa_fixa = fixed(corpo.here, tampa.here, same_way: true)
+  joint led_fixo = fixed(corpo.led_seat, led.seat, same_way: true)
+  joint pinos_fixos = fixed(corpo.pin_seat, pinos.seat, same_way: true)
+  joint ima_a_fixo = fixed(corpo.magnet_1, ima_a.seat, same_way: true)
+  joint ima_b_fixo = fixed(corpo.magnet_2, ima_b.seat, same_way: true)
+  joint parafusos_fixos = fixed(tampa.close_seats, parafusos.seat, same_way: true)
+  fit roscas = threaded(parafusos, corpo)
+}

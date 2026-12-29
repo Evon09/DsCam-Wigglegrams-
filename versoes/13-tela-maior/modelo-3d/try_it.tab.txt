@@ -1,0 +1,1279 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.160",
+ "physics": 8,
+ "result": "illustrated",
+ "place": "dining_table",
+ "design": {
+  "flexible": [
+   "encoder",
+   "modulo.trava"
+  ],
+  "finish": {
+   "traseira": "glass",
+   "modulo.tampa": "glass",
+   "visor": "glass",
+   "modulo.moldura": "glass",
+   "flash.tampa": "glass"
+  }
+ },
+ "joints": {
+  "apertar": {
+   "spring": "6 N/mm",
+   "rest": 0
+  },
+  "modulo.porta_abre": {
+   "friction": "0.03 N·m"
+  }
+ },
+ "props": {
+  "ursinho": {
+   "model": "teddy",
+   "size": [
+    "155 mm",
+    "125 mm",
+    "193 mm"
+   ],
+   "at": [
+    "185 mm",
+    "-190 mm",
+    "all.zmin + 1 mm"
+   ],
+   "turn": [
+    0,
+    0,
+    "180 deg"
+   ]
+  },
+  "papel": {
+   "on": "modulo.impressora",
+   "at": [
+    "-5.4 mm",
+    "12 mm",
+    "-5.3 mm"
+   ],
+   "turn": [
+    "30 deg",
+    0,
+    0
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "box": [
+      "56 mm",
+      "62 mm",
+      "0.2 mm"
+     ],
+     "color": "#fbfbf8",
+     "finish": "matte",
+     "ghost": true
+    },
+    {
+     "box": [
+      "48 mm",
+      "46 mm",
+      "0.3 mm"
+     ],
+     "at": [
+      0,
+      "2 mm",
+      "0.1 mm"
+     ],
+     "color": "#dcdcdc",
+     "ghost": true
+    },
+    {
+     "box": [
+      "48 mm",
+      "13 mm",
+      "0.5 mm"
+     ],
+     "at": [
+      0,
+      "-14.5 mm",
+      "0.1 mm"
+     ],
+     "color": "#9c9c9c",
+     "ghost": true
+    },
+    {
+     "ball": [
+      "22.8 mm",
+      "22.8 mm",
+      "0.8 mm"
+     ],
+     "at": [
+      "0.0 mm",
+      "-7.6 mm",
+      0
+     ],
+     "color": "#6b6b6b",
+     "ghost": true
+    },
+    {
+     "ball": [
+      "17.1 mm",
+      "16.1 mm",
+      "1.1 mm"
+     ],
+     "at": [
+      "0.0 mm",
+      "9.5 mm",
+      0
+     ],
+     "color": "#6b6b6b",
+     "ghost": true
+    },
+    {
+     "ball": [
+      "6.6 mm",
+      "6.6 mm",
+      "0.8 mm"
+     ],
+     "at": [
+      "-6.6 mm",
+      "17.1 mm",
+      0
+     ],
+     "color": "#6b6b6b",
+     "ghost": true
+    },
+    {
+     "ball": [
+      "6.6 mm",
+      "6.6 mm",
+      "0.8 mm"
+     ],
+     "at": [
+      "6.6 mm",
+      "17.1 mm",
+      0
+     ],
+     "color": "#6b6b6b",
+     "ghost": true
+    },
+    {
+     "ball": [
+      "8.5 mm",
+      "6.6 mm",
+      "1.5 mm"
+     ],
+     "at": [
+      "0.0 mm",
+      "7.6 mm",
+      0
+     ],
+     "color": "#cfcfcf",
+     "ghost": true
+    },
+    {
+     "ball": [
+      "12.3 mm",
+      "13.3 mm",
+      "1.2 mm"
+     ],
+     "at": [
+      "0.0 mm",
+      "-7.6 mm",
+      0
+     ],
+     "color": "#cfcfcf",
+     "ghost": true
+    },
+    {
+     "ball": [
+      "2.1 mm",
+      "2.1 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "-3.4 mm",
+      "12.3 mm",
+      0
+     ],
+     "color": "#1c1c1c",
+     "ghost": true
+    },
+    {
+     "ball": [
+      "2.1 mm",
+      "2.1 mm",
+      "1.7 mm"
+     ],
+     "at": [
+      "3.4 mm",
+      "12.3 mm",
+      0
+     ],
+     "color": "#1c1c1c",
+     "ghost": true
+    },
+    {
+     "ball": [
+      "2.8 mm",
+      "2.1 mm",
+      "2.1 mm"
+     ],
+     "at": [
+      "0.0 mm",
+      "9.1 mm",
+      0
+     ],
+     "color": "#1c1c1c",
+     "ghost": true
+    }
+   ]
+  },
+  "luz1": {
+   "on": "visor",
+   "at": [
+    "-2 * frente.lens_pitch",
+    "1.4 mm - visor.reach",
+    "frente.lens_z"
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "ball": [
+      "15 mm",
+      "4 mm",
+      "15 mm"
+     ],
+     "color": "#fff1a0",
+     "finish": "glow",
+     "ghost": true
+    }
+   ]
+  },
+  "luz2": {
+   "on": "visor",
+   "at": [
+    "-1 * frente.lens_pitch",
+    "1.4 mm - visor.reach",
+    "frente.lens_z"
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "ball": [
+      "15 mm",
+      "4 mm",
+      "15 mm"
+     ],
+     "color": "#fff1a0",
+     "finish": "glow",
+     "ghost": true
+    }
+   ]
+  },
+  "luz3": {
+   "on": "visor",
+   "at": [
+    "0 * frente.lens_pitch",
+    "1.4 mm - visor.reach",
+    "frente.lens_z"
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "ball": [
+      "15 mm",
+      "4 mm",
+      "15 mm"
+     ],
+     "color": "#fff1a0",
+     "finish": "glow",
+     "ghost": true
+    }
+   ]
+  },
+  "luz4": {
+   "on": "visor",
+   "at": [
+    "1 * frente.lens_pitch",
+    "1.4 mm - visor.reach",
+    "frente.lens_z"
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "ball": [
+      "15 mm",
+      "4 mm",
+      "15 mm"
+     ],
+     "color": "#fff1a0",
+     "finish": "glow",
+     "ghost": true
+    }
+   ]
+  },
+  "luz5": {
+   "on": "visor",
+   "at": [
+    "2 * frente.lens_pitch",
+    "1.4 mm - visor.reach",
+    "frente.lens_z"
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "ball": [
+      "15 mm",
+      "4 mm",
+      "15 mm"
+     ],
+     "color": "#fff1a0",
+     "finish": "glow",
+     "ghost": true
+    }
+   ]
+  },
+  "clarao": {
+   "on": "flash.corpo",
+   "at": [
+    0,
+    "3.9 mm",
+    "flash_corpo.light_z"
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "box": [
+      "25 mm",
+      "0.8 mm",
+      "15 mm"
+     ],
+     "color": "#fff6d8",
+     "finish": "glow",
+     "ghost": true
+    },
+    {
+     "ball": [
+      "15 mm",
+      "0.8 mm",
+      "15 mm"
+     ],
+     "at": [
+      "-12.5 mm",
+      0,
+      0
+     ],
+     "color": "#fff6d8",
+     "finish": "glow",
+     "ghost": true
+    },
+    {
+     "ball": [
+      "15 mm",
+      "0.8 mm",
+      "15 mm"
+     ],
+     "at": [
+      "12.5 mm",
+      0,
+      0
+     ],
+     "color": "#fff6d8",
+     "finish": "glow",
+     "ghost": true
+    }
+   ]
+  }
+ },
+ "grips": {
+  "frente": {
+   "kind": "claw",
+   "at": [
+    "-46 mm",
+    "23 mm",
+    "frente.height - 14 mm"
+   ],
+   "from": [
+    -0.25,
+    0.25,
+    1
+   ],
+   "thumb": [
+    0,
+    1,
+    0
+   ]
+  },
+  "botao": {
+   "kind": "finger",
+   "at": [
+    "-76 mm",
+    "34.5 mm",
+    "78.2 mm"
+   ],
+   "from": [
+    -0.5,
+    0.7,
+    0.6
+   ]
+  },
+  "dial": {
+   "kind": "pinch",
+   "at": [
+    0,
+    0,
+    "8 mm"
+   ],
+   "from": [
+    -0.3,
+    0.4,
+    1
+   ],
+   "thumb": [
+    1,
+    0,
+    0
+   ]
+  },
+  "flash.corpo": {
+   "kind": "claw",
+   "at": [
+    0,
+    "23 mm",
+    "frente.height + 22 mm"
+   ],
+   "from": [
+    0.15,
+    0.25,
+    1
+   ],
+   "thumb": [
+    0,
+    1,
+    0
+   ]
+  }
+ },
+ "camera": {
+  "from": [
+   "-28 deg",
+   "15 deg"
+  ],
+  "at": [
+   "50 mm",
+   "-55 mm",
+   "34 mm"
+  ],
+  "span": "540 mm"
+ },
+ "scenes": [
+  {
+   "title": "Tirar, imprimir e soltar",
+   "duration": "17 s",
+   "expect": [
+    "design stays upright"
+   ],
+   "inputs": [
+    "200 mm <= frente.width <= 214 mm",
+    "86 mm <= frente.height <= 90 mm",
+    "base_impressora.tall <= 84 mm",
+    "flash_corpo.tall <= 34 mm"
+   ],
+   "steps": [
+    {
+     "t": "0.6 s",
+     "for": "0.2 s",
+     "push": "botao",
+     "force": [
+      0,
+      0,
+      "-4 N"
+     ],
+     "button": "Tirar foto"
+    },
+    {
+     "t": "1.0 s",
+     "for": "0.1 s",
+     "change": "clarao",
+     "opacity": 1
+    },
+    {
+     "t": "1.20 s",
+     "for": "0.12 s",
+     "change": "luz1",
+     "opacity": 1
+    },
+    {
+     "t": "1.50 s",
+     "for": "0.15 s",
+     "change": "luz1",
+     "opacity": 0
+    },
+    {
+     "t": "1.55 s",
+     "for": "0.12 s",
+     "change": "luz2",
+     "opacity": 1
+    },
+    {
+     "t": "1.85 s",
+     "for": "0.15 s",
+     "change": "luz2",
+     "opacity": 0
+    },
+    {
+     "t": "1.90 s",
+     "for": "0.12 s",
+     "change": "luz3",
+     "opacity": 1
+    },
+    {
+     "t": "2.20 s",
+     "for": "0.15 s",
+     "change": "luz3",
+     "opacity": 0
+    },
+    {
+     "t": "2.25 s",
+     "for": "0.12 s",
+     "change": "luz4",
+     "opacity": 1
+    },
+    {
+     "t": "2.55 s",
+     "for": "0.15 s",
+     "change": "luz4",
+     "opacity": 0
+    },
+    {
+     "t": "2.60 s",
+     "for": "0.12 s",
+     "change": "luz5",
+     "opacity": 1
+    },
+    {
+     "t": "2.90 s",
+     "for": "0.15 s",
+     "change": "luz5",
+     "opacity": 0
+    },
+    {
+     "t": "3.0 s",
+     "for": "0.2 s",
+     "change": "clarao",
+     "opacity": 0
+    },
+    {
+     "t": "3.4 s",
+     "for": "0.05 s",
+     "change": "papel",
+     "opacity": 1
+    },
+    {
+     "t": "3.5 s",
+     "for": "2.6 s",
+     "change": "papel",
+     "shift": [
+      0,
+      "-64 mm",
+      0
+     ]
+    },
+    {
+     "t": "7 s",
+     "for": "1.2 s",
+     "drive": "encaixe_flash",
+     "to": "45 mm",
+     "grip": "flash.corpo",
+     "hold": "0.4 s",
+     "button": "Soltar o flash"
+    },
+    {
+     "t": "8.8 s",
+     "for": "1 s",
+     "drive": "encaixe_flash",
+     "to": 0,
+     "grip": "flash.corpo"
+    },
+    {
+     "t": "11 s",
+     "for": "0.6 s",
+     "drive": "modulo.soltar",
+     "to": "2.2 mm",
+     "hold": "1.4 s",
+     "button": "Soltar a impressora"
+    },
+    {
+     "t": "12.4 s",
+     "for": "1.6 s",
+     "drive": "encaixe",
+     "to": "60 mm",
+     "hold": "0.4 s"
+    },
+    {
+     "t": "12.4 s",
+     "for": "1.9 s",
+     "push": "frente",
+     "force": [
+      0,
+      0,
+      "1 N"
+     ]
+    },
+    {
+     "t": "14.6 s",
+     "for": "1.2 s",
+     "drive": "encaixe",
+     "to": 0
+    },
+    {
+     "t": "14.8 s",
+     "for": "0.4 s",
+     "drive": "modulo.soltar",
+     "to": "2 mm",
+     "hold": "0.7 s"
+    },
+    {
+     "t": "16 s",
+     "for": "0.1 s",
+     "drive": "modulo.soltar",
+     "to": 0
+    }
+   ]
+  },
+  {
+   "title": "Fazer wigglegram",
+   "duration": "9.5 s",
+   "expect": [
+    "design stays upright"
+   ],
+   "inputs": [
+    "200 mm <= frente.width <= 214 mm",
+    "86 mm <= frente.height <= 90 mm"
+   ],
+   "place": "patio_table",
+   "design": {
+    "turn": [
+     0,
+     0,
+     "180 deg"
+    ],
+    "flexible": [
+     "encoder",
+     "modulo.trava"
+    ],
+    "finish": {
+     "traseira": "glass",
+     "modulo.tampa": "glass",
+     "visor": "glass",
+     "modulo.moldura": "glass",
+     "flash.tampa": "glass"
+    }
+   },
+   "props": {
+    "ursinho": null,
+    "papel": null,
+    "luz1": null,
+    "luz2": null,
+    "luz3": null,
+    "luz4": null,
+    "luz5": null,
+    "fundo": {
+     "on": "tela",
+     "at": [
+      "traseira.screen_x - traseira.lit_shift",
+      "42.3 mm",
+      "traseira.screen_z"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      "180 deg"
+     ],
+     "opacity": 1,
+     "shapes": [
+      {
+       "box": [
+        "57.60 mm",
+        "43.20 mm",
+        "0.2 mm"
+       ],
+       "at": [
+        "0.00 mm",
+        "0.00 mm",
+        "0 mm"
+       ],
+       "color": "#9fdcea",
+       "finish": "glow",
+       "ghost": true
+      },
+      {
+       "box": [
+        "57.60 mm",
+        "13.89 mm",
+        "0.2 mm"
+       ],
+       "at": [
+        "0.00 mm",
+        "-14.66 mm",
+        "0.1 mm"
+       ],
+       "color": "#7dbb62",
+       "finish": "glow",
+       "ghost": true
+      },
+      {
+       "ball": [
+        "14.81 mm",
+        "13.89 mm",
+        "0.5 mm"
+       ],
+       "at": [
+        "-18.10 mm",
+        "4.63 mm",
+        "0.1 mm"
+       ],
+       "color": "#3f8a4b",
+       "finish": "glow",
+       "ghost": true
+      },
+      {
+       "ball": [
+        "13.17 mm",
+        "12.34 mm",
+        "0.5 mm"
+       ],
+       "at": [
+        "19.75 mm",
+        "1.54 mm",
+        "0.1 mm"
+       ],
+       "color": "#4d9a58",
+       "finish": "glow",
+       "ghost": true
+      },
+      {
+       "box": [
+        "2.30 mm",
+        "9.26 mm",
+        "0.2 mm"
+       ],
+       "at": [
+        "-18.10 mm",
+        "-4.63 mm",
+        "0.05 mm"
+       ],
+       "color": "#6b4a2c",
+       "finish": "glow",
+       "ghost": true
+      },
+      {
+       "box": [
+        "2.30 mm",
+        "9.26 mm",
+        "0.2 mm"
+       ],
+       "at": [
+        "19.75 mm",
+        "-6.17 mm",
+        "0.05 mm"
+       ],
+       "color": "#6b4a2c",
+       "finish": "glow",
+       "ghost": true
+      }
+     ]
+    },
+    "pessoa": {
+     "on": "tela",
+     "at": [
+      "traseira.screen_x - traseira.lit_shift",
+      "42.3 mm",
+      "traseira.screen_z"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      "180 deg"
+     ],
+     "opacity": 0,
+     "shapes": [
+      {
+       "ball": [
+        "14.81 mm",
+        "21.60 mm",
+        "0.5 mm"
+       ],
+       "at": [
+        "0.00 mm",
+        "-10.03 mm",
+        "0.4 mm"
+       ],
+       "color": "#d4004a",
+       "finish": "glow",
+       "ghost": true
+      },
+      {
+       "ball": [
+        "10.53 mm",
+        "10.80 mm",
+        "0.5 mm"
+       ],
+       "at": [
+        "0.00 mm",
+        "5.55 mm",
+        "0.5 mm"
+       ],
+       "color": "#f0c39a",
+       "finish": "glow",
+       "ghost": true
+      },
+      {
+       "ball": [
+        "11.52 mm",
+        "6.79 mm",
+        "0.5 mm"
+       ],
+       "at": [
+        "0.00 mm",
+        "9.57 mm",
+        "0.6 mm"
+       ],
+       "color": "#33231a",
+       "finish": "glow",
+       "ghost": true
+      },
+      {
+       "ball": [
+        "1.48 mm",
+        "1.39 mm",
+        "0.5 mm"
+       ],
+       "at": [
+        "-2.14 mm",
+        "5.55 mm",
+        "0.9 mm"
+       ],
+       "color": "#22160f",
+       "finish": "glow",
+       "ghost": true
+      },
+      {
+       "ball": [
+        "1.48 mm",
+        "1.39 mm",
+        "0.5 mm"
+       ],
+       "at": [
+        "2.14 mm",
+        "5.55 mm",
+        "0.9 mm"
+       ],
+       "color": "#22160f",
+       "finish": "glow",
+       "ghost": true
+      },
+      {
+       "ball": [
+        "3.29 mm",
+        "10.80 mm",
+        "0.5 mm"
+       ],
+       "at": [
+        "9.87 mm",
+        "2.31 mm",
+        "0.4 mm"
+       ],
+       "color": "#f0c39a",
+       "finish": "glow",
+       "ghost": true
+      }
+     ]
+    },
+    "modo_foto": {
+     "on": "tela",
+     "at": [
+      "traseira.screen_x - traseira.lit_shift",
+      "42.3 mm",
+      "traseira.screen_z"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      "180 deg"
+     ],
+     "opacity": 1,
+     "shapes": [
+      {
+       "box": [
+        "57.60 mm",
+        "7.71 mm",
+        "0.2 mm"
+       ],
+       "at": [
+        0,
+        "17.74 mm",
+        "0.9 mm"
+       ],
+       "color": "#f2f8fa",
+       "ink": "#24434e",
+       "text": "Foto",
+       "finish": "glow",
+       "ghost": true
+      }
+     ]
+    },
+    "modo_wiggle": {
+     "on": "tela",
+     "at": [
+      "traseira.screen_x - traseira.lit_shift",
+      "42.3 mm",
+      "traseira.screen_z"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      "180 deg"
+     ],
+     "opacity": 0,
+     "shapes": [
+      {
+       "box": [
+        "57.60 mm",
+        "7.71 mm",
+        "0.2 mm"
+       ],
+       "at": [
+        0,
+        "17.74 mm",
+        "0.9 mm"
+       ],
+       "color": "#f2f8fa",
+       "ink": "#24434e",
+       "text": "Wigglegram",
+       "finish": "glow",
+       "ghost": true
+      }
+     ]
+    },
+    "clarao": null
+   },
+   "actors": {
+    "ana": {
+     "model": "girl",
+     "at": [
+      "-120 mm",
+      "2100 mm",
+      "all.zmin - 740 mm"
+     ],
+     "facing": "-90 deg"
+    }
+   },
+   "camera": {
+    "from": [
+     "-14 deg",
+     "11 deg"
+    ],
+    "at": [
+     "-10 mm",
+     "60 mm",
+     "56 mm"
+    ],
+    "span": "460 mm"
+   },
+   "steps": [
+    {
+     "t": "0.5 s",
+     "for": "0.8 s",
+     "drive": "girar",
+     "to": "60 deg",
+     "grip": "dial",
+     "button": "Girar o modo"
+    },
+    {
+     "t": "1.1 s",
+     "for": "0.2 s",
+     "change": "modo_foto",
+     "opacity": 0
+    },
+    {
+     "t": "1.1 s",
+     "for": "0.2 s",
+     "change": "modo_wiggle",
+     "opacity": 1
+    },
+    {
+     "t": "3 s",
+     "for": "0.2 s",
+     "push": "botao",
+     "force": [
+      0,
+      0,
+      "-4 N"
+     ],
+     "button": "Tirar 5 fotos"
+    },
+    {
+     "t": "3.2 s",
+     "for": "1.8 s",
+     "actor": "ana",
+     "pose": "wave"
+    },
+    {
+     "t": "4.6 s",
+     "for": "0.2 s",
+     "change": "pessoa",
+     "opacity": 1
+    },
+    {
+     "t": "5.00 s",
+     "for": "0.12 s",
+     "change": "pessoa",
+     "shift": [
+      "-3.30 mm",
+      0,
+      0
+     ]
+    },
+    {
+     "t": "5.16 s",
+     "for": "0.12 s",
+     "change": "pessoa",
+     "shift": [
+      "-1.65 mm",
+      0,
+      0
+     ]
+    },
+    {
+     "t": "5.32 s",
+     "for": "0.12 s",
+     "change": "pessoa",
+     "shift": [
+      "0.00 mm",
+      0,
+      0
+     ]
+    },
+    {
+     "t": "5.48 s",
+     "for": "0.12 s",
+     "change": "pessoa",
+     "shift": [
+      "1.65 mm",
+      0,
+      0
+     ]
+    },
+    {
+     "t": "5.64 s",
+     "for": "0.12 s",
+     "change": "pessoa",
+     "shift": [
+      "3.30 mm",
+      0,
+      0
+     ]
+    },
+    {
+     "t": "5.80 s",
+     "for": "0.12 s",
+     "change": "pessoa",
+     "shift": [
+      "1.65 mm",
+      0,
+      0
+     ]
+    },
+    {
+     "t": "5.96 s",
+     "for": "0.12 s",
+     "change": "pessoa",
+     "shift": [
+      "0.00 mm",
+      0,
+      0
+     ]
+    },
+    {
+     "t": "6.12 s",
+     "for": "0.12 s",
+     "change": "pessoa",
+     "shift": [
+      "-1.65 mm",
+      0,
+      0
+     ]
+    },
+    {
+     "t": "6.28 s",
+     "for": "0.12 s",
+     "change": "pessoa",
+     "shift": [
+      "-3.30 mm",
+      0,
+      0
+     ]
+    },
+    {
+     "t": "6.44 s",
+     "for": "0.12 s",
+     "change": "pessoa",
+     "shift": [
+      "-1.65 mm",
+      0,
+      0
+     ]
+    },
+    {
+     "t": "6.60 s",
+     "for": "0.12 s",
+     "change": "pessoa",
+     "shift": [
+      "0.00 mm",
+      0,
+      0
+     ]
+    },
+    {
+     "t": "6.76 s",
+     "for": "0.12 s",
+     "change": "pessoa",
+     "shift": [
+      "1.65 mm",
+      0,
+      0
+     ]
+    },
+    {
+     "t": "6.92 s",
+     "for": "0.12 s",
+     "change": "pessoa",
+     "shift": [
+      "3.30 mm",
+      0,
+      0
+     ]
+    },
+    {
+     "t": "7.08 s",
+     "for": "0.12 s",
+     "change": "pessoa",
+     "shift": [
+      "1.65 mm",
+      0,
+      0
+     ]
+    },
+    {
+     "t": "7.24 s",
+     "for": "0.12 s",
+     "change": "pessoa",
+     "shift": [
+      "0.00 mm",
+      0,
+      0
+     ]
+    },
+    {
+     "t": "7.40 s",
+     "for": "0.12 s",
+     "change": "pessoa",
+     "shift": [
+      "-1.65 mm",
+      0,
+      0
+     ]
+    },
+    {
+     "t": "7.56 s",
+     "for": "0.12 s",
+     "change": "pessoa",
+     "shift": [
+      "-3.30 mm",
+      0,
+      0
+     ]
+    },
+    {
+     "t": "7.72 s",
+     "for": "0.12 s",
+     "change": "pessoa",
+     "shift": [
+      "-1.65 mm",
+      0,
+      0
+     ]
+    },
+    {
+     "t": "7.88 s",
+     "for": "0.12 s",
+     "change": "pessoa",
+     "shift": [
+      "0.00 mm",
+      0,
+      0
+     ]
+    },
+    {
+     "t": "8.04 s",
+     "for": "0.12 s",
+     "change": "pessoa",
+     "shift": [
+      "1.65 mm",
+      0,
+      0
+     ]
+    },
+    {
+     "t": "8.20 s",
+     "for": "0.12 s",
+     "change": "pessoa",
+     "shift": [
+      "3.30 mm",
+      0,
+      0
+     ]
+    },
+    {
+     "t": "8.36 s",
+     "for": "0.12 s",
+     "change": "pessoa",
+     "shift": [
+      "1.65 mm",
+      0,
+      0
+     ]
+    },
+    {
+     "t": "8.52 s",
+     "for": "0.12 s",
+     "change": "pessoa",
+     "shift": [
+      "0.00 mm",
+      0,
+      0
+     ]
+    },
+    {
+     "t": "8.68 s",
+     "for": "0.12 s",
+     "change": "pessoa",
+     "shift": [
+      "-1.65 mm",
+      0,
+      0
+     ]
+    },
+    {
+     "t": "8.84 s",
+     "for": "0.15 s",
+     "change": "pessoa",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ ]
+}

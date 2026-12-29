@@ -14,7 +14,7 @@ The comments and messages are in Portuguese. This page has everything you need t
 1. Download this repository with **Code > Download ZIP** and unzip it.
 2. In **File > Preferences > Sketchbook location**, choose the `codigo` folder. Write down the old path so you can go back later. This is how it finds the tests and the `dsiCam` library.
 3. In **Tools > Board > Boards Manager**, search for `esp32` and install the one by **Espressif Systems**, version 4.0.0. It is large and takes a while.
-4. In **Tools > Manage Libraries**, install **Adafruit ST7735 and ST7789 Library** and accept its dependencies.
+4. In **Tools > Manage Libraries**, install **Adafruit ST7735 and ST7789 Library** and accept its dependencies. If you have the 2.8" screen (version 13 or any [skin](../skins)), also install **Adafruit ILI9341** and set `TELA_GRANDE` to `1` in [ajustes.h](libraries/dsiCam/src/ajustes.h).
 5. Connect the ESP32 through its **UART** port and choose under **Tools**:
 
 | Option | Value |

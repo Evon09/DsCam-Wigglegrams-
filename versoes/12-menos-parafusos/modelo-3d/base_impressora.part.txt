@@ -1,0 +1,111 @@
+partdown 3
+part "Módulo da impressora" {
+  use front = part("frente.part")
+  use back = part("traseira.part")
+  material "PLA"
+  color "#f7f9fa"
+  made by print(walls: 3, infill: 15)
+  or made by print(walls: 3, infill: 15), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+
+  param tall = 82 mm in 78..90 mm "Altura do módulo"
+  param front_y = 16 mm in 14..24 mm "Quanto avança na frente"
+  param seam_y = 44 mm in 43..48 mm "Emenda da tampa"
+  param opening_w = 103.6 mm in 100..106 mm "Abertura da impressora, largura"
+  param opening_h = 57.6 mm in 55..60 mm "Abertura da impressora, altura"
+  let width = front.width
+  let wall = front.wall
+  let printer_z = -42.5 mm
+  let post_x = width / 2 - 8.5 mm
+  // Fundo de tigela: raio dos dois cantos de baixo
+  param bowl = 40 mm in 30..42 mm "Raio dos cantos de baixo"
+  let low_x = width / 2 - bowl + (bowl - 9 mm) * 0.707
+  let low_z = bowl - tall - (bowl - 9 mm) * 0.707
+  let posts_at = [[post_x, -17 mm], [-post_x, -17 mm]]
+  // Lugar dos dois ganchos de baixo da tampa, ao lado do corpo da impressora
+  let hook_x = 59 mm
+  let hook_floor = wall - tall
+
+  // Em cima, a curva da câmera com 0,2 mm de folga; as duas pontas sobem e abraçam os cantos dela
+  // why: assim a silhueta continua de uma peça para a outra, sem degrau dos lados
+  let fit = 0.2 mm
+  let tip_z = -1.4 mm
+  let hug_x = front.low_x + sqrt((front.heel + fit) * (front.heel + fit) - (front.low_z - tip_z) * (front.low_z - tip_z))
+  let hug_p = [front.low_x * (front.arch - fit) / (front.arch + front.heel), (front.low_z + front.arch) * (front.arch - fit) / (front.arch + front.heel) - front.arch]
+  sketch face on xz(front_y) { outline = path([-width / 2, tip_z], line([-hug_x, tip_z]), arc([-hug_p[0], hug_p[1]], radius: front.heel + fit, way: ccw), arc([hug_p[0], hug_p[1]], radius: front.arch - fit, way: cw), arc([hug_x, tip_z], radius: front.heel + fit, way: ccw), line([width / 2, tip_z]), line([width / 2, bowl - tall]), arc([width / 2 - bowl, -tall], radius: bowl, way: cw), line([bowl - width / 2, -tall]), arc([-width / 2, bowl - tall], radius: bowl, way: cw)) }
+  body = extrude(face, front_y + seam_y, down: true)
+  // Peito em rampa: sai rente à frente da câmera e avança até o painel da impressora
+  // why: é uma volta em torno do centro da curva de baixo da câmera, por isso acompanha a emenda
+  sketch chest_plan on yz { chest = polygon([[-front_y - 1 mm, -5.8 mm], [3 mm, 0.2 mm], [15 mm, 14 mm], [-front_y - 1 mm, 14 mm]]) }
+  chest = cut(chest_plan, axis: x, at: -front.arch)
+  bevel = chamfer(edges(body.front, body.side(seg[5]) + body.side(seg[6]) + body.side(seg[7]) + body.side(seg[8]) + body.side(seg[9])), 3 mm)
+  soft = fillet(edges(bevel, body.side(seg[5]) + body.side(seg[6]) + body.side(seg[7]) + body.side(seg[8]) + body.side(seg[9])), 4 mm)
+  hollow = shell(open: body.back, wall: wall)
+  seam_groove = lip(body.back, along: hollow, width: 1.4 mm, height: -2.7 mm)
+
+  // Abertura do painel: a moldura da impressora cobre a borda
+  sketch opening_plan on xz(front_y + 1 mm) { opening = rect(opening_w, opening_h, center: [0, printer_z], corner: 1 mm) }
+  opening = cut(opening_plan, depth: 5 mm)
+
+  // Dois furos de parafuso e quatro de pino para a moldura
+  let frame_at = [[-59.1 mm, printer_z - 24 mm], [-59.1 mm, printer_z + 24 mm], [59.1 mm, printer_z - 24 mm], [59.1 mm, printer_z + 24 mm]]
+  let frame_screws = [[-59.1 mm, printer_z], [59.1 mm, printer_z]]
+  frame_holes = hole(body.front, at: frame_screws, d: 3.4 mm, depth: 4 mm)
+  frame_pegs = hole(body.front, at: frame_at, d: 5.4 mm, depth: 4 mm)
+
+  // Duas cunhas no fundo, onde os ganchos da tampa prendem
+  sketch catch_plan on yz { catch = polygon([[seam_y - 4 mm, hook_floor - 0.9 mm], [seam_y - 4 mm, hook_floor + 3.1 mm], [seam_y - 5.5 mm, hook_floor + 3.1 mm], [seam_y - 9.5 mm, hook_floor - 0.9 mm]]) }
+  hook_catch_a = extrude(catch_plan, 16 mm, from: hook_x - 8 mm)
+  hook_catch_b = extrude(catch_plan, 16 mm, from: -hook_x - 8 mm)
+
+  // Torres dos dois parafusos da tampa
+  sketch post_plan on xz(front_y - 2.2 mm) { towers = repeat(circle(d: 10.6 mm), at: posts_at) }
+  towers = extrude(post_plan, front_y + seam_y - 5.2 mm, down: true)
+  sketch pin_plan on xz(-(seam_y - 10 mm)) { pins = repeat(circle(d: 7.2 mm), at: posts_at) }
+  pins = extrude(pin_plan, 10 mm, down: true)
+  sketch pilot_plan on xz(-(seam_y - 14 mm)) { pilots = repeat(circle(d: 2.6 mm), at: posts_at) }
+  pilots = cut(pilot_plan, depth: 16 mm)
+
+  // Furo oval por onde sobe o pé do conector
+  sketch foot_plan on xy(1 mm) { mouth = rect(back.dock_size[0] - 0.1 mm, back.dock_size[1] - 0.1 mm, center: [0, back.dock_y], corner: 3.55 mm) }
+  foot_hole = cut(foot_plan, depth: 6 mm)
+  // Fendas por onde os dentes da trava sobem e correm de lado
+  sketch tooth_plan on xy(1 mm) { slots = repeat(rect(7.9 mm, 3.6 mm, corner: 0.6 mm), at: [[back.tooth_x - 1.15 mm, back.tooth_y], [-back.tooth_x - 1.15 mm, back.tooth_y]]) }
+  tooth_slots = cut(tooth_plan, depth: 6 mm)
+  // Duas nervuras em rampa: apoiam a trava quando o dedo empurra
+  let rib_y = back.tooth_y - 1.7 mm
+  sketch rib_plan on yz(-1.5 mm) { rib = polygon([[rib_y - 9.7 mm, -2.2 mm], [rib_y, -2.2 mm], [rib_y, -11.9 mm]]) }
+  rib_right = extrude(rib_plan, 3 mm, from: 17 mm)
+  rib_left = extrude(rib_plan, 3 mm, from: -17 mm)
+
+  // Berço dos dois ímãs da frente, em rampa para imprimir sem suporte
+  let skin = front.magnet_skin
+  let magnet_r = front.arch - fit - skin
+  sketch cradle_plan on yz(-7.4 mm) { cradle = polygon([[0.6 mm, -2.6 mm], [4 mm, -6 mm], [18.6 mm, -6 mm], [18.6 mm, -2.6 mm]]) }
+  cradle_right = extrude(cradle_plan, 14.8 mm, from: front.magnet_x)
+  cradle_left = extrude(cradle_plan, 14.8 mm, from: -front.magnet_x)
+  let up = front.magnet_up
+  frame cup_a = place(origin: [(magnet_r - 5 mm) * up[0], front.magnet_y, (magnet_r - 5 mm) * up[1] - front.arch], z: [-up[0], 0, -up[1]], x: [up[1], 0, -up[0]])
+  frame cup_b = place(origin: [-(magnet_r - 5 mm) * up[0], front.magnet_y, (magnet_r - 5 mm) * up[1] - front.arch], z: [up[0], 0, -up[1]], x: [up[1], 0, up[0]])
+  sketch magnet_a_plan on cup_a { disc_a = circle(d: 10.4 mm) }
+  magnet_pocket_a = cut(magnet_a_plan, depth: 5 mm)
+  sketch magnet_b_plan on cup_b { disc_b = circle(d: 10.4 mm) }
+  magnet_pocket_b = cut(magnet_b_plan, depth: 5 mm)
+  // O mesmo chanfro em todas as aberturas de cima
+  top_rims = chamfer(edges(body.side(seg[2]), tooth_slots), 0.6 mm)
+
+  // Pinos que centram a câmera
+  // why: cone de 45 graus quase até a base, para a câmera sair mesmo se for puxada torta
+  sketch peg_plan on xy(-5.4 mm) { pegs = repeat(circle(d: 10.2 mm), at: mirrored([[80 mm, back.dock_y]], across: y)) }
+  pegs = extrude(peg_plan, 4.4 mm)
+  peg_tips = chamfer(edges(pegs.end, pegs.sides), 3.1 mm)
+
+  frame frame_seat_1 = place(origin: [-59.1 mm, wall - front_y, printer_z], z: [0, 1, 0], x: [1, 0, 0])
+  frame frame_seat_2 = place(origin: [59.1 mm, wall - front_y, printer_z], z: [0, 1, 0], x: [1, 0, 0])
+  frame magnet_1 = place(origin: [(magnet_r - 0.05 mm) * up[0], front.magnet_y, (magnet_r - 0.05 mm) * up[1] - front.arch], z: [up[0], 0, up[1]], x: [up[1], 0, -up[0]])
+  frame magnet_2 = place(origin: [-(magnet_r - 0.05 mm) * up[0], front.magnet_y, (magnet_r - 0.05 mm) * up[1] - front.arch], z: [-up[0], 0, up[1]], x: [up[1], 0, up[0]])
+  frame latch = place(origin: [0, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  frame dock = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame here = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.front, at: [0, -40 mm])
+}

@@ -1,0 +1,26 @@
+partdown 3
+part "Encoder KY-040" {
+  use back = part("traseira.part")
+  color "#1f3d2c"
+  mass 7 g
+  bought
+  designation "Módulo encoder rotativo KY-040, eixo D de 6 mm"
+  let cx = back.dial_x
+  let cz = back.dial_z
+  // rough: placa de 26 x 19 mm com o eixo a 11 mm da borda livre
+  sketch plan on xz(-31.5 mm) { board = rect(19 mm, 26 mm, center: [cx, cz - 2 mm], corner: 0.8 mm) }
+  board = extrude(plan, 1.6 mm, down: true)
+  // Corpo do encoder, e rosca M7
+  sketch body_plan on xz(-33.1 mm) { can = rect(12 mm, 12 mm, center: [cx, cz]) }
+  can = extrude(body_plan, 6.5 mm, down: true)
+  sketch bush_plan on xz(-39.6 mm) { bush = circle(d: 7 mm, center: [cx, cz]) }
+  bush = extrude(bush_plan, 5 mm, down: true)
+  // Cinco pinos em ângulo
+  sketch pins_plan on xz(-33.1 mm) { pins = rect(12.7 mm, 8 mm, center: [cx, cz - 17 mm]) }
+  pins = extrude(pins_plan, 2.5 mm, down: true)
+  color can "#c9ccd1"
+  color bush "#c9ccd1"
+  color pins "#1b1b1d"
+  frame shaft_axis = place(origin: [cx, 47.5 mm, cz], z: [0, 1, 0], x: [1, 0, 0])
+  frame here = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

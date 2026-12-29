@@ -8,6 +8,7 @@
   <a href="https://evon09.github.io/DsCam-Wigglegrams-/?lang=pt"><b>Site</b></a> ·
   <a href="https://evon09.github.io/DsCam-Wigglegrams-/docs/modelo.html?lang=pt"><b>Modelo 3D e VR</b></a> ·
   <a href="https://evon09.github.io/DsCam-Wigglegrams-/docs/camera.html?lang=pt"><b>Circuito interativo</b></a> ·
+  <a href="https://evon09.github.io/DsCam-Wigglegrams-/docs/skins.html?lang=pt"><b>Escolher a skin</b></a> ·
   <a href="https://evon09.github.io/DsCam-Wigglegrams-/docs/interface.html?lang=pt"><b>Testar a tela</b></a>
 </p>
 
@@ -40,11 +41,19 @@ Estes foram feitos por outras pessoas, para mostrar a ideia. A dsiCam ainda não
 - **Caixa impressa em 3D** numa Ender 3, sem suporte e com uma cor por peça
 - **Energia por USB-C**, com power bank por fora
 
-As peças da câmera somam **cerca de 62 €**, ou **79 € com envio e taxas de importação** para Portugal continental (dezembro de 2026). Isso não conta a tela, o botão de foto, os capacitores, o power bank, o filamento, a entrada USB-C e a porca do tripé. A impressora custa mais uns 24 €. As peças, as lojas, os preços e o que falta confirmar estão na [lista de compras](docs/compras-dsicam.xlsx).
+As peças da câmera somam **cerca de 61 €**, ou **78 € com envio e taxas de importação** para Portugal continental (dezembro de 2026). Isso não conta a tela, o botão de foto, os capacitores, o power bank, o filamento, a entrada USB-C e a porca do tripé. A impressora custa mais uns 24 €. As peças, as lojas, os preços e o que falta confirmar estão na [lista de compras](docs/compras-dsicam.xlsx).
 
 | Completa | Só a câmera | Por dentro | Costas |
 |---|---|---|---|
 | ![Câmera com flash e impressora](docs/img/camera-completa.png) | ![Câmera sem os módulos](docs/img/so-a-camera.png) | ![As cinco câmeras na placa](docs/img/por-dentro.png) | ![Tela e dial](docs/img/costas.png) |
+
+## Escolha a sua skin
+
+<p align="center"><a href="https://evon09.github.io/DsCam-Wigglegrams-/docs/skins.html?lang=pt"><img src="docs/img/skins/todas.png" width="100%" alt="As 26 skins lado a lado. Clique para girar em 3D"></a></p>
+
+Monte a câmera com a cara que você quiser. São 26: 13 com formato próprio, de uma baleia a uma catedral, e 13 no corpo clássico. [Gire todas em 3D](https://evon09.github.io/DsCam-Wigglegrams-/docs/skins.html?lang=pt), escolha uma e baixe o zip dela. Vêm as mesas da Ender 3, uma cor por arquivo, e [um guia com as cores, os parafusos e a montagem](skins/README.pt.md).
+
+As skins usam uma tela de 2,8", não a de 1,8". Ninguém imprimiu nenhuma ainda.
 
 ## A tela
 
@@ -94,6 +103,7 @@ Antes de ligar qualquer coisa:
 | Montar passo a passo | [Montagem](docs/montagem.md) |
 | Testar cada peça ao ligar | [Códigos de teste](codigo/README.pt.md) para o Arduino IDE |
 | Imprimir a caixa | [3d](3d): mesas prontas em `.3mf` e peças soltas em [3d/stl](3d/stl) |
+| Escolher outra cara para a câmera | [Skins](skins/README.pt.md): 26 visuais com mesas prontas e guia |
 | Clicar em cada fio | [Circuito interativo](https://evon09.github.io/DsCam-Wigglegrams-/docs/camera.html?lang=pt) |
 | Ver os desenhos antigos | [Galeria](https://evon09.github.io/DsCam-Wigglegrams-/versoes/?lang=pt), ou a pasta [versoes](versoes) |
 
@@ -121,9 +131,9 @@ Abra uma [issue](https://github.com/Evon09/DsCam-Wigglegrams-/issues) em portugu
 
 ## Como o desenho mudou
 
-| 1 a 4. Caixa quadrada | 5. Jardim zen | 6. Nuvem | 7. Seixo | 11. Anel verde (atual) |
+| 1 a 4. Caixa quadrada | 5. Jardim zen | 6. Nuvem | 7. Seixo | 12. Menos parafusos (atual) |
 |---|---|---|---|---|
-| ![Caixa quadrada](versoes/4-caixa-com-impressora-ttl/foto.png) | ![Jardim zen](versoes/5-jardim-zen/foto.png) | ![Nuvem](versoes/6-nuvem/foto.png) | ![Seixo](versoes/7-seixo-com-flash/foto.png) | ![Anel verde](versoes/11-anel-verde/foto.png) |
+| ![Caixa quadrada](versoes/4-caixa-com-impressora-ttl/foto.png) | ![Jardim zen](versoes/5-jardim-zen/foto.png) | ![Nuvem](versoes/6-nuvem/foto.png) | ![Seixo](versoes/7-seixo-com-flash/foto.png) | ![Menos parafusos](versoes/12-menos-parafusos/foto.png) |
 
 Todas as versões estão guardadas em [versoes](versoes), com os arquivos de impressão e o circuito de cada época.
 

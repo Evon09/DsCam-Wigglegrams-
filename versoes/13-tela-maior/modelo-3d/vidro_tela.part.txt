@@ -1,0 +1,101 @@
+partdown 3
+part "Vidro da tela" {
+  use back = part("traseira.part")
+  color "#e3e5e8"
+  bought
+  // rough: massa estimada
+  mass 10 g
+  designation "Display que já vem no módulo TFT de 2,8 pol"
+  let cx = back.screen_x
+  let cz = back.screen_z
+  let glass = back.screen_y + 2.8 mm
+  let mid = cx - back.lit_shift
+  // Corpo do display, encostado na placa por uma fita dupla face
+  sketch body_plan on xz(-(back.screen_y + 0.02 mm)) { shell_box = rect(69.2 mm, 50 mm, center: [cx - 2 mm, cz], corner: 0.6 mm) }
+  body = extrude(body_plan, 2.78 mm, down: true)
+  // Área que acende: 57,6 x 43,2 mm, fora do centro da placa
+  sketch lit_plan on xz(-(glass - 0.15 mm)) { lit = rect(57.6 mm, 43.2 mm, center: [mid, cz]) }
+  lit = cut(lit_plan, depth: 1 mm)
+  color body.end "#15161a"
+  color lit.start "#eef7fa"
+  // Menu desenhado na tela, só para mostrar como fica; no vidro de verdade é a luz
+  sketch barra_plan on xz(-(glass - 0.16 mm)) {
+    barra0 = move(rect(57.6 mm, 4.725 mm, center: [0.000 mm, 19.240 mm]), by: [mid, cz])
+    barra1 = move(rect(57.6 mm, 5.063 mm, center: [0.000 mm, -19.070 mm]), by: [mid, cz])
+  }
+  barra = extrude(barra_plan, 0.04 mm, down: true)
+  color barra "#dcecf1"
+  sketch onda_plan on xz(-(glass - 0.16 mm)) {
+    onda0 = move((circle(d: 20.252 mm, center: [0.000 mm, -10.463 mm]) - circle(d: 19.172 mm, center: [0.000 mm, -10.463 mm])) & rect(57.6 mm, 10.125 mm, center: [0.000 mm, -11.139 mm]), by: [mid, cz])
+    onda1 = move((circle(d: 31.053 mm, center: [0.000 mm, -10.463 mm]) - circle(d: 29.973 mm, center: [0.000 mm, -10.463 mm])) & rect(57.6 mm, 10.125 mm, center: [0.000 mm, -11.139 mm]), by: [mid, cz])
+    onda2 = move((circle(d: 41.854 mm, center: [0.000 mm, -10.463 mm]) - circle(d: 40.774 mm, center: [0.000 mm, -10.463 mm])) & rect(57.6 mm, 10.125 mm, center: [0.000 mm, -11.139 mm]), by: [mid, cz])
+  }
+  onda = extrude(onda_plan, 0.04 mm, down: true)
+  color onda "#a9dcea"
+  sketch quadro_plan on xz(-(glass - 0.16 mm)) {
+    quadro0 = move(rect(14.851 mm, 14.851 mm, center: [0.000 mm, -1.350 mm], corner: 3.038 mm), by: [mid, cz])
+    quadro1 = move(rect(9.789 mm, 9.789 mm, center: [17.383 mm, -2.868 mm], corner: 2.024 mm), by: [mid, cz])
+    quadro2 = move(rect(9.789 mm, 9.789 mm, center: [-17.383 mm, -2.868 mm], corner: 2.024 mm), by: [mid, cz])
+    quadro3 = move(rect(1.688 mm, 8.777 mm, center: [26.158 mm, -3.038 mm]), by: [mid, cz])
+    quadro4 = move(rect(1.688 mm, 8.777 mm, center: [-26.158 mm, -3.038 mm]), by: [mid, cz])
+  }
+  quadro = extrude(quadro_plan, 0.06 mm, down: true)
+  color quadro "#ffffff"
+  sketch balao_plan on xz(-(glass - 0.16 mm)) {
+    balao0 = move(rect(24.978 mm, 6.413 mm, center: [0.000 mm, 11.645 mm], corner: 2.700 mm), by: [mid, cz])
+  }
+  balao = extrude(balao_plan, 0.06 mm, down: true)
+  color balao "#27a5c6"
+  sketch azul_plan on xz(-(glass - 0.16 mm)) {
+    azul0 = move(rect(13.501 mm, 13.501 mm, center: [0.000 mm, -1.350 mm], corner: 2.700 mm), by: [mid, cz])
+  }
+  azul = extrude(azul_plan, 0.09 mm, down: true)
+  color azul "#2fb0d2"
+  sketch lima_plan on xz(-(glass - 0.16 mm)) {
+    lima0 = move(rect(8.777 mm, 8.777 mm, center: [-17.383 mm, -2.868 mm], corner: 1.688 mm), by: [mid, cz])
+    lima1 = move(circle(d: 2.700 mm, center: [23.964 mm, -19.070 mm]), by: [mid, cz])
+  }
+  lima = extrude(lima_plan, 0.09 mm, down: true)
+  color lima "#a4d62a"
+  sketch cinza_plan on xz(-(glass - 0.16 mm)) {
+    cinza0 = move(rect(8.777 mm, 8.777 mm, center: [17.383 mm, -2.868 mm], corner: 1.688 mm), by: [mid, cz])
+  }
+  cinza = extrude(cinza_plan, 0.09 mm, down: true)
+  color cinza "#a3b6bf"
+  sketch lilas_plan on xz(-(glass - 0.16 mm)) {
+    lilas0 = move(rect(1.350 mm, 7.425 mm, center: [-26.327 mm, -3.038 mm]), by: [mid, cz])
+  }
+  lilas = extrude(lilas_plan, 0.09 mm, down: true)
+  color lilas "#a592e6"
+  sketch amarelo_plan on xz(-(glass - 0.16 mm)) {
+    amarelo0 = move(rect(1.350 mm, 7.425 mm, center: [26.327 mm, -3.038 mm]), by: [mid, cz])
+  }
+  amarelo = extrude(amarelo_plan, 0.09 mm, down: true)
+  color amarelo "#f2ae3a"
+  sketch branco_plan on xz(-(glass - 0.16 mm)) {
+    branco0 = move(rect(23.964 mm, 5.401 mm, center: [0.000 mm, 11.645 mm], corner: 2.362 mm), by: [mid, cz])
+    branco1 = move(circle(d: 8.777 mm, center: [0.000 mm, -1.350 mm]), by: [mid, cz])
+    branco2 = move(rect(5.738 mm, 4.388 mm, center: [-17.383 mm, -2.868 mm], corner: 1.012 mm), by: [mid, cz])
+    branco3 = move(rect(6.413 mm, 0.810 mm, center: [17.383 mm, -0.742 mm], corner: 0.338 mm), by: [mid, cz])
+    branco4 = move(rect(6.413 mm, 0.810 mm, center: [17.383 mm, -2.936 mm], corner: 0.338 mm), by: [mid, cz])
+    branco5 = move(rect(6.413 mm, 0.810 mm, center: [17.383 mm, -5.130 mm], corner: 0.338 mm), by: [mid, cz])
+  }
+  branco = extrude(branco_plan, 0.11 mm, down: true)
+  color branco "#ffffff"
+  sketch escuro_plan on xz(-(glass - 0.16 mm)) {
+    escuro0 = move(circle(d: 6.076 mm, center: [0.000 mm, -1.350 mm]), by: [mid, cz])
+    escuro1 = move(circle(d: 2.430 mm, center: [-17.383 mm, -2.868 mm]), by: [mid, cz])
+    escuro2 = move(move(mirror(text("Wigglegram", height: 2.314 mm, font: sans, at: [0, 0], align: center), across: y), by: [0, 10.295 mm]), by: [mid, cz])
+    escuro3 = move(move(mirror(text("dsiCam", height: 2.006 mm, font: sans, at: [0, 0], align: center), across: y), by: [18.226 mm, 18.024 mm]), by: [mid, cz])
+    escuro4 = move(move(mirror(text("Abrir", height: 2.006 mm, font: sans, at: [0, 0], align: center), across: y), by: [17.890 mm, -20.454 mm]), by: [mid, cz])
+    escuro5 = move(move(mirror(text("Câmera", height: 2.006 mm, font: sans, at: [0, 0], align: center), across: y), by: [-18.902 mm, -20.454 mm]), by: [mid, cz])
+  }
+  escuro = extrude(escuro_plan, 0.13 mm, down: true)
+  color escuro "#24434e"
+  sketch brilho_plan on xz(-(glass - 0.16 mm)) {
+    brilho0 = move(circle(d: 2.024 mm, center: [1.012 mm, -0.338 mm]), by: [mid, cz])
+  }
+  brilho = extrude(brilho_plan, 0.14 mm, down: true)
+  color brilho "#86e2f2"
+  frame here = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

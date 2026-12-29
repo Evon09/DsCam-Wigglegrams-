@@ -1,0 +1,38 @@
+partdown 3
+part "Moldura do USB-C" {
+  use front = part("frente.part")
+  use back = part("traseira.part")
+  material "PLA"
+  color "#f7f9fa"
+  made by print(walls: 3, infill: 100)
+  or made by print(walls: 3, infill: 100), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+
+  // why: o fundo fica 0,4 mm à frente do metal do conector, para o plugue ainda entrar até o fim
+  param deep = 1.3 mm in 1..1.4 mm "Profundidade do rebaixo"
+  let floor = 0.9 mm
+  let long = back.usb_size[0]
+  let tall = back.usb_size[1]
+  let wall = back.trim_wall
+  let flare = back.trim_flare
+  frame mouth = place(origin: [back.trim_sink - front.width / 2, back.usb_at[0], back.usb_at[1]], z: [-1, 0, 0], x: [0, -1, 0])
+
+  // Aba a 45 graus, que centra a moldura no furo e esconde a emenda
+  sketch rim_plan on mouth { rim = rect(long + 2 * wall + 2 * flare, tall + 2 * wall + 2 * flare, corner: 3.4 mm + wall + flare) }
+  rim = extrude(rim_plan, flare, down: true, draft: 45 deg)
+  sketch cup_plan on mouth { cup = rect(long + 2 * wall, tall + 2 * wall, corner: 3.4 mm + wall) }
+  cup = extrude(cup_plan, deep + floor, down: true)
+  // Rebaixo onde a capa do plugue assenta
+  sketch well_plan on mouth { well = rect(long, tall, corner: 3.4 mm) }
+  well = cut(well_plan, depth: deep)
+  // Furo justo em volta do metal do conector; a moldura acaba de centrar a placa
+  sketch port_plan on mouth { port = rect(9.7 mm, 4 mm, corner: 1.95 mm) }
+  port = cut(port_plan, depth: 4 mm)
+  // Pé quebrado, porque a primeira camada sempre espalha um pouco
+  foot = chamfer(edges(cup.end, cup.sides), 0.3 mm)
+  // Quina de dentro quebrada, igual nas três molduras
+  soft_mouth = chamfer(edges(rim.start, well), 0.5 mm)
+
+  frame here = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(cup.end, at: [-101 mm, back.usb_at[0], back.usb_at[1]])
+}

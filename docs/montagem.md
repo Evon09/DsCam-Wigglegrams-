@@ -33,10 +33,9 @@ Os preços estão em [projeto.md](projeto.md#peças).
 | 4 | **Impressora:** ímã de neodímio, disco de 10 × 3 mm | iguais aos do flash |
 | 1 | **Impressora:** rolo térmico de 57 × 30 mm | o de 57 × 40 não cabe |
 | 1 | Cabo USB-C e power bank de 5 V / 3 A | ficam fora da câmera |
-| 18 | Parafuso M3 × 8 mm | tela, encoder, aro das lentes, placa e moldura da impressora |
-| 4 | Parafuso M3 × 30 mm, cabeça chata | fecham a câmera |
-| 4 | Parafuso M3 × 16 mm, cabeça chata | fecham o módulo da impressora |
-| 2 | Parafuso M3 × 12 mm, cabeça chata | fecham o flash |
+| 10 | Parafuso M3 × 8 mm | tela, encoder, aro das lentes, placa e moldura da impressora |
+| 2 | Parafuso M3 × 30 mm, cabeça chata | fecham a câmera por baixo |
+| 3 | Parafuso M3 × 16 mm, cabeça chata | 2 no módulo da impressora e 1 no flash |
 | 1 | Porca de 1/4" | rosca de tripé, na câmera |
 |  | Placa perfurada dupla face, 10 × 22 cm | Furos metalizados dos dois lados, passo 2,54 mm. A de uma face só não serve aqui. |
 | 7 | Resistor 4,7 kΩ, 1/4 W |  |
@@ -51,7 +50,7 @@ Os preços estão em [projeto.md](projeto.md#peças).
 | 1 | Bastão de cola quente |  |
 | 1 | Cola instantânea | Uma gota em cada ponta das cinco molduras (botão, cartão, USB-C, flash e impressora) e em volta do pé do conector. |
 
-**Filamento:** cerca de 250 g de branco, 170 g de azul-água transparente e um pouquinho de verde-lima, mais a sobra.
+**Filamento:** cerca de 250 g de branco, 220 g de azul-água transparente e um pouquinho de verde-lima, mais a sobra.
 
 **Ferramentas:** impressora 3D, chave Phillips para M3, ferro de solda, alicate de corte, multímetro, régua e esquadro, serra de arco, furadeira e broca de 3,5 mm, pistola de cola quente, máscara e óculos.
 
@@ -67,13 +66,13 @@ Os preços estão em [projeto.md](projeto.md#peças).
 
 ### Imprima primeiro as peças pequenas
 
-- Comece pelo dial, pelo botão e pelas 6 presilhas.
+- Comece pelo dial, pelo botão e pelas 4 presilhas.
 - Teste o dial no eixo do encoder e um M3 em uma presilha.
 - Se entrarem bem, imprima as peças grandes.
 
 ### Deixe as peças azuis bem transparentes
 
-- Use 100% de preenchimento e camada de 0,28 mm.
+- Use 100% de preenchimento e camada de 0,28 mm. Nas duas tampas, a da câmera e a do módulo, isso é obrigatório: os ganchos precisam ser maciços.
 - Imprima devagar e uns 10 °C mais quente que o normal.
 - Elas ficam translúcidas, tipo gelatina, e não como vidro.
 - Teste antes com um quadradinho de 2,4 mm de espessura.
@@ -81,7 +80,7 @@ Os preços estão em [projeto.md](projeto.md#peças).
 ### Corte e fure a placa perfurada
 
 - Corte em 18,2 × 6,2 cm. Use máscara e óculos: o pó da placa faz mal.
-- Marque os quatro furos perto da borda de baixo.
+- Marque os dois furos, um em cada ponta da borda de baixo.
 - Fure com broca de 3,5 mm, com madeira por baixo.
 
 ## Placa
@@ -194,7 +193,8 @@ Os preços estão em [projeto.md](projeto.md#peças).
 
 - Ponha o aro na frente e o painel dentro dele.
 - Cole o anel verde no furo do meio com uma gotinha de cola instantânea. Deixe secar com a janela aberta: o vapor embaça as lentes, que entram depois.
-- Quatro M3 × 8 mm, por dentro, puxam os dois.
+- Os dois pinos do painel entram nos furos do meio.
+- Dois M3 × 8 mm, por dentro, puxam os dois.
 - Aperte só até encostar: a rosca é no plástico.
 
 ### 17. Ponha a porca e os ímãs na frente
@@ -208,7 +208,7 @@ Os preços estão em [projeto.md](projeto.md#peças).
 
 - As lentes entram nos cinco furos do aro.
 - Confira por fora se estão centradas.
-- Quatro M3 × 8 mm na borda de baixo.
+- Dois M3 × 8 mm nas pontas da borda de baixo. No meio ela só apoia.
 
 ### 19. Prepare o encaixe do flash
 
@@ -238,7 +238,8 @@ Os preços estão em [projeto.md](projeto.md#peças).
 ### 22. Monte a tela
 
 - Vidro para fora, com a boca do cartão para cima.
-- Quatro presilhas, com M3 × 8 mm.
+- Entre com a tela inclinada: a borda de baixo vai primeiro, debaixo dos dois ganchos. Depois encoste em cima.
+- Duas presilhas em cima, com M3 × 8 mm. Para tirar a tela, solte só elas.
 
 ### 23. Cole as molduras do cartão e do flash
 
@@ -261,9 +262,11 @@ Os preços estão em [projeto.md](projeto.md#peças).
 
 ### 26. Feche a câmera
 
-- Dobre os fios para longe das lentes, das torres e da borda.
+- Dobre os fios para longe das lentes, das torres e dos dois ganchos de cima.
 - Teste tudo mais uma vez com a caixa encostada.
-- Quatro M3 × 30 mm de cabeça chata.
+- Incline a traseira uns 15 graus, encaixe os dois ganchos de cima e baixe a parte de baixo até fechar.
+- Dois M3 × 30 mm de cabeça chata, embaixo.
+- Para abrir, faça ao contrário: solte os dois parafusos e puxe por baixo. Nunca puxe por cima, que quebra os ganchos.
 - Depois de fechar, a porta USB do ESP fica por dentro.
 
 ### 27. Ponha o dial e o cartão
@@ -285,7 +288,8 @@ Os preços estão em [projeto.md](projeto.md#peças).
 
 - Solde os fios em S, + e G da plaquinha do LED. Leia os nomes na sua.
 - O LED fica virado para a janela fina. Um pingo de cola quente em cada canto.
-- Dois M3 × 12 mm de cabeça chata fecham a tampa.
+- Encoste a tampa 2 mm para o lado do parafuso e deslize até alinhar: o gancho prende a outra ponta.
+- Um M3 × 16 mm de cabeça chata fecha.
 
 ### 30. Encaixe o flash na câmera
 
@@ -323,7 +327,7 @@ Os preços estão em [projeto.md](projeto.md#peças).
 
 - Ela entra pela frente do módulo. Recolha as travas cinza das pontas.
 - A moldura azul prende as bordas longas, com a boca dela do lado da dobradiça.
-- Quatro M3 × 8 mm, apertados por dentro.
+- Os quatro pinos da moldura entram nos furos dos cantos. Dois M3 × 8 mm, apertados por dentro.
 - Confira se a porta do papel abre toda.
 
 ### 35. Encaixe o cabo da impressora
@@ -335,8 +339,8 @@ Os preços estão em [projeto.md](projeto.md#peças).
 ### 36. Ponha a trava e feche o módulo
 
 - A trava verde entra por dentro, e os dois dentes sobem pelas fendas.
-- Ponha a tampa com a chavinha saindo pela janela. A ponta de cada mola entra entre dois pinos da tampa.
-- Quatro M3 × 16 mm de cabeça chata.
+- Incline a tampa e encaixe primeiro os dois ganchos de baixo. Feche para cima, com a chavinha saindo pela janela. A ponta de cada mola entra entre dois pinos da tampa.
+- Dois M3 × 16 mm de cabeça chata, em cima.
 - Empurre a chavinha para o lado da seta: ela tem de voltar sozinha.
 
 ### 37. Confira os pinos antes de encaixar

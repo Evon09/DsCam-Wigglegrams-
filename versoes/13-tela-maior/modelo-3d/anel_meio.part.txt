@@ -1,0 +1,27 @@
+partdown 3
+part "Anel verde da lente do meio" {
+  use plate = part("painel.part")
+  material "PLA"
+  color "#b5dc3a"
+  made by print(walls: 3, infill: 100)
+  or made by print(walls: 3, infill: 100), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+
+  param proud = 1.8 mm in 1.4..2.2 mm "Quanto o anel avança"
+  let face_y = plate.face_y
+  let lens_z = plate.lens_z
+  let open = plate.lens_open
+  // Aba que aparece por fora e esconde a emenda com o painel
+  sketch rim_plan on xz(face_y) { rim = circle(d: 21.6 mm, center: [0, lens_z]) - circle(d: open, center: [0, lens_z]) }
+  rim = extrude(rim_plan, proud)
+  // Pescoço que centra o anel no rebaixo do painel
+  // why: 0,1 mm mais curto que o rebaixo, para a aba encostar primeiro
+  sketch neck_plan on xz(face_y - plate.seat_deep + 0.1 mm) { neck = circle(d: plate.seat_d - 0.3 mm, center: [0, lens_z]) - circle(d: open, center: [0, lens_z]) }
+  neck = extrude(neck_plan, plate.seat_deep + 0.2 mm)
+  // Quinas a 45 graus, para imprimir com a frente na mesa e sem suporte
+  soft = chamfer(edges(rim.front, rim.sides), 0.7 mm)
+  foot = chamfer(edges(neck.back, neck.sides), 0.2 mm)
+
+  frame here = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(rim.front, at: [9.5 mm, lens_z])
+}

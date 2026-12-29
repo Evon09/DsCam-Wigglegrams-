@@ -1,0 +1,34 @@
+partdown 3
+part "Moldura do botão de foto" {
+  use back = part("traseira.part")
+  material "PLA"
+  color "#f7f9fa"
+  made by print(walls: 3, infill: 100)
+  or made by print(walls: 3, infill: 100), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+
+  param tall = 2 mm in 1.8..2.1 mm "Altura do anel"
+  let inner = back.shutter_bore
+  let wall = back.trim_wall
+  let flare = back.trim_flare
+  let up = back.ring_up
+  let sink = back.trim_sink
+  // Boca paralela à curva do teto e um fio abaixo dele
+  frame mouth = place(origin: [back.shutter_x - sink * up[0], back.shutter_y, back.ring_z - sink * up[1]], z: [up[0], 0, up[1]], x: [up[1], 0, -up[0]])
+
+  // Aba a 45 graus, que centra o anel no furo e esconde a emenda
+  sketch rim_plan on mouth { rim = circle(d: inner + 2 * wall + 2 * flare) }
+  rim = extrude(rim_plan, flare, down: true, draft: 45 deg)
+  sketch cup_plan on mouth { cup = circle(d: inner + 2 * wall) }
+  cup = extrude(cup_plan, tall, down: true)
+  // why: o furo é reto, porque o botão desce reto; assim a folga em volta dele fica igual
+  sketch bore_plan on xy(back.ring_z + 4 mm) { hole_b = circle(d: inner, center: [back.shutter_x, back.shutter_y]) }
+  bore = cut(bore_plan, depth: 10 mm)
+  // Pé quebrado, porque a primeira camada sempre espalha um pouco
+  foot = chamfer(edges(cup.end, cup.sides), 0.3 mm)
+  // Quina de dentro quebrada, igual nas outras molduras
+  soft_mouth = chamfer(edges(rim.start, bore), 0.5 mm)
+
+  frame here = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(cup.end, at: [back.shutter_x, back.shutter_y, 76 mm])
+}

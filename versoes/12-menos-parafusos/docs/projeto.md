@@ -1,0 +1,147 @@
+# Câmera estilo DSi com wigglegram
+
+Um ESP32-S3, cinco câmeras VGA (640×480, como o DSi), tela, encoder, botão de foto e dois módulos opcionais: flash em cima e impressora térmica embaixo. As câmeras tiram a foto uma depois da outra.
+
+Ainda não foi montado nem testado.
+
+**Página interativa:** abra [camera.html](camera.html) no navegador. Tem as placas em escala, cada fio clicável, a lista de peças e a montagem passo a passo.
+
+**Tela da câmera:** abra [interface.html](interface.html) para testar o menu, a câmera, o álbum e a impressão. O desenho está em [tela.js](tela.js), em 160 × 128 pontos, só com formas simples. O programa do ESP32 ainda não foi escrito.
+
+## Peças
+
+| Peça | Qtd | € aprox. |
+|---|---|---|
+| OV7670 **sem FIFO**, 18 pinos (5 e uma de reserva) | 6 | 12 |
+| ESP32-S3 **N16R8**, placa de 44 pinos | 1 | 12 |
+| MCP23017, DIP-28 | 1 | 2 |
+| Encoder KY-040 | 1 | 2 |
+| Botão, resistores, diodo 1N5817, capacitores de 1000 µF e 100 nF, conectores, cabos jumper, placa perfurada | | 7 |
+| Encaixe da impressora: barras de 6 pinos, macho e fêmea, e 4 ímãs de 10 × 3 mm | | 2 |
+| Flash, opcional: módulo LED branco 3 W de 5 V com 3 pinos, 4 ímãs de 10 × 3 mm | | 3 |
+| Tela TFT 1,8" ST7735 (128 × 160) com leitor de cartão SD | já tenho | 0 |
+| **Total** | | **40** |
+
+À parte: impressora térmica QR701 TTL de 58 mm (cerca de 24 €), papel térmico de 57 × 30 mm e power bank de 5 V / 3 A. Só o preço da câmera (2 €) é real, os outros são estimativa.
+
+## Caixa em 3D
+
+Estilo technozen, com cara de portátil dos anos 2000. O corpo é um seixo liso, feito de poucas curvas grandes, sem gomos nem círculos. A frente é branca e as costas são de plástico azul transparente, que deixa ver a placa.
+
+Os módulos continuam essas curvas:
+
+- **Flash:** duas abas se deitam na curva do teto. Quatro ímãs seguram, e uma chave oval alinha. A luz atravessa uma janela fina na própria parede branca.
+- **Impressora:** o topo repete a curva de baixo da câmera e as pontas sobem até abraçar os cantos. Encosta por baixo e prende com um clique.
+
+As entradas têm acabamento próprio:
+
+- **Cartão, USB-C e flash:** cada um tem uma moldura oval branca, impressa à parte e colada por fora. A do cartão é um poço fechado com a fenda no fundo, então não se vê o miolo da câmera.
+- **Botão de foto:** um anel branco inclinado, que acompanha a curva do teto. Cole o anel antes de pôr o botão.
+- **Lente do meio:** um anel verde-lima colado no painel, como na abertura da tela. Cole antes de montar as câmeras, porque o vapor da cola embaça as lentes.
+- **Poucos parafusos:** 15 no total. As tampas têm ganchos de um lado e parafusos do outro, e as peças de dentro usam pinos.
+- **Encaixe da impressora:** uma moldura oval igual às outras, com um conector de 6 furos dentro, embaixo da lente do meio.
+- Prove as molduras com as peças de verdade antes de colar: o lugar do leitor de cartão e o tamanho da plaquinha USB-C são estimados.
+
+Cada peça usa uma cor só, para impressora sem multicor. Nenhuma precisa de suporte.
+
+| Mesa | Filamento | Peças |
+|---|---|---|
+| 1 | branco brilhante | frente da câmera, painel das lentes, módulo da impressora e moldura do encaixe |
+| 2 | branco brilhante | flash, dial, presilhas, pé do conector e molduras do cartão, do botão, do USB-C e do flash |
+| 3 | azul-água transparente | traseira da câmera e tampa do módulo |
+| 4 | azul-água transparente | aro das lentes, moldura e tampa do flash |
+| 5 | verde-lima | botão de foto, trava da impressora e anel da lente do meio |
+
+Sem o flash ou sem a impressora, imprima só as peças que quiser, uma a uma, em `3d/stl`.
+
+- Peças transparentes: 100% de preenchimento (obrigatório nas duas tampas, por causa dos ganchos), camada de 0,28 mm, devagar e uns 10 °C mais quente. Ficam translúcidas, não como vidro. Teste antes com um quadradinho de 2,4 mm.
+- Se entrar luz de lado nas fotos, imprima o aro das lentes em branco.
+- Imprimir a frente sobre vidro limpo deixa o branco mais brilhante.
+
+Os arquivos para a Ender 3 estão em [../3d](../3d). O modelo 3D desta versão está guardado em [../modelo-3d](../modelo-3d). Meça as suas peças antes de imprimir.
+
+## Ligações
+
+![Ligações](ligacoes.svg)
+
+| Câmeras (fios comuns) | GPIO | Tela e cartão | GPIO | Outros | GPIO |
+|---|---|---|---|---|---|
+| D0, D1, D2, D3 | 4, 5, 6, 7 | SCK e SD_SCK | 12 | Encoder CLK | 47 |
+| D4, D5, D6, D7 | 15, 16, 17, 18 | SDA e SD_MOSI | 11 | Encoder DT | 21 |
+| XCLK | 1 | SD_MISO | 13 | Impressora RXD | 8 |
+| PCLK | 2 | CS | 10 | Impressora TXD | 3 |
+| VSYNC, HREF | 42, 41 | A0 (é o DC) | 14 | | |
+| SDA, SCL | 40, 39 | SD_CS | 9 | | |
+
+Na tela, VCC e LED vão em 3V3, e RESET vai no pino 1 do MCP23017. **O pino SDA da tela é dado do SPI (GPIO11), não o SDA das câmeras (GPIO40).**
+
+O MCP23017 cuida do que é lento: liga e desliga cada câmera (pinos 21 a 25, da CAM1 à CAM5), lê o botão de foto e o apertar do encoder, reinicia a tela e acende o flash (pino 4). Usa os mesmos fios SDA e SCL das câmeras.
+
+## Encaixe da impressora
+
+Os fios se ligam sozinhos quando o módulo encosta: 6 pinos no módulo entram em 6 furos na câmera.
+
+| J1 | Liga em |
+|---|---|
+| 1 e 2: VH, 5 V | entrada USB, fio AWG 22 |
+| 3 e 4: GND | entrada USB, fio AWG 22 |
+| 5: RX da impressora | GPIO 8 |
+| 6: TX da impressora | GPIO 3, por 1 kΩ |
+
+O pino 1 fica do lado da tela.
+
+- **Para pôr:** com a câmera desligada, encoste o módulo por baixo e empurre até dar clique. Dois pares de ímãs puxam a frente e dois dentes prendem as costas.
+- **Para tirar:** segure o módulo, empurre a chavinha verde para o lado da seta e puxe reto para baixo.
+- **Dois pinos para cada lado da força**, para dividir a corrente da impressora.
+- **Confira com o multímetro antes do primeiro encaixe.** Polaridade trocada queima a impressora.
+- Os ímãs seguem a regra dos do flash: em cada parte, um com o norte e outro com o sul.
+
+**Impressora: QR701 na versão TTL** (GOOJPRT QR701 TTL ou JP-QR701-TTL), de 5 a 9 V. O painel tem 111 × 65 mm, que é a medida usada na caixa.
+
+- **Não compre a versão RS232.** O sinal dela pode chegar a uns 12 V e queima o ESP. As duas são iguais por fora.
+- **Meça antes de ligar no ESP:** com a impressora sozinha nos 5 V, o TXD parado tem de dar perto de 3,3 V contra o GND. Se der 5 V ou negativo, não ligue.
+- **O cabo dela tem 5 fios**, que costumam ser GND, RX, TX, DTR e VH. Confira na etiqueta. Eles são emendados nos fios do pé do conector, e o DTR fica solto e isolado.
+- **Papel:** rolo térmico de 57 × 30 mm. O 57 × 35 também serve pela ficha. O 57 × 40 não, porque o limite é 39 mm.
+- A força da impressora sai direto da entrada USB, com fio grosso. **Nunca pelo pino 5V do ESP.**
+
+## Flash (opcional)
+
+| J3, no teto da câmera (3 pinos, cabo jumper) | Vem de |
+|---|---|
+| 1: S, sinal | MCP23017 pino 4, com 4,7 kΩ para o GND |
+| 2: 5 V, no meio | entrada USB |
+| 3: GND | entrada USB |
+
+- **Peça:** módulo LED branco de 3 W e 5 V, com 3 pinos (S, + e G) e placa de uns 30 × 23 mm. Meça antes de imprimir, porque o tamanho varia de 27 a 35 mm.
+- O resistor de 4,7 kΩ deixa o flash apagado enquanto a câmera liga.
+- **Acenda só durante a foto, no máximo 5 segundos.** O LED esquenta e o PLA amolece.
+- **Não acenda enquanto imprime.** Os dois juntos podem derrubar o power bank.
+- É luz para perto, por volta de 1 metro. É uma estimativa: ainda não foi testado.
+- Ímãs: em cada parte, um com o norte para cima e outro com o sul, para o flash só encaixar do lado certo. Confira a posição antes de colar.
+- Flash de xenônio não serve: a OV7670 lê a imagem linha por linha, e ele usa alta tensão.
+
+## Cuidados
+
+- Ponha o ESP no meio, atrás da CAM3. Assim nenhum fio de câmera passa muito de 10 cm, mesmo com as cinco lado a lado. Comece com o XCLK em 10 MHz.
+- O encoder vai em 3,3 V, não em 5 V.
+- O resistor de 4,7 kΩ em cada PWDN faz as câmeras começarem desligadas. Sem ele, as cinco ligam juntas e brigam pelos fios.
+- Compre as câmeras todas do mesmo vendedor, para a cor sair parecida.
+
+## Ordem de montagem
+
+1. **Uma câmera, tela, encoder e botão.** Já tira foto, salva no cartão e faz sobreposição.
+2. **Segunda câmera.** Testa a troca. O datasheet garante que dados e clock se soltam com a câmera desligada, mas não é claro sobre VSYNC e HREF. Aqui se mede também o tempo entre fotos (espero de 0,7 a 1,5 s com as cinco).
+3. **As outras três câmeras e o GIF.**
+4. **Impressora.**
+5. **Flash**, se quiser.
+6. **Caixa impressa em 3D.** Cada módulo tem cerca de 35 × 34 mm, então as cinco ocupam uns 18 cm, com 14 cm entre as lentes das pontas.
+
+## Fontes
+
+- [Datasheet da OV7670](https://www.fdi.ucm.es/profesor/mendias/das/docs/OV7670_2006.pdf)
+- [Medidas do módulo](https://botland.com.pl/en/camera-to-arduino-and-raspberry-pi/4935-camera-module-ov7670-b-03mpx-640x480px-30fps-waveshare-9828.html)
+- [Ficha da JP-QR701-TTL](https://rdiot.tistory.com/147)
+- [Manual da CSN-A2](https://cdn-shop.adafruit.com/datasheets/CSN-A2%20User%20Manual.pdf)
+- [Módulo LED de 3 W, medidas e corrente](https://wiltronics.com.au/product/9245/arduino-compatible-high-power-white-led-module)
+- [Outro módulo LED de 3 W, com o sinal explicado](https://www.bitsandparts.nl/en/led-board-high-power-white-5v-3w-p1091600)
+- A primeira versão, maior e mais cara, está em [antigo/hardware.md](../../../docs/antigo/hardware.md)

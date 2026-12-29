@@ -8,6 +8,7 @@
   <a href="https://evon09.github.io/DsCam-Wigglegrams-/?lang=en"><b>Website</b></a> ·
   <a href="https://evon09.github.io/DsCam-Wigglegrams-/docs/modelo.html?lang=en"><b>3D model and VR</b></a> ·
   <a href="https://evon09.github.io/DsCam-Wigglegrams-/docs/camera.html?lang=en"><b>Interactive circuit</b></a> ·
+  <a href="https://evon09.github.io/DsCam-Wigglegrams-/docs/skins.html?lang=en"><b>Pick a skin</b></a> ·
   <a href="https://evon09.github.io/DsCam-Wigglegrams-/docs/interface.html?lang=en"><b>Try the screen</b></a>
 </p>
 
@@ -40,11 +41,19 @@ These were made by other people, to show the idea. The dsiCam has not taken its 
 - **3D-printed case** for an Ender 3, with no supports and one color per part
 - **USB-C power** from an external power bank
 
-The camera parts add up to **about €62**, or **€79 with shipping and import fees** to mainland Portugal (December 2026). That does not count the screen, shutter button, capacitors, power bank, filament, the USB-C input and the tripod nut. The printer is about €24 more. Parts, shops, prices and what still needs checking are in the [shopping list](docs/compras-dsicam.xlsx).
+The camera parts add up to **about €61**, or **€78 with shipping and import fees** to mainland Portugal (December 2026). That does not count the screen, shutter button, capacitors, power bank, filament, the USB-C input and the tripod nut. The printer is about €24 more. Parts, shops, prices and what still needs checking are in the [shopping list](docs/compras-dsicam.xlsx).
 
 | Complete | Camera only | Inside | Back |
 |---|---|---|---|
 | ![Camera with flash and printer](docs/img/camera-completa.png) | ![Camera without the modules](docs/img/so-a-camera.png) | ![The five cameras on the board](docs/img/por-dentro.png) | ![Screen and dial](docs/img/costas.png) |
+
+## Pick your skin
+
+<p align="center"><a href="https://evon09.github.io/DsCam-Wigglegrams-/docs/skins.html?lang=en"><img src="docs/img/skins/todas.png" width="100%" alt="The 26 skins side by side. Click to spin them in 3D"></a></p>
+
+Build the camera with the look you like. There are 26: 13 with a shape of their own, from a whale to a cathedral, and 13 on the classic body. [Spin them in 3D](https://evon09.github.io/DsCam-Wigglegrams-/docs/skins.html?lang=en), pick one and download its zip. It has the Ender 3 plates, one colour per file, and [a guide with the colours, screws and assembly](skins).
+
+The skins use a 2.8" screen, not the 1.8" one. Nobody has printed one yet.
 
 ## The screen
 
@@ -94,6 +103,7 @@ Before connecting anything:
 | Build it step by step | [Assembly](docs/assembly.md) |
 | Test each part as you connect it | [Test sketches](codigo) for the Arduino IDE |
 | Print the case | [3d](3d) for ready-made `.3mf` plates, [3d/stl](3d/stl) for single parts |
+| Give the camera another look | [Skins](skins): 26 looks with ready-made plates and a guide |
 | Click through every wire | [Interactive circuit](https://evon09.github.io/DsCam-Wigglegrams-/docs/camera.html?lang=en) |
 | Browse the older designs | [Gallery](https://evon09.github.io/DsCam-Wigglegrams-/versoes/?lang=en), or the [versoes](versoes) folder |
 
@@ -123,9 +133,9 @@ Open an [issue](https://github.com/Evon09/DsCam-Wigglegrams-/issues) in English 
 
 ## How the design changed
 
-| 1 to 4. Square box | 5. Zen garden | 6. Cloud | 7. Pebble | 11. Green ring (current) |
+| 1 to 4. Square box | 5. Zen garden | 6. Cloud | 7. Pebble | 12. Fewer screws (current) |
 |---|---|---|---|---|
-| ![Square box](versoes/4-caixa-com-impressora-ttl/foto.png) | ![Zen garden](versoes/5-jardim-zen/foto.png) | ![Cloud](versoes/6-nuvem/foto.png) | ![Pebble](versoes/7-seixo-com-flash/foto.png) | ![Green ring](versoes/11-anel-verde/foto.png) |
+| ![Square box](versoes/4-caixa-com-impressora-ttl/foto.png) | ![Zen garden](versoes/5-jardim-zen/foto.png) | ![Cloud](versoes/6-nuvem/foto.png) | ![Pebble](versoes/7-seixo-com-flash/foto.png) | ![Fewer screws](versoes/12-menos-parafusos/foto.png) |
 
 Every version is kept in [versoes](versoes), with its own print files and circuit.
 

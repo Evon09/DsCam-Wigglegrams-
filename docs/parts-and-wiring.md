@@ -42,6 +42,7 @@ The openings have their own trims:
 - **Card, USB-C and flash:** each has an oval white trim, printed separately and glued on from outside. The card one is a closed well with the slot at the bottom, so you don't see inside the camera.
 - **Shutter button:** a slanted white ring that follows the curve of the top. Glue the ring before fitting the button.
 - **Middle lens:** a lime green ring glued to the panel, like in the screen's opening animation. Glue it before fitting the cameras, because the fumes fog the lenses.
+- **Few screws:** 15 in total. The covers have hooks on one side and screws on the other, and the inner parts use pegs.
 - **Printer dock:** an oval trim like the others, with a 6-hole connector inside, under the middle lens.
 - Try the trims with the real parts before gluing: the position of the card reader and the size of the USB-C board are estimates.
 
@@ -57,11 +58,11 @@ Each part uses a single color, for printers without multicolor. None needs suppo
 
 If you skip the flash or the printer, print only the parts you want, one by one, from [3d/stl](../3d/stl). File names are in Portuguese.
 
-- Transparent parts: 100% infill, 0.28 mm layers, slow and about 10 °C hotter. They come out translucent, not like glass. Test with a 2.4 mm square first.
+- Transparent parts: 100% infill (a must for the two covers, because of their hooks), 0.28 mm layers, slow and about 10 °C hotter. They come out translucent, not like glass. Test with a 2.4 mm square first.
 - If light leaks in sideways in your photos, print the lens ring in white.
 - Printing the front on clean glass makes the white glossier.
 
-The Ender 3 files are in [../3d](../3d). To spin the camera and look inside, open the [3D model](https://evon09.github.io/DsCam-Wigglegrams-/docs/modelo.html?lang=en). The step-by-step build is in [assembly.md](assembly.md), and the model files are in [versoes/11-anel-verde/modelo-3d](../versoes/11-anel-verde/modelo-3d). Measure your parts before printing.
+The Ender 3 files are in [../3d](../3d). To spin the camera and look inside, open the [3D model](https://evon09.github.io/DsCam-Wigglegrams-/docs/modelo.html?lang=en). The step-by-step build is in [assembly.md](assembly.md), and the model files are in [versoes/12-menos-parafusos/modelo-3d](../versoes/12-menos-parafusos/modelo-3d). Measure your parts before printing.
 
 ## Wiring
 

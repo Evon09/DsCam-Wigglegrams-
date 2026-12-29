@@ -1,0 +1,37 @@
+partdown 3
+part "Painel das lentes" {
+  use front = part("frente.part")
+  use ring = part("visor.part")
+  material "PLA"
+  color "#f7f9fa"
+  made by print(walls: 3, infill: 100)
+  or made by print(walls: 3, infill: 100), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+
+  param thick = 3 mm in 2.8..3.2 mm "Espessura"
+  param lens_open = 16.4 mm in 15..18 mm "Abertura de cada lente"
+  let pitch = front.lens_pitch
+  let lens_z = front.lens_z
+  let face_y = ring.reach - ring.slot_deep
+  // Placa que cai no assento do aro pela frente; dois parafusos puxam os dois contra a câmera
+  sketch face on xz(face_y - thick) { outline = slot(from: [-2 * pitch, lens_z], to: [2 * pitch, lens_z], width: ring.slot_h - 1.2 mm) }
+  body = extrude(face, thick)
+  wedge = chamfer(edges(body.back, body.sides), thick - 0.3 mm)
+  lens_holes = hole(body.front, at: row(from: [-2 * pitch, lens_z], to: [2 * pitch, lens_z], count: 5), d: lens_open, countersink_d: lens_open + 1.6 mm)
+  // Rebaixo raso onde encaixa o anel verde da lente do meio
+  // why: raso, porque o painel afina para trás e o rebaixo não pode furar a rampa
+  let seat_d = 19.2 mm
+  let seat_deep = 1.2 mm
+  sketch seat_plan on xz(face_y) { seat = circle(d: seat_d, center: [0, lens_z]) }
+  ring_seat = cut(seat_plan, depth: seat_deep)
+  // Torres: as duas de fora recebem parafuso por dentro, as duas do meio só centram
+  sketch boss_plan on xz(0.2 mm) { bosses = repeat(circle(d: 7 mm), at: front.visor_at + front.peg_at) }
+  bosses = extrude(boss_plan, face_y - thick + 0.6 mm)
+  sketch pilot_plan on xz(face_y - 1.4 mm) { pilots = repeat(circle(d: 2.6 mm), at: front.visor_at) }
+  pilots = cut(pilot_plan, depth: 14 mm)
+  sketch peg_plan on xz(0.5 mm) { pegs = repeat(circle(d: 5 mm), at: front.peg_at) }
+  pegs = extrude(peg_plan, 2.5 mm, down: true)
+  peg_tips = chamfer(edges(pegs.end, pegs.sides), 0.5 mm)
+  frame here = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.front, at: [0, lens_z])
+}

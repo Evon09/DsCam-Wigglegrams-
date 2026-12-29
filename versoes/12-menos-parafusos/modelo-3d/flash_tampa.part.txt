@@ -1,0 +1,28 @@
+partdown 3
+part "Tampa do flash" {
+  use front = part("frente.part")
+  use tub = part("flash_corpo.part")
+  material "PLA"
+  color "#7fd0e6"
+  made by print(walls: 3, infill: 100)
+  or made by print(walls: 3, infill: 100), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+
+  param thick = 2.6 mm in 2.4..3 mm "Espessura"
+  // Costas do flash, com a mesma silhueta
+  sketch face on xz(-tub.seam_y) { outline = path([-tub.tip_x, tub.tip_low], arc([tub.tip_x, tub.tip_low], radius: front.dome + tub.fit, way: cw), line([tub.tip_x, tub.tip_up]), arc([tub.side_p[0], tub.side_p[1]], radius: tub.flare, way: cw), arc([tub.crown_p[0], tub.crown_p[1]], radius: tub.cheek, way: ccw), arc([-tub.crown_p[0], tub.crown_p[1]], radius: tub.crown, way: ccw), arc([-tub.side_p[0], tub.side_p[1]], radius: tub.cheek, way: ccw), arc([-tub.tip_x, tub.tip_up], radius: tub.flare, way: cw)) }
+  body = extrude(face, thick, down: true)
+  bevel = chamfer(edges(body.back, body.side(seg[3]) + body.side(seg[4]) + body.side(seg[5])), 1.2 mm)
+  // why: vista por trás, a face conta o x ao contrário
+  close_holes = hole(body.back, at: [[-tub.lid_at[0][0], tub.lid_at[0][1]]], d: 3.4 mm, countersink_d: 6.4 mm)
+  // Gancho: a tampa encosta 2 mm para o lado e desliza até alinhar
+  let sy = tub.seam_y
+  sketch hook_plan on xy(tub.hook_z - 4 mm) { hook = polygon([[-32 mm, sy + 0.5 mm], [-32 mm, sy], [-31 mm, sy - 1 mm], [-31 mm, sy - 2.91 mm], [-32.8 mm, sy - 4.71 mm], [-32.8 mm, sy - 6 mm], [-31 mm, sy - 7.8 mm], [-27.6 mm, sy - 7.8 mm], [-27.6 mm, sy - 1.4 mm], [-26.2 mm, sy], [-26.2 mm, sy + 0.5 mm]]) }
+  hook = extrude(hook_plan, 8 mm)
+  // Furinhos para o calor do LED, no mesmo desenho da grelha da câmera
+  sketch vent_plan on xz(-tub.seam_y) { vents = repeat(circle(d: 2.6 mm), at: spread(rect(30 mm, 12 mm, center: [0, tub.light_z], corner: 5.9 mm), step: 4.6 mm, margin: 1.4 mm, stagger: true)) }
+  vents = cut(vent_plan)
+  frame close_seats = axis(close_holes, at: body.back)
+  frame here = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.back, at: [0, front.height + 14 mm])
+}

@@ -1,0 +1,47 @@
+partdown 3
+part "Módulo OV7670" {
+  color "#1d4fa3"
+  mass 6 g
+  bought
+  designation "Módulo de câmera OV7670 sem FIFO, 18 pinos, 34 x 34 mm"
+  // rough: medidas tiradas da foto pelo passo dos pinos; medir um antes de imprimir
+  param side = 34 mm in 32..35.4 mm "Lado da placa"
+  param lens_shift = 4.75 mm in 3..6 mm "Lente acima do centro da placa"
+  param pin_edge = 7.1 mm in 3..8 mm "Da borda da placa ao meio dos pinos"
+  // Distância do eixo da lente ao meio das duas fileiras de pinos
+  let pins_below = lens_shift + side / 2 - pin_edge
+  // Placa: a origem fica no eixo da lente, na frente da placa
+  sketch board_plan on xz(-1.6 mm) { board = rect(side, side, center: [0, -lens_shift], corner: 0.4 mm) }
+  board = extrude(board_plan, 1.6 mm)
+  corner_holes = hole(board.front, at: grid(center: [0, -lens_shift], count: [2, 2], step: [side - 5.2 mm, side - 5.2 mm]), d: 3.2 mm)
+  // Anéis dourados dos furos
+  sketch ring_plan on xz(-0.05 mm) { rings = repeat(circle(d: 4.2 mm) - circle(d: 3.2 mm), at: grid(center: [0, -lens_shift], count: [2, 2], step: [side - 5.2 mm, side - 5.2 mm])) }
+  rings = extrude(ring_plan, 0.15 mm)
+  // Dezoito soldas na frente
+  sketch pad_plan on xz(-0.05 mm) { pads = repeat(circle(d: 1.7 mm), at: grid(center: [0, -pins_below], count: [9, 2], step: [2.54 mm, 2.54 mm])) }
+  pads = extrude(pad_plan, 0.6 mm)
+  // Conector de 18 pinos, virado para trás
+  sketch header_plan on xz(-4.1 mm) { header = rect(22.9 mm, 5.1 mm, center: [0, -pins_below]) }
+  header = extrude(header_plan, 2.5 mm)
+  sketch needle_plan on xz(-10.1 mm) { needles = repeat(rect(0.64 mm, 0.64 mm), at: grid(center: [0, -pins_below], count: [9, 2], step: [2.54 mm, 2.54 mm])) }
+  needles = extrude(needle_plan, 6.1 mm)
+  // Dois parafusos pretos da lente e as peças pequenas do verso
+  sketch bolt_plan on xz(-3 mm) { bolts = repeat(circle(d: 4 mm), at: [[-10 mm, 0], [10 mm, 0]]) }
+  bolts = extrude(bolt_plan, 1.4 mm)
+  sketch bits_plan on xz(-2.5 mm) { bits = repeat(rect(2.8 mm, 2 mm), at: [[0.6 mm, 5.6 mm], [6 mm, -6.2 mm], [-6.8 mm, -5.7 mm], [9.6 mm, -6.2 mm], [-10.9 mm, -5.2 mm], [-10.9 mm, -8.5 mm]]) }
+  bits = extrude(bits_plan, 0.9 mm)
+  // Nome e data impressos
+  sketch name_plan on xz(-0.05 mm) {
+    name = move(turn(text("OV7670", height: 1.8 mm, font: sans, at: [0, 0], align: center), 180 deg), by: [-6.1 mm, 11.2 mm])
+    date = move(turn(text("2017/3/15", height: 1.4 mm, font: sans, at: [0, 0], align: center), 180 deg), by: [6.6 mm, 11.2 mm])
+  }
+  words = extrude(name_plan, 0.15 mm)
+  color header "#1b1b1d"
+  color bolts "#1b1b1d"
+  color bits "#c9ccd1"
+  color pads "#c9ccd1"
+  color needles "#c9ccd1"
+  color rings "#d8b45f"
+  color words "#f4f3ee"
+  frame here = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

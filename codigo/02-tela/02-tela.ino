@@ -10,7 +10,7 @@ void setup() {
   Serial.println("\n== Teste 2: tela ==");
   telaLiga(mcpLiga());  // com o MCP23017 já montado, o RESET da tela é com ele
 
-  const uint16_t cor[] = {ST77XX_RED, ST77XX_GREEN, ST77XX_BLUE, ST77XX_WHITE};
+  const uint16_t cor[] = {VERMELHO, VERDE, 0x001F, BRANCO};
   const char *nome[] = {"VERMELHO", "VERDE", "AZUL", "BRANCO"};
   for (int i = 0; i < 4; i++) {
     tela.fillScreen(cor[i]);

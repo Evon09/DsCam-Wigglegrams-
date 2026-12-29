@@ -1,0 +1,15 @@
+partdown 3
+part "Cartão SD" {
+  use back = part("traseira.part")
+  color "#2f5fa8"
+  mass 2 g
+  bought
+  designation "Cartão SD ou adaptador de microSD, 32 x 24 x 2,1 mm"
+  let mid = back.screen_x - back.sd_shift
+  let slit_y = back.screen_y - 4.15 mm
+  let low = back.screen_z + back.board_h / 2 - 16.9 mm
+  // Entra pelo teto, com o canto cortado para baixo
+  sketch plan on xz(-slit_y) { card = polygon([[mid + 12 mm, low], [mid + 12 mm, low + 32 mm], [mid - 12 mm, low + 32 mm], [mid - 12 mm, low + 4.2 mm], [mid - 7.8 mm, low]]) }
+  card = extrude(plan, 2.1 mm, down: true)
+  frame here = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

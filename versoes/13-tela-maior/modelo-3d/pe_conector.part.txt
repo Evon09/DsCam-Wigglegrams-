@@ -1,0 +1,38 @@
+partdown 3
+part "Pé do conector" {
+  use front = part("frente.part")
+  use back = part("traseira.part")
+  material "PLA"
+  color "#f7f9fa"
+  made by print(walls: 3, infill: 100)
+  or made by print(walls: 3, infill: 100), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+
+  // Colar oval que protege os seis pinos e guia o encaixe
+  // why: peça separada, porque de lado no módulo ela pediria suporte
+  param tall = 6.2 mm in 6..6.3 mm "Altura do colar"
+  let y = back.dock_y
+  let long = back.dock_size[0] - 0.4 mm
+  let wide = back.dock_size[1] - 0.4 mm
+  let floor_z = 0.4 mm
+  let pin_z = -0.4 mm
+  // Aba colada por dentro do módulo
+  sketch flange_plan on xy(-4.75 mm) { flange = rect(27 mm, 9.4 mm, center: [0, y - 0.8 mm], corner: 2 mm) }
+  flange = extrude(flange_plan, 2 mm)
+  sketch collar_plan on xy(-4 mm) { collar = rect(long, wide, center: [0, y], corner: wide / 2 - 0.1 mm) }
+  collar = extrude(collar_plan, tall + 4 mm)
+  lead = chamfer(edges(collar.end, collar.sides), 0.7 mm)
+  // Vão onde entra o conector da câmera
+  sketch well_plan on xy(tall) { well = rect(16.6 mm, 3.8 mm, center: [0, y], corner: 0.8 mm) }
+  well = cut(well_plan, depth: tall - floor_z)
+  // Barra de pinos, que entra por baixo
+  frame under = place(origin: [0, y, -4.75 mm], z: [0, 0, -1], x: [1, 0, 0])
+  sketch header_plan on under { header = rect(15.7 mm, 2.9 mm) }
+  header = cut(header_plan, depth: 4.75 mm + pin_z)
+  sketch pin_plan on xy(floor_z) { pins = repeat(circle(d: 1.4 mm), at: row(from: [-6.35 mm, y], to: [6.35 mm, y], count: 6)) }
+  pins = cut(pin_plan, depth: 2 mm)
+
+  frame pin_seat = place(origin: [0, y, pin_z - 0.05 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame here = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(flange.start, at: [0, y])
+}

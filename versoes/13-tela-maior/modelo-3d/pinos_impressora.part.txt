@@ -1,0 +1,15 @@
+partdown 3
+part "Pinos da impressora" {
+  color "#1b1b1d"
+  bought
+  // rough: massa estimada
+  mass 1.1 g
+  designation "Barra de pinos macho 2,54 mm, reta, 6 pinos"
+  // Plástico preto; a origem fica em cima dele, onde os pinos saem
+  sketch plan on xy { housing = rect(15.24 mm, 2.54 mm) }
+  body = extrude(plan, 2.54 mm, down: true)
+  sketch pin_plan on xy(6 mm) { pins = repeat(rect(0.64 mm, 0.64 mm), at: row(from: [-6.35 mm, 0], to: [6.35 mm, 0], count: 6)) }
+  pins = extrude(pin_plan, 11.5 mm, down: true)
+  color pins "#d8b25c"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

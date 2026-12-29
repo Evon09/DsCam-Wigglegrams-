@@ -40,7 +40,7 @@ aside a{color:inherit;font-weight:700}
 </style>
 </head>
 <body>
-<nav class="site" aria-label="Páginas da dsiCam"><div><a href="../index.html">dsiCam</a><a href="modelo.html" aria-current="page">Modelo 3D</a><a href="camera.html">Circuito</a><a href="interface.html">Tela</a><a href="../versoes/index.html">Versões</a><a href="https://github.com/Evon09/DsCam-Wigglegrams-">GitHub</a></div></nav>
+<nav class="site" aria-label="Páginas da dsiCam"><div><a href="../index.html">dsiCam</a><a href="modelo.html" aria-current="page">Modelo 3D</a><a href="skins.html">Skins</a><a href="camera.html">Circuito</a><a href="interface.html">Tela</a><a href="../versoes/index.html">Versões</a><a href="https://github.com/Evon09/DsCam-Wigglegrams-">GitHub</a></div></nav>
 <main>
 <div id="palco"><div id="nome" aria-live="polite"></div></div>
 <aside>
@@ -58,10 +58,10 @@ aside a{color:inherit;font-weight:700}
 <script src="ver3d.js"></script>
 <script src="vr3d.js"></script>
 <script>
-const V = [['1-caixa-quadrada', 'Caixa quadrada'], ['2-caixa-com-as-pecas-das-fotos', 'Com as peças reais'], ['3-caixa-com-cabo-jumper', 'Com cabo jumper'], ['4-caixa-com-impressora-ttl', 'Com a impressora TTL'], ['5-jardim-zen', 'Jardim zen'], ['6-nuvem', 'Nuvem'], ['7-seixo-com-flash', 'Seixo com flash'], ['8-conectores-com-moldura', 'Conectores com moldura'], ['9-botao-com-moldura', 'Botão com moldura'], ['10-encaixe-com-clique', 'Encaixe com clique'], ['11-anel-verde', 'Anel verde']];
+const V = [['1-caixa-quadrada', 'Caixa quadrada'], ['2-caixa-com-as-pecas-das-fotos', 'Com as peças reais'], ['3-caixa-com-cabo-jumper', 'Com cabo jumper'], ['4-caixa-com-impressora-ttl', 'Com a impressora TTL'], ['5-jardim-zen', 'Jardim zen'], ['6-nuvem', 'Nuvem'], ['7-seixo-com-flash', 'Seixo com flash'], ['8-conectores-com-moldura', 'Conectores com moldura'], ['9-botao-com-moldura', 'Botão com moldura'], ['10-encaixe-com-clique', 'Encaixe com clique'], ['11-anel-verde', 'Anel verde'], ['12-menos-parafusos', 'Menos parafusos'], ['13-tela-maior', 'Tela maior']], ATUAL = 12;
 const $ = i => document.getElementById(i), palco = $('palco'), nome = $('nome');
-$('v').innerHTML = V.map((x, i) => `<option value="${i + 1}">${i + 1}. ${x[1]}${i === V.length - 1 ? ' (atual)' : ''}</option>`).reverse().join('');
-const q = +new URLSearchParams(location.search).get('v'); $('v').value = V[q - 1] ? q : V.length;
+$('v').innerHTML = V.map((x, i) => `<option value="${i + 1}">${i + 1}. ${x[1]}${i + 1 === ATUAL ? ' (atual)' : ''}</option>`).reverse().join('');
+const q = +new URLSearchParams(location.search).get('v'); $('v').value = V[q - 1] ? q : ATUAL;
 let cena = null;
 function mostraNome(p) {
   nome.replaceChildren(); const d = nome.appendChild(document.createElement('div'));

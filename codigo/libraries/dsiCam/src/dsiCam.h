@@ -5,10 +5,14 @@
 #include <SPI.h>
 #include <SD.h>
 #include <Adafruit_GFX.h>
-#include <Adafruit_ST7735.h>
 #include <esp_camera.h>
 #include <esp_timer.h>
 #include "ajustes.h"
+#if TELA_GRANDE
+#include <Adafruit_ILI9341.h>
+#else
+#include <Adafruit_ST7735.h>
+#endif
 
 // ===================== Pinos (iguais aos do circuito) =====================
 enum { P_SDA = 40, P_SCL = 39 };                                     // câmeras e MCP23017
@@ -91,7 +95,46 @@ inline int girou() {
 }
 
 // ===================== Tela =====================
+#if TELA_GRANDE
+// Os testes desenham em 160 x 128. Esta classe estica tudo para os 320 x 240 da tela de 2,8".
+class TelaGrande : public Adafruit_GFX {
+  static const int L2 = 320, A2 = 240;
+  Adafruit_ILI9341 d;
+  static int cy(int y) { return y * A2 / 128; }
+public:
+  TelaGrande() : Adafruit_GFX(160, 128), d(&SPI, P_A0, P_CS, -1) {}
+  void liga() { d.begin(TELA_MHZ * 1000000UL); }
+  void setRotation(uint8_t r) override { d.setRotation(r); }
+  void drawPixel(int16_t x, int16_t y, uint16_t c) override { fillRect(x, y, 1, 1, c); }
+  void drawFastHLine(int16_t x, int16_t y, int16_t w, uint16_t c) override { fillRect(x, y, w, 1, c); }
+  void drawFastVLine(int16_t x, int16_t y, int16_t h, uint16_t c) override { fillRect(x, y, 1, h, c); }
+  void writeFastHLine(int16_t x, int16_t y, int16_t w, uint16_t c) override { fillRect(x, y, w, 1, c); }
+  void writeFastVLine(int16_t x, int16_t y, int16_t h, uint16_t c) override { fillRect(x, y, 1, h, c); }
+  void writeFillRect(int16_t x, int16_t y, int16_t w, int16_t h, uint16_t c) override { fillRect(x, y, w, h, c); }
+  void fillScreen(uint16_t c) override { d.fillScreen(c); }
+  void fillRect(int16_t x, int16_t y, int16_t w, int16_t h, uint16_t c) override {
+    if (x < 0) { w += x; x = 0; }
+    if (y < 0) { h += y; y = 0; }
+    if (x + w > 160) w = 160 - x;
+    if (y + h > 128) h = 128 - y;
+    if (w > 0 && h > 0) d.fillRect(x * 2, cy(y), w * 2, cy(y + h) - cy(y), c);
+  }
+  // Só para imagens que cabem inteiras na tela.
+  void drawRGBBitmap(int16_t x, int16_t y, uint16_t *p, int16_t w, int16_t h) {
+    if (x < 0 || y < 0 || x + w > 160 || y + h > 128) return;
+    static uint16_t l[L2]; const int y0 = cy(y), y1 = cy(y + h);
+    d.startWrite(); d.setAddrWindow(x * 2, y0, w * 2, y1 - y0);
+    for (int v = 0; v < h; v++) {
+      for (int u = 0; u < w; u++) l[u * 2] = l[u * 2 + 1] = p[v * w + u];
+      for (int k = cy(y + v); k < cy(y + v + 1); k++) d.writePixels(l, w * 2);
+    }
+    d.endWrite();
+  }
+};
+static TelaGrande tela;
+#else
 static Adafruit_ST7735 tela(&SPI, P_CS, P_A0, -1);
+#endif
 enum : uint16_t { BRANCO = 0xFFFF, PRETO = 0, VERDE = 0x07E0, VERMELHO = 0xF800, AMARELO = 0xFFE0, AZUL = 0x5D9F };
 
 inline void spiLiga() {
@@ -104,7 +147,11 @@ inline void spiLiga() {
 inline void telaLiga(bool pelaMcp = true) {
   spiLiga();
   if (pelaMcp) { mcpSaidaB(B_TELA, false); delay(20); mcpSaidaB(B_TELA, true); delay(150); }
+#if TELA_GRANDE
+  tela.liga();
+#else
   tela.initR(TELA_TIPO); tela.setSPISpeed(TELA_MHZ * 1000000UL);
+#endif
   tela.setRotation(TELA_ROTACAO); tela.fillScreen(PRETO); tela.setTextWrap(false);
 }
 // Escreve na linha n (0 a 9), também no monitor serial. A tela não tem acentos.

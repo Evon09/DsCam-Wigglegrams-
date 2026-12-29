@@ -1,0 +1,127 @@
+partdown 3
+part "Frente da câmera" {
+  material "PLA"
+  color "#f7f9fa"
+  made by print(walls: 3, infill: 15)
+  or made by print(walls: 3, infill: 15), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+
+  param width = 208 mm in 206..214 mm "Largura da câmera"
+  param height = 84 mm in 83..88 mm "Altura no meio"
+  param depth = 46 mm in 46..56 mm "Profundidade sem o visor"
+  param seam = 22 mm in 21..23 mm "Emenda, medida da frente"
+  param wall = 2.4 mm in 2..3 mm "Parede"
+  param lens_pitch = 35.56 mm in 35.5..37 mm "Distância entre lentes"
+  param lens_z = 51.5 mm in 50..53 mm "Altura das lentes"
+  param board_y = 24.6 mm in 23..27 mm "Frente da placa perfurada"
+  let post_x = width / 2 - 8.5 mm
+  let posts_at = [[post_x, 10 mm], [-post_x, 10 mm]]
+  // Seixo: a barriga de cima, a curva de baixo e os cantos são arcos que se emendam sem quina
+  // why: o usuário não gostou dos gomos e dos círculos repetidos; a câmera é um volume liso só
+  param dome = 600 mm in 450..900 mm "Raio da curva de cima"
+  param arch = 700 mm in 600..1200 mm "Raio da curva de baixo"
+  param shoulder = 26 mm in 22..26 mm "Raio dos cantos de cima"
+  param heel = 10 mm in 8..11 mm "Raio dos cantos de baixo"
+  let dome_z = height - dome
+  let top_x = width / 2 - shoulder
+  let top_z = dome_z + sqrt((dome - shoulder) * (dome - shoulder) - top_x * top_x)
+  let low_x = width / 2 - heel
+  let low_z = sqrt((arch + heel) * (arch + heel) - low_x * low_x) - arch
+  // Pontos onde um arco vira o outro
+  let top_p = [top_x * dome / (dome - shoulder), dome_z + (top_z - dome_z) * dome / (dome - shoulder)]
+  let low_p = [low_x * arch / (arch + heel), (low_z + arch) * arch / (arch + heel) - arch]
+  let screws_at = [[-84 mm, 9.5 mm], [84 mm, 9.5 mm]]
+  let rests_at = [[-84 mm, 9.5 mm], [-28 mm, 9.5 mm], [28 mm, 9.5 mm], [84 mm, 9.5 mm]]
+  let visor_at = [[-53.34 mm, lens_z + 4.5 mm], [53.34 mm, lens_z + 4.5 mm]]
+  let peg_at = [[-17.78 mm, lens_z - 4.5 mm], [17.78 mm, lens_z - 4.5 mm]]
+  // Os dois ganchos que fecham a câmera por cima, medidos do teto por dentro
+  param hook_x = 33 mm in 32.5..33.5 mm "Lugar dos ganchos de cima"
+  let hook_roof = height - wall - 0.9 mm
+
+  // Corpo de seixo
+  sketch face on xz { outline = path([-low_p[0], low_p[1]], arc([low_p[0], low_p[1]], radius: arch, way: cw), arc([width / 2, low_z], radius: heel, way: ccw), line([width / 2, top_z]), arc([top_p[0], top_p[1]], radius: shoulder, way: ccw), arc([-top_p[0], top_p[1]], radius: dome, way: ccw), arc([-width / 2, top_z], radius: shoulder, way: ccw), line([-width / 2, low_z]), arc([-low_p[0], low_p[1]], radius: heel, way: ccw)) }
+  body = extrude(face, seam, down: true)
+  // Chanfro de 45 graus, que imprime sem suporte com a frente na mesa
+  bevel = chamfer(edges(body.front, body.sides), 3 mm)
+  soft = fillet(edges(bevel, body.sides), 5 mm)
+  hollow = shell(open: body.back, wall: wall)
+  // Rebaixo que recebe a aba da traseira
+  seam_groove = lip(body.back, along: hollow, width: 1.4 mm, height: -2.7 mm)
+
+  // Passagem das cinco lentes, escondida atrás do visor
+  lens_holes = hole(body.front, at: row(from: [-2 * lens_pitch, lens_z], to: [2 * lens_pitch, lens_z], count: 5), d: 22 mm, depth: 4 mm)
+  visor_holes = hole(body.front, at: visor_at, d: 3.4 mm, depth: 4 mm)
+
+  // Furos dos dois pinos que centram o painel das lentes
+  visor_pegs = hole(body.front, at: peg_at, d: 5.4 mm, depth: 4 mm)
+
+  // Nome em baixo-relevo, na cor da própria peça
+  sketch name_plan on xz { name = text("dsiCam", height: 6 mm, font: bold, at: [70 mm, 10 mm], align: center) }
+  name = cut(name_plan, depth: 0.6 mm)
+
+  // Torres com degrau: a ponta fina passa ao lado da placa e recebe os dois parafusos que fecham a caixa
+  sketch post_plan on xz(-2.2 mm) { towers = repeat(circle(d: 10.6 mm), at: posts_at) }
+  towers = extrude(post_plan, seam - 5.2 mm, down: true)
+  sketch pin_plan on xz(-10 mm) { pins = repeat(circle(d: 7.2 mm), at: posts_at) }
+  pins = extrude(pin_plan, board_y - 8.2 mm, down: true)
+  sketch pin_pilot on xz(-12 mm) { pilots = repeat(circle(d: 2.6 mm), at: posts_at) }
+  pin_pilots = cut(pin_pilot, depth: 20 mm)
+
+  // Apoios da placa perfurada, com nervura até o fundo
+  sketch stand_plan on xz(-2.2 mm) { stands = repeat(circle(d: 7.5 mm), at: rests_at) }
+  stands = extrude(stand_plan, board_y - 2.2 mm, down: true)
+  sketch rib_plan on xz(-2.2 mm) { ribs = repeat(rect(2.4 mm, 8 mm, center: [0, -4 mm]), at: rests_at) }
+  ribs = extrude(rib_plan, 15 mm, down: true)
+  sketch stand_pilot on xz(-14 mm) { pilots = repeat(circle(d: 2.6 mm), at: screws_at) }
+  stand_pilots = cut(stand_pilot, depth: 14 mm)
+
+  // Duas cunhas no teto, onde os ganchos da traseira prendem
+  // why: a face de 45 graus imprime sem suporte e puxa as duas metades uma contra a outra
+  sketch catch_plan on yz { catch = polygon([[seam - 4 mm, hook_roof + 0.9 mm], [seam - 4 mm, hook_roof - 3.1 mm], [seam - 5.5 mm, hook_roof - 3.1 mm], [seam - 9.5 mm, hook_roof + 0.9 mm]]) }
+  hook_catch_a = extrude(catch_plan, 14 mm, from: hook_x - 7 mm)
+  hook_catch_b = extrude(catch_plan, 14 mm, from: -hook_x - 7 mm)
+
+  // Rosca de tripé: porca de 1/4 presa por dentro, embaixo da lente do meio
+  // why: saiu da traseira para o encaixe da impressora ficar no centro
+  let bolt_y = 11.5 mm
+  sketch mount_plan on xy(1 mm) { block = rect(22 mm, 16.8 mm, center: [0, 10.6 mm]) }
+  mount = extrude(mount_plan, 7.6 mm)
+  sketch bolt_plan on xy(5 mm) { bore = circle(d: 6.9 mm, center: [0, bolt_y]) }
+  bolt_hole = cut(bolt_plan, depth: 8 mm)
+  sketch nut_pocket_plan on xy(9 mm) { pocket = move(ngon(6, across: 11.4 mm), by: [0, bolt_y]) }
+  nut_pocket = cut(nut_pocket_plan, depth: 6.6 mm)
+
+  // Dois ímãs no piso puxam a frente do módulo da impressora
+  // why: o peso da impressora fica na frente; atrás quem segura é a trava
+  param magnet_x = 42 mm in 38..48 mm "Lugar dos ímãs de baixo"
+  param magnet_skin = 0.8 mm in 0.6..1.2 mm "Plástico por fora dos ímãs"
+  let magnet_y = 11.5 mm
+  let magnet_up = [magnet_x / arch, sqrt(arch * arch - magnet_x * magnet_x) / arch]
+  let magnet_r = arch + magnet_skin
+  sketch cradle_plan on xy(0.6 mm) { cradles = repeat(rect(14.8 mm, 16.8 mm, center: [0, 10.6 mm]), at: mirrored([[magnet_x, 0]], across: y)) }
+  cradles = extrude(cradle_plan, 3 mm)
+  frame cup_a = place(origin: [(magnet_r + 4.5 mm) * magnet_up[0], magnet_y, (magnet_r + 4.5 mm) * magnet_up[1] - arch], z: [magnet_up[0], 0, magnet_up[1]], x: [magnet_up[1], 0, -magnet_up[0]])
+  frame cup_b = place(origin: [-(magnet_r + 4.5 mm) * magnet_up[0], magnet_y, (magnet_r + 4.5 mm) * magnet_up[1] - arch], z: [-magnet_up[0], 0, magnet_up[1]], x: [magnet_up[1], 0, magnet_up[0]])
+  sketch magnet_a_plan on cup_a { disc_a = circle(d: 10.4 mm) }
+  magnet_pocket_a = cut(magnet_a_plan, depth: 4.5 mm)
+  sketch magnet_b_plan on cup_b { disc_b = circle(d: 10.4 mm) }
+  magnet_pocket_b = cut(magnet_b_plan, depth: 4.5 mm)
+
+  // Lugar de cada câmera: eixo da lente, na frente da placa azul
+  param cam_y = 12 mm in 11..13 mm "Frente das placas das câmeras"
+  frame cam_1 = place(origin: [-2 * lens_pitch, cam_y, lens_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame cam_2 = place(origin: [-lens_pitch, cam_y, lens_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame cam_3 = place(origin: [0, cam_y, lens_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame cam_4 = place(origin: [lens_pitch, cam_y, lens_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame cam_5 = place(origin: [2 * lens_pitch, cam_y, lens_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame nut_seat = place(origin: [0, bolt_y, 2.45 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame magnet_1 = place(origin: [(magnet_r + 0.05 mm) * magnet_up[0], magnet_y, (magnet_r + 0.05 mm) * magnet_up[1] - arch], z: [-magnet_up[0], 0, -magnet_up[1]], x: [magnet_up[1], 0, -magnet_up[0]])
+  frame magnet_2 = place(origin: [-(magnet_r + 0.05 mm) * magnet_up[0], magnet_y, (magnet_r + 0.05 mm) * magnet_up[1] - arch], z: [magnet_up[0], 0, -magnet_up[1]], x: [magnet_up[1], 0, magnet_up[0]])
+  frame visor_seat_1 = place(origin: [-53.34 mm, wall, lens_z + 4.5 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame visor_seat_2 = place(origin: [53.34 mm, wall, lens_z + 4.5 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame esp_row_2 = place(origin: [0, 0, 25.4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame here = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame dock = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame flash_dock = place(origin: [0, 0, height], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.front, at: [0, 20 mm])
+}

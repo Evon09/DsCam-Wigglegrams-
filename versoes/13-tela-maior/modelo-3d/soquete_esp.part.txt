@@ -1,0 +1,13 @@
+partdown 3
+part "Soquete fêmea 1x22" {
+  use esp = part("esp32.part")
+  color "#1b1b1d"
+  bought
+  // rough: massa estimada
+  mass 3 g
+  designation "Barra de pinos fêmea 1x22, passo 2,54 mm, altura 8,5 mm"
+  // Uma fileira; duas seguram o ESP32
+  sketch plan on xz(-26.2 mm) { body = rect(55.9 mm, 2.5 mm, center: [esp.x0, esp.z0 - 12.7 mm]) }
+  body = extrude(plan, 8.5 mm, down: true)
+  frame here = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

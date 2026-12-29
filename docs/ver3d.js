@@ -10,7 +10,7 @@ const carrega = v => prontos[v] ? Promise.resolve(prontos[v]) : espera[v] ??= ne
   s.onerror = () => { delete espera[v]; s.remove(); erro(new Error('modelo não encontrado')); };
   document.head.append(s);
 });
-const CASCA = /^(frente|traseira|visor|painel|modulo\.(base|tampa|moldura)|flash\.(corpo|tampa))$/;
+const CASCA = /^(frente|traseira|visor|painel|modulo\.(base|tampa|moldura)|flash\.(corpo|tampa)|aro_\d+|((modulo|flash)\.)?enfeite_\w+)$/;
 const grupo = id => id.startsWith('flash.') ? 'flash' : id.startsWith('modulo.') ? 'impressora' : 'camera';
 
 function malha(m, k) {

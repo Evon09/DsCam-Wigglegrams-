@@ -12,7 +12,7 @@ Um código para cada etapa da montagem, do ESP32 sozinho até a câmera completa
 1. Baixe este repositório em **Code > Download ZIP** e descompacte.
 2. Em **File > Preferences > Sketchbook location**, escolha a pasta `codigo`. Anote o caminho antigo para voltar depois. Assim ele acha os testes e a biblioteca `dsiCam`.
 3. Em **Tools > Board > Boards Manager**, procure `esp32` e instale o da **Espressif Systems**, versão 4.0.0. É grande e demora.
-4. Em **Tools > Manage Libraries**, instale **Adafruit ST7735 and ST7789 Library** e aceite as dependências.
+4. Em **Tools > Manage Libraries**, instale **Adafruit ST7735 and ST7789 Library** e aceite as dependências. Se a sua tela for a de 2,8" (versão 13 ou qualquer [skin](../skins/README.pt.md)), instale também **Adafruit ILI9341** e mude `TELA_GRANDE` para `1` em [ajustes.h](libraries/dsiCam/src/ajustes.h).
 5. Ligue o ESP32 pela porta **UART** e escolha em **Tools**:
 
 | Opção | Valor |

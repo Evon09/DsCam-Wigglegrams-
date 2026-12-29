@@ -2,7 +2,8 @@
 #pragma once
 
 // ---- Tela ----
-#define TELA_TIPO INITR_BLACKTAB  // cores trocadas ou faixa na borda: INITR_GREENTAB ou INITR_REDTAB
+#define TELA_GRANDE 0             // 0: tela de 1,8" ST7735. 1: tela de 2,8" ILI9341, a da versão 13 e das skins
+#define TELA_TIPO INITR_BLACKTAB  // só na de 1,8". Cores trocadas ou faixa na borda: INITR_GREENTAB ou INITR_REDTAB
 #define TELA_ROTACAO 1            // 1 ou 3. Se a imagem sair de cabeça para baixo, troque
 #define TELA_MHZ 20               // chuvisco na tela: baixe para 10
 

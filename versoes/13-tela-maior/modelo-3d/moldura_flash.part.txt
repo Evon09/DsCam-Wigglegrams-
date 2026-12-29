@@ -1,0 +1,38 @@
+partdown 3
+part "Moldura do flash" {
+  use front = part("frente.part")
+  use back = part("traseira.part")
+  material "PLA"
+  color "#f7f9fa"
+  made by print(walls: 3, infill: 100)
+  or made by print(walls: 3, infill: 100), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+
+  param deep = 2.5 mm in 2.4..2.6 mm "Profundidade do encaixe"
+  let floor = 1.2 mm
+  let long = back.flash_size[0]
+  let tall = back.flash_size[1]
+  let wall = back.trim_wall
+  let flare = back.trim_flare
+  // why: fica 0,3 mm abaixo do teto, para o flash apoiar na câmera e não na moldura
+  frame mouth = place(origin: [0, back.flash_y, front.height - back.trim_sink], z: [0, 0, 1], x: [1, 0, 0])
+
+  // Aba a 45 graus, que centra a moldura no furo e esconde a emenda
+  sketch rim_plan on mouth { rim = rect(long + 2 * wall + 2 * flare, tall + 2 * wall + 2 * flare, corner: 3.6 mm + wall + flare) }
+  rim = extrude(rim_plan, flare, down: true, draft: 45 deg)
+  sketch cup_plan on mouth { cup = rect(long + 2 * wall, tall + 2 * wall, corner: 3.6 mm + wall) }
+  cup = extrude(cup_plan, deep + floor, down: true)
+  // Oval que recebe e guia o pé do flash
+  sketch well_plan on mouth { well = rect(long, tall, corner: 3.6 mm) }
+  well = cut(well_plan, depth: deep)
+  // O conector preto aparece rente ao fundo
+  sketch plug_plan on mouth { plug = rect(8 mm, 2.9 mm) }
+  plug = cut(plug_plan, depth: 6 mm)
+  // Pé quebrado, porque a primeira camada sempre espalha um pouco
+  foot = chamfer(edges(cup.end, cup.sides), 0.3 mm)
+  // Quina de dentro quebrada, igual nas três molduras
+  soft_mouth = chamfer(edges(rim.start, well), 0.5 mm)
+
+  frame here = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(cup.end, at: [0, back.flash_y, 84 mm])
+}

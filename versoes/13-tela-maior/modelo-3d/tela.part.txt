@@ -1,0 +1,49 @@
+partdown 3
+part "Tela TFT 2,8 ILI9341" {
+  use back = part("traseira.part")
+  color "#c3232b"
+  mass 34 g
+  bought
+  designation "Módulo TFT 2,8 pol ILI9341 240x320 SPI com leitor SD, 86 x 50 mm (MSP2806, ou MSP2807 com toque)"
+  let length = back.board_w
+  let across = back.board_h
+  let cx = back.screen_x
+  let cz = back.screen_z
+  // why: a boca do leitor SD fica para o teto e os 14 pinos para a lateral, fora da placa verde
+  let pin_end = cx + length / 2
+  let far_end = cx - length / 2
+  let mouth_z = cz + across / 2
+  let sd_x = cx - back.sd_shift
+  let face = back.screen_y - 1.6 mm
+  sketch plan on xz(-face) { board = rect(length, across, center: [cx, cz], corner: 0.6 mm) }
+  board = extrude(plan, 1.6 mm, down: true)
+  corner_holes = hole(board.start, at: back.screen_holes, d: 3.2 mm)
+  // Quatro furos do cartão: SD_CS, SD_MOSI, SD_MISO, SD_SCK
+  sd_pads = hole(board.start, at: row(from: [far_end + 3 mm, cz - 3.81 mm], to: [far_end + 3 mm, cz + 3.81 mm], count: 4), d: 1 mm)
+  // Leitor de cartão, com a boca na borda longa
+  // rough: contorno do leitor tirado do desenho do fabricante, em escala
+  sketch sd_plan on xz(-face) { shell_box = polygon([[sd_x + 13.4 mm, mouth_z - 0.9 mm], [sd_x - 13.4 mm, mouth_z - 0.9 mm], [sd_x - 13.4 mm, mouth_z - 15 mm], [sd_x - 9.4 mm, mouth_z - 19 mm], [sd_x + 13.4 mm, mouth_z - 19 mm]]) }
+  sd = extrude(sd_plan, 2.8 mm)
+  sketch slot_plan on xz(0.35 mm - face + 2.1 mm) { slit = polygon([[sd_x + 12.1 mm, mouth_z + 1 mm], [sd_x - 12.1 mm, mouth_z + 1 mm], [sd_x - 12.1 mm, mouth_z - 13 mm], [sd_x - 8 mm, mouth_z - 17.1 mm], [sd_x + 12.1 mm, mouth_z - 17.1 mm]]) }
+  slit = cut(slot_plan, depth: 2.3 mm)
+  // Barra de 14 pinos para trás
+  sketch pins_plan on xz(-face) { block = rect(2.5 mm, 35.5 mm, center: [pin_end - 2 mm, cz]) }
+  pins = extrude(pins_plan, 2.5 mm)
+  sketch needle_plan on xz(2.4 mm - face) { needles = repeat(rect(0.64 mm, 0.64 mm), at: row(from: [pin_end - 2 mm, cz - 16.51 mm], to: [pin_end - 2 mm, cz + 16.51 mm], count: 14)) }
+  needles = extrude(needle_plan, 6 mm)
+  // Componentes pequenos
+  sketch bits_plan on xz(-face) {
+    u2 = rect(5 mm, 6.4 mm, center: [pin_end - 22 mm, cz - 10 mm])
+    q1 = rect(1.6 mm, 2.9 mm, center: [pin_end - 18 mm, cz + 6 mm])
+    r123 = repeat(rect(2.2 mm, 1.1 mm), at: row(from: [sd_x, cz - 6 mm], to: [sd_x + 6 mm, cz - 6 mm], count: 3))
+  }
+  bits = extrude(bits_plan, 1 mm)
+  sketch name_plan on xz(-face) { words = text("2.8 TFT SPI 240X320", height: 1.8 mm, font: sans, at: [cx - 8 mm, cz - across / 2 + 4 mm], align: center) }
+  words = extrude(name_plan, 0.12 mm)
+  color sd "#c9ccd1"
+  color needles "#c9ccd1"
+  color pins "#1b1b1d"
+  color bits "#1b1b1d"
+  color words "#f4f3ee"
+  frame here = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

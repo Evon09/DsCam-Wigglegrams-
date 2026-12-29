@@ -1,0 +1,12 @@
+partdown 3
+part "Pino da chave tátil" {
+  color "#e8e4d8"
+  bought
+  mass 0.2 g
+  designation "Pino que já vem na chave tátil de 12 x 12 x 7 mm"
+  param stroke = 0.3 mm in 0.2..0.5 mm "Curso até o clique"
+  // Afunda 0,3 mm até encostar no corpo da chave
+  sketch plan on xy(73.9 mm + stroke) { pin = circle(d: 7 mm, center: [-76 mm, 34.5 mm]) }
+  pin = extrude(plan, 3.4 mm - stroke)
+  frame axis_z = place(origin: [-76 mm, 34.5 mm, 77.35 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

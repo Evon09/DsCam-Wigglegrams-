@@ -1,0 +1,11 @@
+partdown 3
+part "Ímã" {
+  material "Neodymium N35" (density: 7500 kg/m3)
+  color "#c9ccd1"
+  bought
+  designation "Ímã de neodímio, disco de 10 x 3 mm, N35"
+  // Disco; a origem fica na face que encosta na pele de plástico
+  sketch plan on xy { disc = circle(d: 10 mm) }
+  disc = extrude(plan, 3 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
