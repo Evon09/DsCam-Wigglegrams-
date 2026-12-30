@@ -59,12 +59,14 @@ As skins usam uma tela de 2,8", não a de 1,8". Ninguém imprimiu nenhuma ainda.
 
 <p align="center"><a href="https://evon09.github.io/DsCam-Wigglegrams-/docs/interface.html?lang=pt"><img src="docs/img/tela.gif" width="480" alt="Menu da câmera, foto, GIF pronto, álbum e impressão. Clique para testar"></a></p>
 
-São 160 × 128 pontos, com o jeito dos menus do DSi e do DS, em dois temas: Jardim e Vapor. Dá para [testar no navegador](https://evon09.github.io/DsCam-Wigglegrams-/docs/interface.html?lang=pt).
+São 160 × 128 pontos, com o jeito dos menus do DSi e do DS, em 28 temas: Jardim, Vapor e um para cada [skin](skins/README.pt.md). Dá para [testar no navegador](https://evon09.github.io/DsCam-Wigglegrams-/docs/interface.html?lang=pt).
 
 <details>
 <summary>Ver todas as telas</summary>
 
-![Telas da câmera nos dois temas](docs/img/telas.png)
+![Telas da câmera](docs/img/telas.png)
+
+![Um tema para cada skin](docs/img/skins/telas/todas.png)
 
 </details>
 

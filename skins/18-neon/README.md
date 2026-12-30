@@ -13,6 +13,12 @@ Grid floor, columns, a palm tree and a striped sun for a flash.
 > [!WARNING]
 > Nobody has printed this skin yet. Print one clip, the dial and the front first, and try the parts in them. Have someone qualified check the design before using it.
 
+## Screen
+
+![Start-up and menu of the theme Neon](../../docs/img/skins/telas/18-neon.png)
+
+This skin has its own screen theme. [Try it in your browser](https://evon09.github.io/DsCam-Wigglegrams-/docs/interface.html?tema=18&lang=en). On the camera, set `TEMA` to `18` in [ajustes.h](../../codigo/libraries/dsiCam/src/ajustes.h): for now you get its colours, on the start-up screen and footer of test 12.
+
 ## Filament
 
 | Colour | Up to |

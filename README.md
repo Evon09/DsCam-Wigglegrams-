@@ -59,12 +59,14 @@ The skins use a 2.8" screen, not the 1.8" one. Nobody has printed one yet.
 
 <p align="center"><a href="https://evon09.github.io/DsCam-Wigglegrams-/docs/interface.html?lang=en"><img src="docs/img/screen.gif" width="480" alt="The camera menu, a photo, the resulting GIF, the album and printing. Click to try it"></a></p>
 
-It is 160 × 128 pixels, inspired by the DSi and DS menus, with two themes: Garden and Vapor. You can [use it in your browser](https://evon09.github.io/DsCam-Wigglegrams-/docs/interface.html?lang=en).
+It is 160 × 128 pixels, inspired by the DSi and DS menus, with 28 themes: Garden, Vapor and one for each [skin](skins). You can [use it in your browser](https://evon09.github.io/DsCam-Wigglegrams-/docs/interface.html?lang=en).
 
 <details>
 <summary>See every screen</summary>
 
-![Camera screens in both themes](docs/img/screens.png)
+![Camera screens in the Garden and Vapor themes](docs/img/screens.png)
+
+![A theme for every skin](docs/img/skins/telas/todas.png)
 
 </details>
 

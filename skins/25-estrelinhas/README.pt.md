@@ -13,6 +13,12 @@ Prata e azul-claro, com estrelas de quatro pontas e um planeta nas costas.
 > [!WARNING]
 > Ninguém imprimiu esta skin ainda. Imprima primeiro uma presilha, o dial e a frente, e experimente as peças nela. Peça para alguém que entenda conferir o desenho antes de usar.
 
+## Tela
+
+![Abertura e menu do tema Estrelinhas](../../docs/img/skins/telas/25-estrelinhas.png)
+
+Esta skin tem o próprio tema de tela. [Mexa nele no navegador](https://evon09.github.io/DsCam-Wigglegrams-/docs/interface.html?tema=25&lang=pt). Na câmera, mude `TEMA` para `25` em [ajustes.h](../../codigo/libraries/dsiCam/src/ajustes.h): por enquanto saem as cores, na abertura e no rodapé do teste 12.
+
 ## Filamentos
 
 | Cor | Até |

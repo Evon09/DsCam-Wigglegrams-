@@ -15,7 +15,7 @@ async function suporte() {
 
 /* Junta as cores de uma peça numa malha só: menos trabalho para o óculos */
 function junta(c) {
-  const ms = c.g.children.filter(o => o.isMesh), n = ms.reduce((s, o) => s + o.geometry.attributes.position.count, 0);
+  const ms = c.g.children.filter(o => o.isMesh && !o.userData.visor), n = ms.reduce((s, o) => s + o.geometry.attributes.position.count, 0);
   const p = new Float32Array(n * 3), q = new Float32Array(n * 3), cor = new Float32Array(n * 3); let i = 0;
   for (const o of ms) {
     const a = o.geometry.attributes, k = o.material.color;
@@ -82,6 +82,7 @@ function monta(r, sessao, visor, sala, chao, guarda) {
       for (const l of c.g.children) if (!l.isMesh) b.riscos.add(new T.LineSegments(l.geometry, guarda(new T.LineBasicMaterial({ color: 0x9fe6f7, transparent: true, opacity: 0.55 }))));
     }
     b.vol = b.cx.getSize(new V3()).toArray().reduce((a, x) => a * Math.max(x, 0.5), 1);
+    for (const o of c.g.children) if (o.userData.visor) g.add(new T.Mesh(o.geometry, guarda(new T.MeshBasicMaterial({ map: o.material.map, toneMapped: false })))); /* a tela ligada */
     g.userData.c = b; mm.add(g); return b;
   });
   const visivel = c => !est.some.has(c.id) && (c.gr === 'camera' || est[c.gr]);
@@ -300,7 +301,7 @@ function monta(r, sessao, visor, sala, chao, guarda) {
   }
   r.setAnimationLoop((t, frame) => {
     if (!frame) return;
-    const dt = Math.min((t - antes) / 1000 || 0.016, 0.05); antes = t; volta++;
+    const dt = Math.min((t - antes) / 1000 || 0.016, 0.05); antes = t; volta++; if (volta % 3 === 0) visor.quadroTela?.(t);
     const v = frame.getViewerPose(r.xr.getReferenceSpace());
     if (v) { cabeca.p.copy(v.transform.position); cabeca.q.copy(v.transform.orientation); if (!cabeca.ok) { cabeca.ok = true; poe(); aplica(); } }
     for (const s of sessao.inputSources) le(maos.get(s) ?? nova(s), frame);

@@ -8,6 +8,7 @@
 #include <esp_camera.h>
 #include <esp_timer.h>
 #include "ajustes.h"
+#include "temas_tela.h"
 #if TELA_GRANDE
 #include <Adafruit_ILI9341.h>
 #else
@@ -158,6 +159,24 @@ inline void telaLiga(bool pelaMcp = true) {
 inline void linha(int n, const String &t, uint16_t cor = BRANCO) {
   tela.fillRect(0, n * 12 + 4, 160, 12, PRETO); tela.setTextColor(cor); tela.setTextSize(1);
   tela.setCursor(4, n * 12 + 6); tela.print(t); Serial.println(t);
+}
+// ---- Tema ----
+static_assert(TEMA >= 0 && TEMA < QUANTOS_TEMAS, "TEMA em ajustes.h vai de 0 a 26");
+static const CoresTema &tema = TEMAS_TELA[TEMA];
+inline uint16_t mistura(uint16_t a, uint16_t b, int k, int n) {  // k de 0 a n
+  auto m = [&](int sobe, int mascara) { const int x = a >> sobe & mascara, y = b >> sobe & mascara; return (x + (y - x) * k / n) << sobe; };
+  return m(11, 31) | m(5, 63) | m(0, 31);
+}
+// Abertura com as cores do tema: as cinco lentes e o nome.
+inline void abertura() {
+  for (int y = 0; y < 128; y++) tela.fillRect(0, y, 160, 1, mistura(tema.ceu, tema.chao, y, 127));
+  tela.fillRoundRect(4, 36, 152, 40, 16, tema.linha); tela.fillRoundRect(5, 37, 150, 38, 15, tema.barra);
+  for (int i = 0; i < 5; i++) {
+    const int x = 22 + i * 29; const uint16_t c = i == 2 ? tema.escolhido : tema.destaque;
+    tela.fillCircle(x, 56, 12, c); tela.fillCircle(x, 56, 8, tema.barra); tela.fillCircle(x, 56, 4, c); delay(120);
+  }
+  tela.fillRoundRect(36, 84, 88, 24, 5, tema.linha); tela.fillRoundRect(37, 85, 86, 22, 4, tema.barra);
+  tela.setTextColor(tema.letra); tela.setTextSize(2); tela.setCursor(44, 89); tela.print("dsiCam"); tela.setTextSize(1);
 }
 inline void titulo(const char *t) { tela.fillScreen(PRETO); linha(0, t, AMARELO); }
 [[noreturn]] inline void parou(int n, const char *t) {

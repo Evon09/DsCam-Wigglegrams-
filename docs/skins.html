@@ -42,6 +42,7 @@ aside a{color:inherit;font-weight:700}
 #lista img{display:block;width:100%;height:auto;background:#eef4f6}#lista button span{display:block;padding:6px 6px 0}
 #lista button[aria-pressed=true]{border-color:var(--ink)}
 #grupo{display:flex;flex-wrap:wrap;gap:8px;padding:10px 16px 0;border-top:1px solid var(--line)}
+#tela{display:block;width:100%;height:auto;aspect-ratio:4/3;image-rendering:pixelated;border:8px solid #15161a;border-radius:12px;margin-top:8px}
 #cores{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}#cores i{width:36px;height:36px;border-radius:50%;border:1px solid var(--soft)}
 #esq{display:flex;flex-direction:column;min-width:0;min-height:0}#esq #palco{flex:1}
 #pega{display:flex;flex-direction:column;gap:10px;align-items:flex-start}#pega a.v{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;background:#b5dc3a;color:#12303a;font-weight:700;text-decoration:none}
@@ -56,6 +57,7 @@ aside a{color:inherit;font-weight:700}
 <div><p class="n" id="tema"></p><h1 id="titulo"></h1></div>
 <p id="desc"></p>
 <div id="pega"><a class="v" id="baixa" download>Baixar esta skin</a><p class="n" id="peso"></p><a id="guia">Como imprimir e montar esta skin</a></div>
+<div><span class="t">Tela desta skin</span><canvas id="tela" width="160" height="128" role="img" aria-label="Tela da câmera"></canvas><div class="b"><button id="gira">Girar o dial</button><button id="aperta">Apertar o botão</button><button id="volta">Voltar</button></div><p class="n" style="margin-top:8px"><a id="grande">Abrir a tela grande</a></p></div>
 <div><span class="t">Filamentos</span><div id="cores"></div><p class="n" style="margin-top:8px">Cada peça sai numa cor só. Pode trocar qualquer cor.</p></div>
 <div id="oculos"><span class="t">No óculos VR</span><div class="b"><button id="vr" hidden>Entrar em VR</button><button id="sala" hidden>Pôr na minha sala</button></div><p class="n" id="vrtxt">Abra esta página no navegador do óculos para pegar a câmera com a mão, em tamanho real.</p></div>
 <div><span class="t">Ver de</span><div class="b" id="vistas"></div></div>
@@ -66,6 +68,8 @@ aside a{color:inherit;font-weight:700}
 </aside>
 </main>
 <script src="lib/three.min.js"></script>
+<script src="temas.js"></script>
+<script src="tela.js"></script>
 <script src="ver3d.js"></script>
 <script src="vr3d.js"></script>
 <script>
@@ -81,7 +85,10 @@ for (const [i, x] of V.entries()) {
   const b = $('lista').appendChild(document.createElement('button')), m = b.appendChild(document.createElement('img')), s = b.appendChild(document.createElement('span'));
   m.src = `img/skins/${x.id}.png`; m.alt = ''; m.width = 400; m.height = 300; m.loading = 'lazy'; s.textContent = x.n; b.onclick = () => vai(i);
 }
-let cena = null;
+let cena = null, ultimo = 0;
+/* A tela funciona de verdade: aparece ao lado e também acesa no vidro do modelo */
+const ui = Tela($('tela'), { visivel: () => !document.hidden, quadro(n) { if (n - ultimo > 80) { ultimo = n; cena?.piscaTela(); } } });
+$('gira').onclick = () => ui.gira(1); $('aperta').onclick = () => ui.foto(); $('volta').onclick = () => ui.volta();
 function mostraNome(p) {
   nome.replaceChildren(); const d = nome.appendChild(document.createElement('div'));
   const bt = (t, f) => { const b = d.appendChild(document.createElement('button')); b.textContent = t; b.onclick = f; };
@@ -92,13 +99,14 @@ function mostraNome(p) {
 async function abre() {
   const x = V[atual];
   $('tema').textContent = x.t; $('titulo').textContent = x.n; $('desc').textContent = x.d;
+  ui.tema(x.id.slice(0, 2)); ui.vai('boot'); $('grande').href = `interface.html?tema=${x.id.slice(0, 2)}`;
   $('baixa').href = `../skins/${x.id}/${x.id}.zip`; $('peso').textContent = `Arquivo zip com ${x.p} mesas da Ender 3 (${x.mb.toFixed(1).replace('.', ',')} MB)`;
   $('guia').href = `https://github.com/Evon09/DsCam-Wigglegrams-/blob/main/skins/${x.id}/README${pt ? '.pt' : ''}.md`;
   $('cores').replaceChildren(...x.c.map(c => { const i = document.createElement('i'); i.style.background = c; return i; }));
   [...$('grupo').children].forEach((b, g) => b.setAttribute('aria-pressed', g === x.g));
   [...$('lista').children].forEach((b, i) => { b.hidden = V[i].g !== x.g; b.setAttribute('aria-pressed', i === atual); });
   const b = $('lista').children[atual]; $('lista').scrollLeft = b.offsetLeft - ($('lista').clientWidth - b.offsetWidth) / 2;
-  try { cena ??= ver3d(palco, { aoEscolher: mostraNome }); await cena.abre('t' + x.id.slice(0, 2)); }
+  try { cena ??= ver3d(palco, { aoEscolher: mostraNome, tela: $('tela'), quadro: ui.desenha }); await cena.abre('t' + x.id.slice(0, 2)); }
   catch (e) { console.error(e); palco.innerHTML = `<img src="img/skins/${x.id}.png" alt="">`; cena = null; }
 }
 for (const [t, d] of [['Frente', [-0.62, -1, 0.42]], ['Costas', [0.5, 1, 0.3]], ['Cima', [0, -0.35, 1]], ['Baixo', [0, -0.35, -1]]]) { const b = $('vistas').appendChild(document.createElement('button')); b.textContent = t; b.onclick = () => cena?.vista(d); }
@@ -116,7 +124,7 @@ for (const i of ['vr', 'sala']) $(i).onclick = async () => {
   catch (e) { console.error(e); $(i).disabled = false; $('vrtxt').textContent = 'Não consegui abrir o modo VR. Veja se o óculos está ligado e tente de novo.'; }
 };
 navigator.xr?.addEventListener?.('devicechange', oculos);
-abre(); oculos();
+ui.liga(); abre(); oculos();
 </script>
 </body>
 </html>

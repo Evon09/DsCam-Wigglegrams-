@@ -13,6 +13,12 @@ A starship console with two grips. The printer slides in between them and the di
 > [!WARNING]
 > Nobody has printed this skin yet. Print one clip, the dial and the front first, and try the parts in them. Have someone qualified check the design before using it.
 
+## Screen
+
+![Start-up and menu of the theme Starship](../../docs/img/skins/telas/04-nave.png)
+
+This skin has its own screen theme. [Try it in your browser](https://evon09.github.io/DsCam-Wigglegrams-/docs/interface.html?tema=04&lang=en). On the camera, set `TEMA` to `4` in [ajustes.h](../../codigo/libraries/dsiCam/src/ajustes.h): for now you get its colours, on the start-up screen and footer of test 12.
+
 ## Filament
 
 | Colour | Up to |

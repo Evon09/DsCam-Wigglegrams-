@@ -7,6 +7,9 @@
 #define TELA_ROTACAO 1            // 1 ou 3. Se a imagem sair de cabeça para baixo, troque
 #define TELA_MHZ 20               // chuvisco na tela: baixe para 10
 
+// ---- Tema ----
+#define TEMA 0                    // 0: Jardim. 1 a 26: o número da sua skin. Por enquanto só o teste 12 usa
+
 // ---- Cartão ----
 #define CARTAO_MHZ 10             // cartão falhando: baixe para 4
 

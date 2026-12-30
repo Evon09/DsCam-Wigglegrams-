@@ -13,6 +13,12 @@ Barbatanas de carro dos anos 50, estrelas e um átomo nas costas.
 > [!WARNING]
 > Ninguém imprimiu esta skin ainda. Imprima primeiro uma presilha, o dial e a frente, e experimente as peças nela. Peça para alguém que entenda conferir o desenho antes de usar.
 
+## Tela
+
+![Abertura e menu do tema Barbatana](../../docs/img/skins/telas/21-barbatana.png)
+
+Esta skin tem o próprio tema de tela. [Mexa nele no navegador](https://evon09.github.io/DsCam-Wigglegrams-/docs/interface.html?tema=21&lang=pt). Na câmera, mude `TEMA` para `21` em [ajustes.h](../../codigo/libraries/dsiCam/src/ajustes.h): por enquanto saem as cores, na abertura e no rodapé do teste 12.
+
 ## Filamentos
 
 | Cor | Até |

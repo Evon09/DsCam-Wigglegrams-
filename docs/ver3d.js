@@ -64,6 +64,7 @@ window.ver3d = function (el, op = {}) {
       const claro = est.dentro && c.casca;
       for (const o of c.g.children) {
         const m = o.material;
+        if (o.userData.visor) continue;
         if (o.isMesh) { m.transparent = claro; m.opacity = claro ? 0.16 : 1; m.depthWrite = !claro; m.emissive.set(c === escolhido ? 0x2f8f10 : 0); m.emissiveIntensity = 0.55; m.needsUpdate = true; }
         else m.opacity = c === escolhido ? 0.9 : claro ? 0.35 : 0.24;
       }
@@ -85,6 +86,17 @@ window.ver3d = function (el, op = {}) {
   }
   function escolhe(c) { escolhido = c; aplica(); op.aoEscolher?.(c && { id: c.id, nome: c.nome }); }
 
+  /* Põe um canvas no lugar do menu desenhado no vidro. A área acesa é a peça de 57,6 mm de largura */
+  let visor = null;
+  function acende(g, c) {
+    const area = new T.Box3(), cx = new T.Box3();
+    for (const o of g.children) if (o.isMesh) { o.geometry.computeBoundingBox(); cx.copy(o.geometry.boundingBox); if (Math.abs(cx.max.x - cx.min.x - 57.6) < 0.5) area.union(cx); }
+    if (area.isEmpty()) return;
+    const w = area.max.x - area.min.x, h = area.max.z - area.min.z, p = new T.PlaneGeometry(w, h);
+    p.rotateX(Math.PI / 2).rotateZ(Math.PI).translate((area.min.x + area.max.x) / 2, area.max.y + 0.25, (area.min.z + area.max.z) / 2); /* virado para as costas, com o topo para cima */
+    visor ??= new T.CanvasTexture(op.tela); visor.colorSpace = T.SRGBColorSpace; visor.magFilter = 1003; visor.minFilter = 1006; visor.generateMipmaps = false; /* 1003: pontos nítidos de perto; 1006: lisos de longe */
+    const m = new T.Mesh(p, new T.MeshBasicMaterial({ map: visor, toneMapped: false })); m.userData = { c, visor: true }; g.add(m);
+  }
   async function abre(v) {
     const minha = ++vez, m = await carrega(v);
     if (minha !== vez) return false;
@@ -100,6 +112,7 @@ window.ver3d = function (el, op = {}) {
         g.add(s, new T.LineSegments(ms[i].riscos.clone().applyMatrix4(M), new T.LineBasicMaterial({ color: 0x0b2a33, transparent: true })));
       }
       corpos.push(c); raiz.add(g);
+      if (op.tela && b.id === 'vidro_tela') acende(g, c);
     }
     const tudo = new T.Box3(); corpos.filter(c => c.gr === 'camera').forEach(c => tudo.expandByObject(c.g));
     const o = tudo.getCenter(new T.Vector3());
@@ -138,7 +151,8 @@ window.ver3d = function (el, op = {}) {
   }).observe(el);
 
   return {
-    abre, vista: enquadra,
+    abre, vista: enquadra, piscaTela() { if (visor && cam.position.y > mov.target.y) { visor.needsUpdate = true; pede(); } }, /* de frente a tela não aparece, então nem redesenha */
+    quadroTela(t) { if (visor && op.quadro) { op.quadro(t); visor.needsUpdate = true; } }, /* no óculos a página não tem quadros próprios */
     muda(o) { const junto = 'flash' in o || 'impressora' in o; Object.assign(est, o); aplica(); if (junto || 'separar' in o) enquadra(); },
     esconde() { if (escolhido) { est.some.add(escolhido.id); escolhe(null); } },
     mostra() { est.some.clear(); escolhe(null); }, escondidas: () => est.some.size,

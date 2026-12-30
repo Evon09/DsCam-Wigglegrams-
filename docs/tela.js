@@ -1,6 +1,7 @@
 /* dsiCam: a interface da tela, em 160 × 128 pontos.
    Só usa retângulo, círculo, elipse e letra de pontos, com cores RGB565.
    São os mesmos desenhos que a biblioteca da tela faz no ESP32.
+   Os temas das skins ficam em temas.js, que é carregado antes deste arquivo.
    Uso: const ui = Tela(canvas, {on: {luz, papel, muda}}); ui.liga(); ui.gira(1); ui.foto(); ui.volta(); */
 (function () {
 const W = 160, H = 128, mod = (a, n) => ((a % n) + n) % n, lerp = (a, b, t) => a + (b - a) * t;
@@ -15,9 +16,10 @@ const q = c => { let r = memo.get(c); if (!r) { const [a, b, d] = rgb(c); r = he
 const mix = (a, b, t) => { const x = rgb(a), y = rgb(b); return hex(x.map((v, i) => lerp(v, y[i], t))); };
 
 const TEMAS = {
-  Jardim: { sky: '#ffffff', low: '#cfeaf2', dot: '#d5e9ef', bar: '#ffffff', bar2: '#dcecf1', line: '#a9cfda', ink: '#24434e', soft: '#6f929d', acc: '#27a5c6', go: '#a4d62a', goink: '#22380a', wave: '#9fd6e4' },
-  Vapor: { sky: '#33206b', low: '#ff8cc6', dot: '#5b3a94', bar: '#fdf0ff', bar2: '#e6cdf8', line: '#b78be0', ink: '#432470', soft: '#8a67b5', acc: '#e0509f', go: '#6df0de', goink: '#123c44', wave: '#ffc6e6' }
+  Jardim: { sky: '#ffffff', low: '#cfeaf2', dot: '#d5e9ef', bar: '#ffffff', bar2: '#dcecf1', line: '#a9cfda', ink: '#24434e', soft: '#6f929d', acc: '#27a5c6', go: '#a4d62a', goink: '#22380a', wave: '#9fd6e4', on: '#24434e', on2: '#6f929d', pt: '#27a5c6', apagado: .35 },
+  Vapor: { sky: '#33206b', low: '#ff8cc6', dot: '#5b3a94', bar: '#fdf0ff', bar2: '#e6cdf8', line: '#b78be0', ink: '#432470', soft: '#8a67b5', acc: '#e0509f', go: '#6df0de', goink: '#123c44', wave: '#ffc6e6', on: '#ffffff', on2: '#432470', pt: '#ffffff', apagado: .75 }
 };
+for (const x of window.dsiTemas?.lista ?? []) TEMAS[x.nome] = x;
 
 /* ---------- letra de pontos ---------- */
 const F = {};
@@ -40,7 +42,9 @@ function pen(ctx) {
     rect(x, y, w, h, c) { ctx.fillStyle = q(c); ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); },
     grad(x, y, w, h, a, b) { for (let i = 0; i < h; i++) g.rect(x, y + i, w, 1, mix(a, b, i / Math.max(1, h - 1))); },
     rr(x, y, w, h, r, a, b) { x = Math.round(x); y = Math.round(y); w = Math.round(w); h = Math.round(h); r = Math.min(r, w / 2, h / 2); for (let i = 0; i < h; i++) { const d = i < r ? r - i - .5 : i >= h - r ? i - h + r + .5 : 0, s = d ? Math.round(r - Math.sqrt(Math.max(0, r * r - d * d))) : 0; g.rect(x + s, y + i, w - 2 * s, 1, b ? mix(a, b, i / Math.max(1, h - 1)) : a); } },
-    box(x, y, w, h, r, edge, a, b) { g.rr(x, y, w, h, r, edge); g.rr(x + 1, y + 1, w - 2, h - 2, Math.max(0, r - 1), a, b); },
+    forma: 'redondo',
+    corte(x, y, w, h, r, a, b) { x = Math.round(x); y = Math.round(y); w = Math.round(w); h = Math.round(h); for (let i = 0; i < h; i++) { const s = Math.max(0, Math.ceil(r - Math.min(i, h - 1 - i))); g.rect(x + s, y + i, w - 2 * s, 1, b ? mix(a, b, i / Math.max(1, h - 1)) : a); } },
+    box(x, y, w, h, r, edge, a, b) { const c = g.forma === 'corte', f = c ? g.corte : g.rr, k = c ? Math.min(5, r * .6) : g.forma === 'reto' ? 0 : r; f(x, y, w, h, k, edge); f(x + 1, y + 1, w - 2, h - 2, Math.max(0, k - (c ? .6 : 1)), a, b); },
     disc(cx, cy, r, c) { g.oval(cx, cy, r, r, c); },
     oval(cx, cy, rx, ry, c) { for (let y = Math.ceil(cy - ry); y < cy + ry; y++) { const t = (y + .5 - cy) / ry; if (t * t >= 1) continue; const s = rx * Math.sqrt(1 - t * t), a = Math.round(cx - s), b = Math.round(cx + s); if (b > a) g.rect(a, y, b - a, 1, c); } },
     ring(cx, cy, rx, ry, w, c) { for (let y = Math.floor(cy - ry); y <= cy + ry; y++) { const t = (y + .5 - cy) / ry; if (t * t >= 1) continue; const o = rx * Math.sqrt(1 - t * t), u = (y + .5 - cy) / (ry - w), i = u * u < 1 ? (rx - w) * Math.sqrt(1 - u * u) : 0, a = Math.round(cx - o), b = Math.round(cx + o), p = Math.round(cx - i), z = Math.round(cx + i); if (p >= z) g.rect(a, y, b - a, 1, c); else { g.rect(a, y, Math.max(1, p - a), 1, c); g.rect(Math.min(z, b - 1), y, Math.max(1, b - z), 1, c); } } },
@@ -65,9 +69,33 @@ function cena(v, o, filtro) {
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
 function termica(src) { const [c, x] = sheet(80, 60); x.drawImage(src, 0, 0, 80, 60); const d = x.getImageData(0, 0, 80, 60), a = d.data; for (let i = 0; i < a.length; i += 4) { const p = i / 4, l = .3 * a[i] + .59 * a[i + 1] + .11 * a[i + 2], v = l / 255 * 1.12 > (BAYER[(p % 80 % 4) + ((p / 80 | 0) % 4) * 4] + .5) / 16; a[i] = a[i + 1] = a[i + 2] = v ? 255 : 30; } x.putImageData(d, 0, 0); return c; }
 
+/* ---------- formato dos ícones: u e v vão de -1 a 1 ---------- */
+const BLOCO = {
+  seixo: (u, v) => { const a = Math.max(0, Math.abs(u) - .55), b = Math.max(0, Math.abs(v) - .55); return a * a + b * b <= .2025; },
+  quadro: () => true, disco: (u, v) => u * u + v * v <= 1.06,
+  corte: (u, v) => Math.abs(u) + Math.abs(v) <= 1.58,
+  hexa: (u, v) => Math.abs(u) + Math.max(0, Math.abs(v) - .2) * .5 <= 1.0,
+  pedra: (u, v) => Math.abs(u) ** 2.5 + Math.abs(v / .92) ** 2.5 <= 1,
+  arco: (u, v) => v > -.15 || Math.abs(u) <= 1 - .8 * ((-.15 - v) / .85) ** 1.9,
+  folha: (u, v) => { const k = u * v > 0 ? 0 : .85, a = Math.max(0, Math.abs(u) - 1 + k), b = Math.max(0, Math.abs(v) - 1 + k); return a * a + b * b <= k * k; },
+  gota: (u, v) => v < -.3 && Math.abs(u) < .95 * ((v + 1.05) / .75) ** .7 || (u / .98) ** 2 + ((v - .12) / .9) ** 2 <= 1,
+  flor: (u, v) => Math.hypot(u, v) <= .93 + .08 * Math.cos(8 * Math.atan2(v, u)),
+  selo: (u, v) => Math.hypot(u, v) <= .88 + .12 * Math.abs(((Math.atan2(v, u) / Math.PI * 7 + 14) % 1) * 2 - 1),
+  estrela: (u, v) => Math.hypot(u, v) <= .9 + .1 * Math.cos(4 * Math.atan2(v, u)),
+  coracao: (u, v) => { const a = Math.abs(u); return (a - .47) ** 2 + (v + .42) ** 2 <= .29 || v > -.42 && a <= 1.02 - Math.max(0, v + .3) ** 1.5 * .66; }
+}, linhas = new Map();
+/* largura de cada linha do ícone, guardada por formato e tamanho */
+function perfil(f, n) {
+  const k = f + n; if (linhas.has(k)) return linhas.get(k);
+  const L = []; for (let j = 0; j < n; j++) { let a = -1, b = -1; for (let i = 0; i < n; i++) if (BLOCO[f]((i + .5) / n * 2 - 1, (j + .5) / n * 2 - 1)) { if (a < 0) a = i; b = i; } L.push(a < 0 ? null : [a, b - a + 1]); }
+  linhas.set(k, L); return L;
+}
+const claro = c => { const [r, g, b] = rgb(c); return (.3 * r + .59 * g + .11 * b) / 255; };
+
 /* ---------- aparelho ---------- */
 const APPS = [['wiggle', 'Wigglegram'], ['foto', 'Foto'], ['sobre', 'Sobreposição'], ['album', 'Álbum'], ['print', 'Imprimir'], ['cfg', 'Ajustes']];
 const TILE = { wiggle: ['#86e2f2', '#1b9cc4'], foto: ['#d8f270', '#7fb516'], sobre: ['#dccbff', '#8b74dc'], album: ['#ffcfe0', '#ee5f97'], print: ['#ffe6a0', '#ee9f24'], cfg: ['#e4ecef', '#8ca3ae'] };
+const ORDEM = APPS.map(a => a[0]);
 const VEL = [['Lento', 170], ['Normal', 110], ['Rápido', 70]], FILTRO = ['Normal', 'Lavado', 'P e B'];
 const IDA = [-8, -4, 0, 4, 8, 4, 0, -4];
 
@@ -86,10 +114,13 @@ window.Tela = function (canvas, opt = {}) {
   /* peças da interface */
   function fundo(cy) {
     const t = T(); g.grad(0, 0, W, H, t.sky, t.low);
-    if (S.tema === 'Vapor') { g.disc(80, 78, 40, '#ffd27a'); for (let i = 0; i < 7; i++) g.rect(38, 74 + i * 6, 84, 1 + i * .6, mix(t.sky, t.low, (74 + i * 6) / H)); }
+    if (t.cena) t.cena(g, t, calm ? 1.2 : S.now / 1000);
+    else if (S.tema === 'Vapor') { g.disc(80, 78, 40, '#ffd27a'); for (let i = 0; i < 7; i++) g.rect(38, 74 + i * 6, 84, 1 + i * .6, mix(t.sky, t.low, (74 + i * 6) / H)); }
     else for (let y = 20; y < 110; y += 8) for (let x = 4; x < W; x += 8) g.rect(x, y, 1, 1, t.dot);
-    if (cy) { const f = calm ? .4 : (S.now / 2600) % 1; for (let i = 0; i < 4; i++) { const k = (i + f) / 4, r = 14 + k * 70; g.ring(80, cy, r, r * .24, 1, mix(t.wave, t.low, k)); } }
+    if (cy && t.chao !== 0) { const f = calm ? .4 : (S.now / 2600) % 1; for (let i = 0; i < 4; i++) { const k = (i + f) / 4, r = 14 + k * 70; g.ring(80, cy, r, r * .24, 1, mix(t.wave, t.low, k)); } }
   }
+  /* letra em cima do papel de parede: nos temas das skins ela ganha um balão */
+  function rotulo(s, y, c, k = 1) { const t = T(), w = g.len(s) * k + 12 + 4 * k; if (t.cena) g.box(80 - w / 2, y - 3 - k, w, 13 + 9 * (k - 1), 5, t.line, t.bar, t.bar2); g.txt(s, 80, y, t.cena ? t.ink : c, .5, k); }
   function topo(nome) {
     const t = T(); g.grad(0, 0, W, 13, t.bar, t.bar2); g.rect(0, 13, W, 1, t.line);
     if (nome) g.txt(nome, 6, 3, t.ink); else { for (let i = 0; i < 5; i++) g.rr(6 + i * 5, 5, 4, 4, 1.4, i === 2 ? t.go : t.acc); g.txt('dsiCam', 34, 3, t.ink); }
@@ -101,10 +132,12 @@ window.Tela = function (canvas, opt = {}) {
     g.disc(9, 121, 4, mix(t.go, '#000000', .25)); g.disc(9, 120.5, 3.5, t.go); g.txt(a, 17, 117, t.ink);
     if (b) { const w = g.len(b); g.txt(b, 154, 117, t.ink, 1); g.disc(146 - w, 121, 4.5, t.acc); g.disc(146 - w, 121, 2, t.bar); }
   }
+  function bloco(f, x, y, s, a, b, ate = 1) { const n = Math.round(s), X = Math.round(x - n / 2), Y = Math.round(y - n / 2), L = perfil(f, n); for (let j = 0; j < n * ate; j++) if (L[j]) g.rect(X + L[j][0], Y + j, L[j][1], 1, b ? mix(a, b, j / (n * ate)) : a); }
   function icone(n, x, y, s) {
-    const k = s / 40, [a, b] = TILE[n], p = (dx, dy) => [x + dx * k, y + dy * k], B = (dx, dy, w, h, r, c) => g.rr(...p(dx, dy), Math.max(1, w * k), Math.max(1, h * k), r * k, c);
-    g.rr(x - s / 2, y - s / 2 + 1, s, s, 9 * k, mix(b, '#10202a', .45)); g.rr(x - s / 2, y - s / 2, s, s, 9 * k, '#ffffff'); g.rr(x - s / 2 + 1.5, y - s / 2 + 1.5, s - 3, s - 3, 8 * k, a, b); g.rr(x - s / 2 + 3, y - s / 2 + 2, s - 6, s * .4, 6 * k, mix(a, '#ffffff', .5), mix(a, '#ffffff', .15));
-    const w = '#ffffff', d = mix(b, '#10202a', .45);
+    const m = T(), c = m.tons && m.tons[ORDEM.indexOf(n) % m.tons.length], aperta = { coracao: .76, estrela: .84, gota: .88 }[m.bloco] || 1, k = s / 40 * aperta, liso = m.brilho === 0, [a, b] = c ? [liso ? c : mix(c, '#ffffff', .32), c] : TILE[n], p = (dx, dy) => [x + dx * k, y + dy * k], B = (dx, dy, w, h, r, c) => g.rr(...p(dx, dy), Math.max(1, w * k), Math.max(1, h * k), r * k, c);
+    if (m.bloco) { if (aperta < 1) s *= m.bloco === 'coracao' ? 1.12 : 1.08; bloco(m.bloco, x, y + 1, s, mix(b, '#10202a', .55)); bloco(m.bloco, x, y, s, m.aro || '#ffffff'); bloco(m.bloco, x, y, s - Math.max(2, Math.round(s * .085)), a, b); if (!liso) bloco(m.bloco, x, y, s - Math.max(3, Math.round(s * .15)), mix(a, '#ffffff', .4), a, .38); }
+    else { g.rr(x - s / 2, y - s / 2 + 1, s, s, 9 * k, mix(b, '#10202a', .45)); g.rr(x - s / 2, y - s / 2, s, s, 9 * k, '#ffffff'); g.rr(x - s / 2 + 1.5, y - s / 2 + 1.5, s - 3, s - 3, 8 * k, a, b); g.rr(x - s / 2 + 3, y - s / 2 + 2, s - 6, s * .4, 6 * k, mix(a, '#ffffff', .5), mix(a, '#ffffff', .15)); }
+    const luz = c && claro(c) > .7, w = luz ? m.ink : '#ffffff', d = luz ? mix(c, m.ink, .3) : mix(b, '#10202a', .45);
     if (n === 'wiggle') { for (const i of [-2, 2, -1, 1, 0]) { const X = Math.round(x + i * 5.4 * k), Y = Math.round(y + k), R = Math.round((i ? 9 - Math.abs(i) : 10) * k); g.disc(X, Y, R, i ? mix(w, b, .16 * Math.abs(i)) : w); g.disc(X, Y, Math.max(1, R - Math.max(1, Math.round(2 * k))), i ? mix(b, a, .35) : d); if (!i && k > .5) { g.disc(X, Y, 5 * k, b); g.disc(X - 2 * k, Y - 2 * k, 2 * k, w); } } }
     if (n === 'foto') { B(-14, -8, 28, 20, 5, d); B(-14, -9, 28, 20, 5, w); B(-6, -13, 12, 6, 2, w); g.disc(...p(0, 1), 7 * k, d); g.disc(...p(0, 1), 5 * k, a); g.disc(...p(-2, -1), 2 * k, w); }
     if (n === 'sobre') { B(-13, -13, 19, 19, 4, w); B(-11, -11, 15, 15, 2, mix(a, b, .5)); B(-5, -5, 19, 19, 4, w); for (let i = 0; i < 15 * k; i++) for (let j = 0; j < 15 * k; j++) if ((i + j) % 2) g.rect(Math.round(x - 3 * k) + i, Math.round(y - 3 * k) + j, 1, 1, d); }
@@ -118,10 +151,12 @@ window.Tela = function (canvas, opt = {}) {
   /* telas */
   const D = {
     boot(e) {
-      const t = T(); g.grad(0, 0, W, H, t.sky, t.low); const k = Math.min(1, e / 1500);
-      for (let i = 0; i < 5; i++) { const r = ((e / 14 + i * 22) % 110); g.ring(80, 56, r + 14, r + 14, 1, mix(t.wave, mix(t.sky, t.low, .45), r / 110)); }
-      const gap = 11 * Math.min(1, k * 1.4), bal = calm ? 0 : Math.sin(e / 160) * 3 * (1 - k); for (let i = 0; i < 5; i++) if (e > i * 160) g.ring(80 + (i - 2) * gap + bal, 56, 14, 14, 3, i === 2 ? t.go : t.acc);
-      if (e > 900) g.txt('dsiCam', 80, 84, S.tema === 'Vapor' ? '#ffffff' : t.ink, .5, 2); if (e > 1300) g.txt('5 lentes', 80, 106, S.tema === 'Vapor' ? '#432470' : t.soft, .5);
+      const t = T(), k = Math.min(1, e / 1500), len = window.dsiTemas?.lente[t.lente]; if (t.cena) fundo(); else g.grad(0, 0, W, H, t.sky, t.low);
+      if (!t.cena) for (let i = 0; i < 5; i++) { const r = ((e / 14 + i * 22) % 110); g.ring(80, 56, r + 14, r + 14, 1, mix(t.wave, mix(t.sky, t.low, .45), r / 110)); }
+      const gap = (len ? 29 : 11) * Math.min(1, k * 1.4), bal = calm ? 0 : Math.sin(e / 160) * 3 * (1 - k);
+      if (len) g.box(4, 38, 152, 36, 16, t.line, t.bar, t.bar2);
+      for (const i of [0, 4, 1, 3, 2]) if (e > (len ? Math.abs(i - 2) : i) * 160) { const x = 80 + (i - 2) * gap + bal; if (len) len(g, x, 56, 13, i, t); else g.ring(x, 56, 14, 14, 3, i === 2 ? t.go : t.acc); }
+      if (e > 900) rotulo('dsiCam', 84, t.on, 2); if (e > 1300 && !t.cena) g.txt('5 lentes', 80, 106, t.on2, .5);
       if (e > 2500) vai('home');
     },
     home() {
@@ -129,7 +164,8 @@ window.Tela = function (canvas, opt = {}) {
       const c = Math.round(S.pos), ord = [-3, 3, -2, 2, -1, 1, 0].map(i => c + i);
       for (const i of ord) { const d = i - S.pos, a = Math.min(1, Math.abs(d)), s = lerp(44, 28, a), x = 80 + Math.sign(d) * (Math.abs(d) < 1 ? 48 * a : 48 + 36 * (Math.abs(d) - 1)); if (x < -20 || x > 180) continue; const pulo = a < .1 && !calm ? Math.max(0, Math.sin(S.now / 260)) * 3 : 0; if (a < .5) g.oval(80, 93, 17 - pulo, 3, mix(t.low, t.ink, .25)); icone(APPS[mod(i, 6)][0], x, 68 - pulo + a * 5, s); }
       const n = APPS[mod(S.alvo, 6)][1], w = g.len(n) + 20; g.box(80 - w / 2, 21, w, 18, 8, t.acc, t.bar, t.bar2); for (let i = 0; i < 4; i++) { g.rect(76 + i, 38 + i, 9 - 2 * i, 1, t.acc); if (i < 3) g.rect(77 + i, 38 + i, 7 - 2 * i, 1, t.bar2); } g.txt(n, 80, 26, t.ink, .5);
-      for (let i = 0; i < 6; i++) { const s = i === mod(S.alvo, 6); g.rr(60 + i * 7, 104, s ? 6 : 3, 3, 1.5, s ? (S.tema === 'Vapor' ? '#ffffff' : t.acc) : mix(t.low, t.ink, S.tema === 'Vapor' ? .75 : .35)); }
+      if (t.cena) g.box(55, 101, 49, 9, 4, t.line, t.bar, t.bar2);
+      for (let i = 0; i < 6; i++) { const s = i === mod(S.alvo, 6); g.rr(60 + i * 7, 104, s ? 6 : 3, 3, 1.5, s ? t.pt || t.acc : t.cena ? t.soft : mix(t.low, t.ink, t.apagado)); }
       dica('Abrir', 'Câmera');
     },
     visor() {
@@ -150,24 +186,24 @@ window.Tela = function (canvas, opt = {}) {
     ficou() { const p = S.pic; fundo(); topo(p.w ? 'Wigglegram' : 'Foto'); moldura(foto(p.v, balanco(p)), 28, 20, 104, 78 - 6); escolha(['Guardar', 'Imprimir', 'Apagar'], S.op, 102); },
     album() {
       const t = T(); fundo(); topo('Álbum'); const lin = Math.max(0, Math.min(Math.ceil(S.fotos.length / 3) - 2, Math.floor(S.alb / 3) - (S.alb >= 6 ? 1 : 0)));
-      if (!S.fotos.length) g.txt('Nenhuma foto ainda', 80, 60, t.ink, .5);
-      S.fotos.forEach((p, i) => { const r = Math.floor(i / 3) - lin; if (r < 0 || r > 1) return; const x = 10 + (i % 3) * 49, y = 22 + r * 45, s = i === S.alb; moldura(foto(p.v, s ? balanco(p) : 0), x, y, 42, 32, s ? t.go : 0); if (p.w) { g.rr(x + 27, y + 23, 14, 8, 3, '#ffffff'); for (let k = 0; k < 3; k++) g.ring(x + 31 + k * 3, y + 27, 3, 3, 1, t.acc); } });
+      if (!S.fotos.length) rotulo('Nenhuma foto ainda', 60, t.ink);
+      S.fotos.forEach((p, i) => { const r = Math.floor(i / 3) - lin; if (r < 0 || r > 1) return; const x = 10 + (i % 3) * 49, y = 22 + r * 45, s = i === S.alb; moldura(foto(p.v, s ? balanco(p) : 0), x, y, 42, 32, s ? t.go : 0); if (p.w) { g.rr(x + 27, y + 23, 14, 8, 3, t.cena ? t.bar : '#ffffff'); for (let k = 0; k < 3; k++) g.ring(x + 31 + k * 3, y + 27, 3, 3, 1, t.acc); } });
       dica('Ver', 'Menu');
     },
     ver() { const p = S.fotos[S.alb], t = T(); cx.drawImage(foto(p.v, balanco(p)), 0, 0); g.rect(0, 112, W, 16, t.bar); const c = `${S.alb + 1}/${S.fotos.length}`, w = g.len(c) + 14; g.box(157 - w, 3, w, 14, 7, t.line, t.bar, t.bar2); g.txt(c, 150, 6, t.ink, 1); dica('Imprimir', 'Voltar'); },
     encaixe() {
       const t = T(), d = calm ? 6 : 6 + Math.sin(S.now / 260) * 4, tr = S.now - S.tremor < 300 ? Math.sin(S.now / 18) * 3 : 0; fundo(); topo('Imprimir');
-      const w = '#ffffff', e = '#8fb0ba', X = Math.round(42 + tr), Y = Math.round(29 - d), M = Math.round(58 + d / 2);
+      const [w, a2] = t.cam || ['#ffffff', '#6fc6dc'], e = t.cam ? mix(w, claro(w) < .35 ? '#ffffff' : '#10202a', .4) : '#8fb0ba', X = Math.round(42 + tr), Y = Math.round(29 - d), M = Math.round(58 + d / 2);
       /* câmera e módulo são fatias do mesmo seixo: a curva de baixo de uma é a de cima da outra */
       const canto = (i, r) => { const q = Math.min(i + .5, 75.5 - i); return q < r ? r - Math.sqrt(r * r - (r - q) ** 2) : 0; }, fatia = (x, y, cima, baixo) => { for (const o of [0, 1]) for (let i = o; i < 76 - o; i++) { const u = (i + .5) / 38 - 1, a = Math.round(y + cima(u, i)) + o, b = Math.round(y + baixo(u, i)) - o; g.rect(x + i, a, 1, b - a, o ? w : e); } };
       fatia(X, Y, (u, i) => 3 * u * u + canto(i, 9), (u, i) => 23 + 3 * u * u - canto(i, 3)); fatia(42, M, u => 3 * u * u - 3, (u, i) => 27 - canto(i, 13));
-      g.rr(X + 4, Y + 7, 68, 13, 6.5, '#6fc6dc'); g.rr(X + 7, Y + 9, 62, 9, 4.5, w); for (let i = 0; i < 5; i++) g.disc(X + 16 + i * 11, Y + 13.5, 3.5, '#24434e');
-      g.rr(49, M + 3, 62, 20, 10, '#6fc6dc'); g.rr(60, M + 5, 40, 16, 2, '#2a3338');
-      g.txt('Encaixe a impressora', 80, 96, S.tema === 'Vapor' ? '#33206b' : t.ink, .5); dica('Tentar', 'Voltar');
+      g.rr(X + 4, Y + 7, 68, 13, 6.5, a2); g.rr(X + 7, Y + 9, 62, 9, 4.5, t.cam ? '#fffef6' : w); for (let i = 0; i < 5; i++) g.disc(X + 16 + i * 11, Y + 13.5, 3.5, '#24434e');
+      g.rr(49, M + 3, 62, 20, 10, a2); g.rr(60, M + 5, 40, 16, 2, '#2a3338');
+      rotulo('Encaixe a impressora', 96, S.tema === 'Vapor' ? '#33206b' : t.ink); dica('Tentar', 'Voltar');
     },
     imprime(e) {
       const t = T(), k = Math.min(1, e / (calm ? 400 : 3200)); fundo(); topo('Imprimir'); if (k !== S.papel) papel(k);
-      const h = Math.round(66 * k), im = S.pic.bw || (S.pic.bw = termica(foto(S.pic.v))); g.rr(33, 92, 94, 16, 6, mix(t.low, '#10202a', .35)); cx.save(); cx.beginPath(); cx.rect(38, 18, 84, 82); cx.clip(); g.rect(39, 98 - h, 82, 70, '#ffffff'); cx.drawImage(im, 40, 101 - h); cx.restore(); g.box(33, 97, 94, 13, 6, t.line, t.bar, t.bar2); g.rr(38, 102, 84, 4, 2, t.line); g.rr(38, 102, Math.max(4, 84 * k), 4, 2, t.go);
+      const h = Math.round(66 * k), im = S.pic.bw || (S.pic.bw = termica(foto(S.pic.v))); g.rr(33, 92, 94, 16, 6, mix(t.low, '#10202a', .35)); cx.save(); cx.beginPath(); cx.rect(38, 18, 84, 82); cx.clip(); g.rect(39, 98 - h, 82, 70, '#ffffff'); cx.drawImage(im, 40, 101 - h); cx.restore(); g.box(33, 97, 94, 13, 6, t.line, t.bar, t.bar2); g.rr(38, 102, 84, 4, 2, t.cena ? mix(t.bar2, t.ink, .22) : t.line); g.rr(38, 102, Math.max(4, 84 * k), 4, 2, t.go);
       if (k < 1) dica('Aguarde'); else dica('Pronto!', 'Menu');
     },
     ajustes() {
@@ -177,20 +213,22 @@ window.Tela = function (canvas, opt = {}) {
   };
   const trama = (() => { const [c, x] = sheet(2, 2); x.fillRect(0, 0, 1, 1); x.fillRect(1, 1, 1, 1); return gx.createPattern(c, 'repeat'); })();
   function desenha(now) {
-    S.now = now; if (!D[S.scr]) S.scr = 'home'; D[S.scr](now - S.t);
+    S.now = now; if (!TEMAS[S.tema]) S.tema = 'Jardim'; g.forma = T().forma || 'redondo'; if (!D[S.scr]) S.scr = 'home'; D[S.scr](now - S.t);
     if (now - S.tt < 1100) { const t = T(), w = g.len(S.toast) + 24; g.box(80 - w / 2, 54, w, 20, 9, mix(t.go, '#000000', .3), mix(t.go, '#ffffff', .45), t.go); g.txt(S.toast, 80, 60, t.goink, .5); }
   }
   const avisa = s => { S.toast = s; S.tt = S.now; }, imprime = (p, de) => { S.pic = { ...p, bw: null }; S.de = de; papel(0); vai(S.mod ? 'imprime' : 'encaixe'); };
   const abre = () => { const i = mod(S.alvo, 6); if (i < 3) vai('visor', { mode: i, cena: S.cena }); else if (i === 3) vai('album'); else if (i === 4) S.fotos.length ? imprime(S.fotos[S.alb] || S.fotos[0], 'home') : vai('album'); else vai('ajustes'); };
   const api = {
     S, desenha, TEMAS,
+    /* aceita o nome do tema ou o número da skin, como '05' */
+    tema(x) { const n = TEMAS[x] ? x : Object.keys(TEMAS).find(k => TEMAS[k].id === x); if (n && n !== S.tema) { S.tema = n; on.muda && on.muda(S); } return S.tema; },
     gira(d) { const s = S.scr, n = S.fotos.length; if (s === 'boot') return vai('home'); if (s === 'home') S.alvo += d; if (s === 'visor') { S.mode = mod(S.mode + d, 3); S.alvo = S.pos = S.mode; } if (s === 'ficou') S.op = mod(S.op + d, 3); if ((s === 'album' || s === 'ver') && n) S.alb = mod(S.alb + d, n); if (s === 'ajustes') S.cfg = mod(S.cfg + d, 5); on.muda && on.muda(S); },
     foto() {
       const s = S.scr; if (s === 'boot') return vai('home'); if (s === 'home') return abre(); if (s === 'visor') return vai('dispara');
       if (s === 'ficou') { if (S.op === 1) { S.fotos.unshift(S.pic); S.alb = 0; return imprime(S.pic, 'visor'); } if (S.op === 0) { S.fotos.unshift(S.pic); S.alb = 0; avisa('Guardada!'); } else avisa('Apagada'); return vai('visor', { cena: mod(S.cena + 1, 4) }); }
       if (s === 'album') return S.fotos.length && vai('ver'); if (s === 'ver') return imprime(S.fotos[S.alb], 'ver');
       if (s === 'encaixe') { if (S.mod) imprime(S.pic, S.de); else S.tremor = S.now; return; } if (s === 'imprime') { if (S.papel >= 1) { papel(0); vai(S.de); } return; }
-      if (s === 'ajustes') { if (S.cfg === 0) S.tema = S.tema === 'Jardim' ? 'Vapor' : 'Jardim'; if (S.cfg === 1) S.vel = mod(S.vel + 1, 3); if (S.cfg === 2) S.grade = 1 - S.grade; if (S.cfg === 3) S.filtro = mod(S.filtro + 1, 3); if (S.cfg === 4) S.flash = 1 - S.flash; on.muda && on.muda(S); }
+      if (s === 'ajustes') { if (S.cfg === 0) { const L = Object.keys(TEMAS); S.tema = L[mod(L.indexOf(S.tema) + 1, L.length)]; } if (S.cfg === 1) S.vel = mod(S.vel + 1, 3); if (S.cfg === 2) S.grade = 1 - S.grade; if (S.cfg === 3) S.filtro = mod(S.filtro + 1, 3); if (S.cfg === 4) S.flash = 1 - S.flash; on.muda && on.muda(S); }
     },
     volta() { const s = S.scr; if (s === 'dispara') return; if (s === 'imprime') { if (S.papel < 1) return; papel(0); return vai('home'); } vai(s === 'ver' ? 'album' : s === 'encaixe' ? S.de : s === 'ficou' ? 'visor' : s === 'home' ? 'visor' : 'home', s === 'home' && mod(S.alvo, 6) < 3 ? { mode: mod(S.alvo, 6) } : {}); },
     vai, liga() { let u = 0; const f = n => { requestAnimationFrame(f); if (n - u < 30 || (opt.visivel && !opt.visivel())) return; u = n; if (!S.now) S.t = n; desenha(n); opt.quadro && opt.quadro(n); }; requestAnimationFrame(f); return api; }

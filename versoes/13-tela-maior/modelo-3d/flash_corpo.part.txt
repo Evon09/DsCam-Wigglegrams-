@@ -22,7 +22,7 @@ part "Módulo de flash" {
   // why: o usuário quer que o módulo pareça parte da câmera; as abas acabam rentes a ela
   param crown = 150 mm in 100..200 mm "Raio da curva de cima"
   let cheek = 18 mm
-  // why: 5, para o flash não ficar por cima do cartão SD, que sobe reto
+  // why: 5 só na parte de trás, porque ali o cartão SD sobe reto; na frente as abas são largas
   let flare = 5 mm
   let cheek_x = 19 mm
   let crown_z = roof + tall - crown
@@ -39,11 +39,33 @@ part "Módulo de flash" {
   let tip_x = flare_x - 3.2 mm
   let tip_up = flare_z - sqrt(flare * flare - 3.2 mm * 3.2 mm)
   let tip_low = front.dome_z + sqrt((front.dome + fit) * (front.dome + fit) - tip_x * tip_x)
-  sketch face on xz(-near_y) { outline = path([-tip_x, tip_low], arc([tip_x, tip_low], radius: front.dome + fit, way: cw), line([tip_x, tip_up]), arc([side_p[0], side_p[1]], radius: flare, way: cw), arc([crown_p[0], crown_p[1]], radius: cheek, way: ccw), arc([-crown_p[0], crown_p[1]], radius: crown, way: ccw), arc([-side_p[0], side_p[1]], radius: cheek, way: ccw), arc([-tip_x, tip_up], radius: flare, way: cw)) }
-  body = extrude(face, seam_y - near_y, down: true)
+  // Abas largas da frente: deitam na curva do teto e param antes da moldura do cartão
+  param shelf_y = 27 mm in 24..27.2 mm "Fundo das abas largas"
+  let skirt = 16 mm
+  let w_along = ((front.dome + skirt) * (front.dome + skirt) - (cheek + skirt) * (cheek + skirt) + away * away) / (2 * away)
+  let w_aside = sqrt((front.dome + skirt) * (front.dome + skirt) - w_along * w_along)
+  let w_x = (cheek_x * w_along + (cheek_z - front.dome_z) * w_aside) / away
+  let w_z = front.dome_z + ((cheek_z - front.dome_z) * w_along - cheek_x * w_aside) / away
+  let w_side = [cheek_x + (w_x - cheek_x) * cheek / (cheek + skirt), cheek_z + (w_z - cheek_z) * cheek / (cheek + skirt)]
+  let w_tip = w_x - 7.6 mm
+  let w_up = w_z - sqrt(skirt * skirt - 7.6 mm * 7.6 mm)
+  let w_low = front.dome_z + sqrt((front.dome + fit) * (front.dome + fit) - w_tip * w_tip)
+  sketch face on xz(-near_y) { outline = path([-w_tip, w_low], arc([w_tip, w_low], radius: front.dome + fit, way: cw), line([w_tip, w_up]), arc([w_side[0], w_side[1]], radius: skirt, way: cw), arc([crown_p[0], crown_p[1]], radius: cheek, way: ccw), arc([-crown_p[0], crown_p[1]], radius: crown, way: ccw), arc([-w_side[0], w_side[1]], radius: cheek, way: ccw), arc([-w_tip, w_up], radius: skirt, way: cw)) }
+  body = extrude(face, 32 mm, down: true)
   bevel = chamfer(edges(body.front, body.side(seg[2]) + body.side(seg[3]) + body.side(seg[4]) + body.side(seg[5]) + body.side(seg[6])), 3 mm)
   soft = fillet(edges(bevel, body.side(seg[2]) + body.side(seg[3]) + body.side(seg[4]) + body.side(seg[5]) + body.side(seg[6])), 5 mm)
-  hollow = shell(open: body.back, wall: wall)
+  // As abas acabam numa curva que acompanha a moldura do cartão, igual dos dois lados
+  let scoop_r = back.screen_y - 3.1 mm - shelf_y
+  let scoop_x = back.card_x - back.card_half
+  sketch scoop_plan on xy(roof + 40 mm) {
+    right = slot(from: [scoop_x, shelf_y + scoop_r], to: [scoop_x + 20 mm, shelf_y + scoop_r], width: 2 * scoop_r)
+    left = slot(from: [-scoop_x, shelf_y + scoop_r], to: [-scoop_x - 20 mm, shelf_y + scoop_r], width: 2 * scoop_r)
+  }
+  scoop = cut(scoop_plan, depth: 60 mm)
+  // Parte de trás, estreita, por onde o cartão passa
+  sketch rear_face on xz(-shelf_y) { outline = path([-tip_x, tip_low], arc([tip_x, tip_low], radius: front.dome + fit, way: cw), line([tip_x, tip_up]), arc([side_p[0], side_p[1]], radius: flare, way: cw), arc([crown_p[0], crown_p[1]], radius: cheek, way: ccw), arc([-crown_p[0], crown_p[1]], radius: crown, way: ccw), arc([-side_p[0], side_p[1]], radius: cheek, way: ccw), arc([-tip_x, tip_up], radius: flare, way: cw)) }
+  rear = extrude(rear_face, seam_y - shelf_y, down: true)
+  hollow = shell(open: rear.end, wall: wall)
 
   // Janela: a luz atravessa a própria parede, que ali é fina
   // why: sem peça extra; o branco fino espalha a luz e não muda a cor da foto

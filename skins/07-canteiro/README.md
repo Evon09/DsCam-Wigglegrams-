@@ -13,6 +13,12 @@ Five flowers in a row. The pot prints and the tallest sunflower is the flash.
 > [!WARNING]
 > Nobody has printed this skin yet. Print one clip, the dial and the front first, and try the parts in them. Have someone qualified check the design before using it.
 
+## Screen
+
+![Start-up and menu of the theme Flower Bed](../../docs/img/skins/telas/07-canteiro.png)
+
+This skin has its own screen theme. [Try it in your browser](https://evon09.github.io/DsCam-Wigglegrams-/docs/interface.html?tema=07&lang=en). On the camera, set `TEMA` to `7` in [ajustes.h](../../codigo/libraries/dsiCam/src/ajustes.h): for now you get its colours, on the start-up screen and footer of test 12.
+
 ## Filament
 
 | Colour | Up to |

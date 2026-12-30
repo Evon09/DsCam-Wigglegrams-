@@ -8,7 +8,13 @@ São 26 visuais para a mesma câmera. A eletrônica é igual em todas, e as cinc
 2. Baixe o zip dela. Vêm as mesas prontas para a Ender 3, uma cor por arquivo.
 3. Siga o guia que vem junto: cores, peças, parafusos e montagem.
 
-Todas usam a tela **ILI9341 de 2,8"**, a mesma da [versão 13](../versoes/13-tela-maior). A de 1,8" não encaixa. As cores da tela no 3D são só ilustração.
+Todas usam a tela **ILI9341 de 2,8"**, a mesma da [versão 13](../versoes/13-tela-maior). A de 1,8" não encaixa.
+
+## Cada skin tem a sua tela
+
+![Os 26 temas de tela](../docs/img/skins/telas/todas.png)
+
+Papel de parede, ícones, cores e abertura combinam com a skin. [Mexa em todas no navegador](https://evon09.github.io/DsCam-Wigglegrams-/docs/interface.html?tema=01&lang=pt).
 
 > [!WARNING]
 > Nenhuma foi impressa ainda. Imprima primeiro as peças pequenas e a frente, e peça para alguém que entenda conferir o desenho antes de usar.

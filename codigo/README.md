@@ -56,7 +56,7 @@ Test 7 answers the project's biggest question: whether the OV7670 releases VSYNC
 
 ## Settings
 
-Everything that can vary from one part to another is in [ajustes.h](libraries/dsiCam/src/ajustes.h): screen colors, encoder step, camera and printer speed. Change it once and every test uses it.
+Everything that can vary from one part to another is in [ajustes.h](libraries/dsiCam/src/ajustes.h): screen colors, theme, encoder step, camera and printer speed. Change it once and every test uses it.
 
 The cameras start slow, about 6 frames per second, so the five photos take a few seconds. Once test 7 passes, set `CAM_RAPIDA` to 1 and run it again. If it stays clean, keep it.
 

@@ -13,6 +13,12 @@ Um carrossel com toldo, estrelas e uma lente diferente da outra. O flash é a po
 > [!WARNING]
 > Ninguém imprimiu esta skin ainda. Imprima primeiro uma presilha, o dial e a frente, e experimente as peças nela. Peça para alguém que entenda conferir o desenho antes de usar.
 
+## Tela
+
+![Abertura e menu do tema Carrossel](../../docs/img/skins/telas/11-carrossel.png)
+
+Esta skin tem o próprio tema de tela. [Mexa nele no navegador](https://evon09.github.io/DsCam-Wigglegrams-/docs/interface.html?tema=11&lang=pt). Na câmera, mude `TEMA` para `11` em [ajustes.h](../../codigo/libraries/dsiCam/src/ajustes.h): por enquanto saem as cores, na abertura e no rodapé do teste 12.
+
 ## Filamentos
 
 | Cor | Até |

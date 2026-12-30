@@ -13,6 +13,12 @@ Checks, flowers, waves, stripes and zigzags, all at once.
 > [!WARNING]
 > Nobody has printed this skin yet. Print one clip, the dial and the front first, and try the parts in them. Have someone qualified check the design before using it.
 
+## Screen
+
+![Start-up and menu of the theme All at Once](../../docs/img/skins/telas/24-tudo-junto.png)
+
+This skin has its own screen theme. [Try it in your browser](https://evon09.github.io/DsCam-Wigglegrams-/docs/interface.html?tema=24&lang=en). On the camera, set `TEMA` to `24` in [ajustes.h](../../codigo/libraries/dsiCam/src/ajustes.h): for now you get its colours, on the start-up screen and footer of test 12.
+
 ## Filament
 
 | Colour | Up to |

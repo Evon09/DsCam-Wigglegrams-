@@ -31,16 +31,20 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 canvas{display:block;image-rendering:pixelated}
 .cam{position:relative;margin:clamp(40px,5vw,58px) 0 20px}
 .cam::before{content:"";position:absolute;inset:auto 2% -16px 2%;height:40px;border-radius:50%;background:#0d4a5c40}
-#botao{position:absolute;top:-24px;right:13%;width:132px;height:44px;min-height:0;border:0;border-radius:20px 20px 0 0;background:linear-gradient(#d6f27a,#a5cf2b);padding:0;color:#22380a;font-size:15px;line-height:1;padding-bottom:16px}
+#botao{position:absolute;top:-24px;right:13%;width:132px;height:44px;min-height:0;border:0;border-radius:20px 20px 0 0;background:linear-gradient(var(--b1,#d6f27a),var(--b2,#a5cf2b));padding:0;color:var(--b3,#22380a);font-size:15px;line-height:1;padding-bottom:16px}
 #botao:active{top:-18px}
-.shell{position:relative;display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:clamp(14px,3vw,44px);align-items:center;background:linear-gradient(#a5e4f3,#6cc8e0);border-radius:clamp(38px,8vw,96px) clamp(38px,8vw,96px) clamp(24px,3.6vw,42px) clamp(24px,3.6vw,42px)/clamp(38px,7vw,84px) clamp(38px,7vw,84px) clamp(24px,3.6vw,42px) clamp(24px,3.6vw,42px);padding:clamp(22px,3.4vw,44px) clamp(16px,3.2vw,42px);overflow:hidden;box-shadow:inset 0 4px 0 #d9f6fd,inset 0 -9px 0 #4eb0ca}
+.shell{position:relative;display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:clamp(14px,3vw,44px);align-items:center;background:linear-gradient(var(--c1,#a5e4f3),var(--c2,#6cc8e0));transition:background .3s;border-radius:clamp(38px,8vw,96px) clamp(38px,8vw,96px) clamp(24px,3.6vw,42px) clamp(24px,3.6vw,42px)/clamp(38px,7vw,84px) clamp(38px,7vw,84px) clamp(24px,3.6vw,42px) clamp(24px,3.6vw,42px);padding:clamp(22px,3.4vw,44px) clamp(16px,3.2vw,42px);overflow:hidden;box-shadow:inset 0 4px 0 #ffffff80,inset 0 -9px 0 var(--c3,#4eb0ca)}
 .miolo{position:absolute;inset:0;width:100%;height:100%;opacity:.34}
-.lcd{position:relative;z-index:1;background:#22343b;padding:clamp(7px,1.1vw,14px);border-radius:clamp(10px,1.6vw,20px);box-shadow:0 0 0 clamp(5px,.8vw,10px) #f4f9fa,0 0 0 clamp(7px,1vw,13px) #4eb0ca}
+.lcd{position:relative;z-index:1;background:#22343b;padding:clamp(7px,1.1vw,14px);border-radius:clamp(10px,1.6vw,20px);box-shadow:0 0 0 clamp(5px,.8vw,10px) #f4f9fa,0 0 0 clamp(7px,1vw,13px) var(--c3,#4eb0ca)}
 .lcd canvas{width:100%;height:auto;border-radius:4px}
 .lado{position:relative;display:grid;place-items:center;aspect-ratio:1}
 #dial{position:relative;width:58%;aspect-ratio:1;border:0;border-radius:50%;padding:0;min-height:0;background:none;touch-action:none;cursor:grab}
 #dial:active{cursor:grabbing}#dial svg{width:100%;height:100%;pointer-events:none;display:block}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:26px}
+#tt{margin-top:28px}.studio p a{color:inherit;font-weight:700}
+#temas{position:relative;display:flex;gap:10px;overflow-x:auto;padding:6px 4px 12px;scrollbar-width:thin}
+#temas button{flex:0 0 148px;padding:6px 6px 8px;border:2px solid var(--line);border-radius:14px;min-height:0;font-size:14px;line-height:1.2;background:var(--bg);color:var(--ink)}
+#temas canvas{width:100%;height:auto;border-radius:6px;margin-bottom:6px}#temas button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink);background:var(--bg);color:var(--ink)}
 .duo{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
 .duo svg{width:100%;height:auto;display:block}
 label{display:inline-flex;align-items:center;gap:10px;font-weight:700;min-height:44px;cursor:pointer}
@@ -60,7 +64,7 @@ input{width:24px;height:24px;accent-color:#7fae14;margin:0}
 <nav class="site" aria-label="Páginas da dsiCam"><div><a href="../index.html">dsiCam</a><a href="modelo.html">Modelo 3D</a><a href="skins.html">Skins</a><a href="camera.html">Circuito</a><a href="interface.html" aria-current="page">Tela</a><a href="../versoes/index.html">Versões</a><a href="https://github.com/Evon09/DsCam-Wigglegrams-">GitHub</a></div></nav>
 <header class="band studio"><div class="in">
 <h1>Tela da dsiCam</h1>
-<p>Gire o dial para escolher e aperte o botão verde para abrir ou tirar a foto. Apertar o meio do dial volta. No teclado: setas, Enter e Esc.</p>
+<p>Gire o dial para escolher e aperte o botão de foto para abrir ou tirar a foto. Apertar o meio do dial volta. No teclado: setas, Enter e Esc.</p>
 <div class="cam">
 <button id="botao">Foto</button>
 <div class="shell">
@@ -68,7 +72,10 @@ input{width:24px;height:24px;accent-color:#7fae14;margin:0}
 <div class="lcd"><canvas id="tela" width="160" height="128" role="img" aria-label="Tela da câmera"></canvas></div>
 <div class="lado"><button id="dial" aria-label="Dial: arraste para girar, clique para voltar"><svg viewBox="-60 -60 120 120" aria-hidden="true"><g id="giro"></g></svg></button></div>
 </div></div>
-<div class="bar"><button id="menos">Girar para trás</button><button id="mais">Girar para a frente</button><button id="volta">Voltar</button><button id="temaJ">Tema Jardim</button><button id="temaV">Tema Vapor</button></div>
+<div class="bar"><button id="menos">Girar para trás</button><button id="mais">Girar para a frente</button><button id="volta">Voltar</button></div>
+<h2 id="tt">Escolha o tema</h2>
+<p>Cada <a href="skins.html">skin</a> tem o seu, com papel de parede, ícones e abertura próprios. Na câmera, a troca fica em Ajustes.</p>
+<div id="temas" role="group" aria-labelledby="tt"></div>
 </div></header>
 
 <section class="band"><div class="in duo">
@@ -93,6 +100,7 @@ input{width:24px;height:24px;accent-color:#7fae14;margin:0}
 <p>Tudo foi desenhado ponto a ponto, só com formas simples e as cores que a ST7735 mostra. O programa final do ESP32 ainda precisa ser escrito.</p></div>
 </div></section>
 
+<script src="temas.js"></script>
 <script src="tela.js"></script>
 <script>
 {
@@ -128,11 +136,22 @@ const papel = (p, pic) => { const t = $('tira'); if (!t) return; if (!p) { t.inn
 frente(true);
 const mini = $('mini').getContext('2d');
 const nomes = { boot: 'ligando', home: 'menu', visor: 'câmera', dispara: 'tirando a foto', ficou: 'foto pronta', album: 'álbum', ver: 'foto aberta', encaixe: 'encaixe a impressora', imprime: 'imprimindo', ajustes: 'ajustes' };
-const ui = Tela($('tela'), { on: { luz, papel, muda(S) { $('tela').setAttribute('aria-label', 'Tela da câmera: ' + nomes[S.scr]); $('temaJ').setAttribute('aria-pressed', S.tema === 'Jardim'); $('temaV').setAttribute('aria-pressed', S.tema === 'Vapor'); } }, visivel: () => !document.hidden, quadro() { mini.drawImage($('tela'), 0, 0); } });
+const ui = Tela($('tela'), { on: { luz, papel, muda(S) { $('tela').setAttribute('aria-label', 'Tela da câmera: ' + nomes[S.scr]); if (S.tema !== tema.atual) tema(S.tema); } }, visivel: () => !document.hidden, quadro() { mini.drawImage($('tela'), 0, 0); } });
 let ang = 0; const gira = d => { ang += d * 20; $('giro').setAttribute('transform', `rotate(${ang})`); ui.gira(d); };
 $('menos').onclick = () => gira(-1); $('mais').onclick = () => gira(1); $('volta').onclick = () => ui.volta(); $('botao').onclick = () => ui.foto();
-const tema = n => { ui.S.tema = n; $('temaJ').setAttribute('aria-pressed', n === 'Jardim'); $('temaV').setAttribute('aria-pressed', n === 'Vapor'); quadros(); };
-$('temaJ').onclick = () => tema('Jardim'); $('temaV').onclick = () => tema('Vapor');
+/* o tema pinta também a câmera desenhada em volta da tela */
+const mistura = (a, b, t) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, '0')).join('');
+function tema(n) {
+  tema.atual = n; ui.S.tema = n; const t = ui.TEMAS[n], cam = document.querySelector('.cam'), cor = (k, v) => v ? cam.style.setProperty(k, v) : cam.style.removeProperty(k);
+  cor('--c1', t.cam && mistura(t.cam[0], '#ffffff', .22)); cor('--c2', t.cam && mistura(t.cam[0], '#10202a', .08)); cor('--c3', t.cam?.[1]);
+  cor('--b1', t.cam && mistura(t.go, '#ffffff', .3)); cor('--b2', t.cam && t.go); cor('--b3', t.cam && t.goink);
+  const L = [...$('temas').children]; L.forEach(b => b.setAttribute('aria-pressed', b.dataset.n === n)); const b = L.find(b => b.dataset.n === n); $('temas').scrollLeft = b.offsetLeft - ($('temas').clientWidth - b.offsetWidth) / 2;
+  const u = new URL(location.href); if (t.id) u.searchParams.set('tema', t.id); else u.searchParams.delete('tema'); history.replaceState(null, '', u); quadros();
+}
+for (const n of Object.keys(ui.TEMAS)) {
+  const b = $('temas').appendChild(document.createElement('button')), c = b.appendChild(document.createElement('canvas')), u = Tela(c, { S: { scr: 'home', tema: n } });
+  u.S.t = 10000; u.desenha(10400); b.append(n); b.dataset.n = n; b.onclick = () => tema(n);
+}
 $('mod').onchange = e => { ui.S.mod = e.target.checked; frente(ui.S.mod); };
 $('fl').onchange = e => { temFlash = e.target.checked; ui.S.flash = temFlash ? 1 : 0; frente(ui.S.mod); };
 /* arrastar em volta do dial gira; clique sem girar volta */
@@ -146,20 +165,20 @@ addEventListener('keydown', e => { if (e.target.matches('input')) return; const 
 /* quadros parados de cada tela */
 const P = { v: 0, w: 1 }, LISTA = [
   ['Ligando', 'As cinco lentes viram cinco anéis.', { scr: 'boot' }, 1500],
-  ['Menu', 'O dial passa os ícones. O verde abre.', { scr: 'home', alvo: 0, pos: 0 }, 400],
-  ['Câmera', 'O dial troca o modo. O verde tira a foto.', { scr: 'visor', mode: 0 }, 900],
+  ['Menu', 'O dial passa os ícones. O botão abre.', { scr: 'home', alvo: 0, pos: 0 }, 400],
+  ['Câmera', 'O dial troca o modo. O botão tira a foto.', { scr: 'visor', mode: 0 }, 900],
   ['Sobreposição', 'A foto anterior aparece por cima, para alinhar.', { scr: 'visor', mode: 2, cena: 2 }, 900],
   ['Tirando', 'Uma lente por vez, da 1 à 5.', { scr: 'dispara', mode: 0 }, 430],
   ['Foto pronta', 'O GIF já toca. Guarde, imprima ou apague.', { scr: 'ficou', pic: P }, 500],
   ['Álbum', 'A etiqueta de anéis marca os GIFs.', { scr: 'album', alb: 1 }, 400],
-  ['Foto aberta', 'O verde manda para a impressora.', { scr: 'ver', alb: 2 }, 400],
+  ['Foto aberta', 'O botão manda para a impressora.', { scr: 'ver', alb: 2 }, 400],
   ['Imprimindo', 'A foto sai em preto e branco, com pontinhos.', { scr: 'imprime', pic: P }, 2700],
   ['Sem impressora', 'Aparece quando o módulo não está preso.', { scr: 'encaixe', pic: P, mod: false }, 300],
   ['Ajustes', 'Tema, GIF, grade, cor da foto e flash.', { scr: 'ajustes' }, 300]];
 $('telas').innerHTML = LISTA.map((l, i) => `<div><button data-i="${i}" aria-label="Abrir: ${l[0]}"><canvas></canvas></button><h3>${l[0]}</h3><p>${l[1]}</p></div>`).join('');
 function quadros() { document.querySelectorAll('#telas canvas').forEach((c, i) => { const u = Tela(c, { S: { ...LISTA[i][2], tema: ui.S.tema } }); u.S.t = 10000; if (u.S.scr === 'home') u.S.pos = u.S.alvo; u.desenha(10000 + LISTA[i][3]); }); }
 $('telas').onclick = e => { const b = e.target.closest('button'); if (!b) return; const { scr, ...x } = LISTA[b.dataset.i][2]; if (x.mod === false) { $('mod').checked = false; ui.S.mod = false; frente(false); } else if (scr === 'imprime') { $('mod').checked = true; ui.S.mod = true; frente(true); } if (x.pic) x.pic = { ...x.pic }; ui.vai(scr, x); document.querySelector('.cam').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'center' }); };
-tema('Jardim'); ui.liga(); window.ui = ui;
+const pedido = new URLSearchParams(location.search).get('tema'); tema(Object.keys(ui.TEMAS).find(k => ui.TEMAS[k].id === pedido) || 'Jardim'); ui.liga(); window.ui = ui;
 }
 </script>
 </body>

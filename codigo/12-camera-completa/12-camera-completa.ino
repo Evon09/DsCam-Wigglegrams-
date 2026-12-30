@@ -16,6 +16,8 @@ void setup() {
   Serial.println("\n== Teste 12: camera completa ==");
   const bool ok = mcpLiga();
   telaLiga();
+  abertura();
+  delay(1200);
   titulo("dsiCam");
   if (esp_reset_reason() == ESP_RST_BROWNOUT) linha(1, "REINICIOU: faltou forca", VERMELHO);
   if (!ok) parou(2, "MCP23017 nao responde");
@@ -40,7 +42,7 @@ void setup() {
 }
 
 void rodape(const char *t) {
-  tela.fillRect(0, 120, 160, 8, PRETO); tela.setTextSize(1); tela.setTextColor(AMARELO); tela.setCursor(4, 120); tela.print(t);
+  tela.fillRect(0, 120, 160, 8, tema.barra); tela.setTextSize(1); tela.setTextColor(tema.letra); tela.setCursor(4, 120); tela.print(t);
 }
 
 // Tira as fotos pedidas e devolve quantas deram certo.

@@ -51,7 +51,7 @@ O teste 7 responde à maior dúvida do projeto: se a OV7670 solta VSYNC e HREF q
 
 ## Ajustes
 
-Tudo que pode mudar de uma peça para outra está em [ajustes.h](libraries/dsiCam/src/ajustes.h): cores da tela, passo do encoder, velocidade da câmera e da impressora. Mude uma vez e vale para todos os testes.
+Tudo que pode mudar de uma peça para outra está em [ajustes.h](libraries/dsiCam/src/ajustes.h): cores da tela, tema, passo do encoder, velocidade da câmera e da impressora. Mude uma vez e vale para todos os testes.
 
 As câmeras começam devagar, uns 6 quadros por segundo, e as cinco fotos levam alguns segundos. Quando o teste 7 passar, ponha `CAM_RAPIDA` em 1 e repita. Se continuar limpo, fique assim.
 

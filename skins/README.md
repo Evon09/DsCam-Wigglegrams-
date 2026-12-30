@@ -8,7 +8,13 @@
 2. Download its zip. It has ready-made Ender 3 plates, one colour per file.
 3. Follow the guide inside: colours, parts, screws and assembly.
 
-They all use the **2.8" ILI9341** screen, the same as [version 13](../versoes/13-tela-maior). The 1.8" one does not fit. The screen colours in the 3D view are only an illustration.
+They all use the **2.8" ILI9341** screen, the same as [version 13](../versoes/13-tela-maior). The 1.8" one does not fit.
+
+## Every skin has its own screen
+
+![The 26 screen themes](../docs/img/skins/telas/todas.png)
+
+Wallpaper, icons, colours and start-up screen follow the skin. [Try them all in your browser](https://evon09.github.io/DsCam-Wigglegrams-/docs/interface.html?tema=01&lang=en).
 
 > [!WARNING]
 > None of them has been printed yet. Print the small parts and the front first, and have someone qualified check the design before using it.
