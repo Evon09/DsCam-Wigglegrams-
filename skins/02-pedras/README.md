@@ -39,7 +39,7 @@ The weight is for 100% infill, so less infill uses less. Swap any colour you lik
 | [mesa3-salvia.3mf](mesa3-salvia.3mf) | sage green | Camera back |
 | [mesa4-salvia.3mf](mesa4-salvia.3mf) | sage green | Printer back |
 | [mesa5-salvia.3mf](mesa5-salvia.3mf) | sage green | Printer front |
-| [mesa6-salvia.3mf](mesa6-salvia.3mf) | sage green | Lens ring 5, Lens ring 2, Lens ring 4, Lens ring 1, Card cover, Clip × 4 |
+| [mesa6-salvia.3mf](mesa6-salvia.3mf) | sage green | Lens ring 5, Lens ring 2, Lens ring 4, Lens ring 1, Clip × 4 |
 | [mesa7-cobre.3mf](mesa7-cobre.3mf) | copper | Lens ring 3, Encoder dial, Shutter button |
 | [mesa8-grafite.3mf](mesa8-grafite.3mf) | graphite | Printer frame, Flash back, Flash front, Ornament 1 |
 
@@ -65,3 +65,7 @@ The rest of the electronics is the same for every skin: see [parts and wiring](.
 5. Hold the screen and the encoder with the four clips.
 6. Follow the [step by step](../../docs/assembly.md) for the board and the wires. Its pictures and closing order are for the classic body, so use the [3D model](https://evon09.github.io/DsCam-Wigglegrams-/docs/skins.html?t=02&lang=en) to see where each part goes.
 7. In the code, set `TELA_GRANDE` to `1` in [ajustes.h](../../codigo/libraries/dsiCam/src/ajustes.h).
+
+## Memory card
+
+Take the flash off first: the card uses the same rail. Lay the card in the channel on the back, contacts facing you, and push it down with your thumb. If it jams, turn it over, never force it. Pull it up to take it out. It fits an SD card or a microSD in an adapter.

@@ -64,3 +64,7 @@ The rest of the electronics is the same for every skin: see [parts and wiring](.
 4. Hold the screen and the encoder with the four clips.
 5. Follow the [step by step](../../docs/assembly.md) for the board, the wires and the closing order.
 6. In the code, set `TELA_GRANDE` to `1` in [ajustes.h](../../codigo/libraries/dsiCam/src/ajustes.h).
+
+## Memory card
+
+It goes straight down through the slot in the top. If the flash is in the way, take the flash off first.

@@ -42,7 +42,7 @@ O peso é com 100% de preenchimento. Com menos, gasta menos. Pode trocar qualque
 | [mesa5-azul.3mf](mesa5-azul.3mf) | azul | Costas da câmera |
 | [mesa6-azul.3mf](mesa6-azul.3mf) | azul | Costas da impressora |
 | [mesa7-azul.3mf](mesa7-azul.3mf) | azul | Frente da impressora |
-| [mesa8-azul.3mf](mesa8-azul.3mf) | azul | Aro 3 das lentes, Tampinha do cartão, Presilha × 4 |
+| [mesa8-azul.3mf](mesa8-azul.3mf) | azul | Aro 3 das lentes, Presilha × 4 |
 | [mesa9-branco.3mf](mesa9-branco.3mf) | branco | Janela do flash |
 
 Feitas para a Ender 3 comum (220 × 220 mm), sem suporte. A maior peça tem 214 mm. Quase não sobra mesa, então não use aba (brim) nela.
@@ -67,3 +67,7 @@ O resto da eletrônica é igual para todas: veja as [peças e ligações](../../
 5. Prenda a tela e o encoder com as quatro presilhas.
 6. Siga o [passo a passo](../../docs/montagem.md) para a placa e os fios. As fotos e a ordem de fechar são do corpo clássico, então use o [modelo 3D](https://evon09.github.io/DsCam-Wigglegrams-/docs/skins.html?t=11&lang=pt) para ver onde cada peça vai.
 7. No código, mude `TELA_GRANDE` para `1` em [ajustes.h](../../codigo/libraries/dsiCam/src/ajustes.h).
+
+## Cartão de memória
+
+Tire o flash primeiro: o cartão sai pelo mesmo trilho. Encoste o cartão na canaleta de trás, com os contatos virados para você, e empurre para baixo com o polegar. Se travar, vire o cartão, sem forçar. Para tirar, puxe para cima. Serve um cartão SD ou um microSD com adaptador.

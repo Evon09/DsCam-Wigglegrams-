@@ -37,7 +37,7 @@ O peso é com 100% de preenchimento. Com menos, gasta menos. Pode trocar qualque
 | [mesa1-azul-claro.3mf](mesa1-azul-claro.3mf) | azul claro | Frente da câmera |
 | [mesa2-branco.3mf](mesa2-branco.3mf) | branco | Costas da câmera, Moldura da impressora, Aro 1 das lentes, Presilha |
 | [mesa3-branco.3mf](mesa3-branco.3mf) | branco | Costas da impressora |
-| [mesa4-branco.3mf](mesa4-branco.3mf) | branco | Frente do flash, Aro 4 das lentes, Aro 5 das lentes, Aro 2 das lentes, Dial do encoder, Tampinha do cartão, Enfeite 3, Enfeite 1, Janela do flash, Presilha × 3 |
+| [mesa4-branco.3mf](mesa4-branco.3mf) | branco | Frente do flash, Aro 4 das lentes, Aro 5 das lentes, Aro 2 das lentes, Dial do encoder, Enfeite 3, Enfeite 1, Janela do flash, Presilha × 3 |
 | [mesa5-verde-vivo.3mf](mesa5-verde-vivo.3mf) | verde vivo | Frente da impressora |
 | [mesa6-verde-vivo.3mf](mesa6-verde-vivo.3mf) | verde vivo | Aro 3 das lentes, Botão de foto |
 | [mesa7-azul.3mf](mesa7-azul.3mf) | azul | Costas do flash, Enfeite 2 |
@@ -64,3 +64,7 @@ O resto da eletrônica é igual para todas: veja as [peças e ligações](../../
 5. Prenda a tela e o encoder com as quatro presilhas.
 6. Siga o [passo a passo](../../docs/montagem.md) para a placa e os fios. As fotos e a ordem de fechar são do corpo clássico, então use o [modelo 3D](https://evon09.github.io/DsCam-Wigglegrams-/docs/skins.html?t=03&lang=pt) para ver onde cada peça vai.
 7. No código, mude `TELA_GRANDE` para `1` em [ajustes.h](../../codigo/libraries/dsiCam/src/ajustes.h).
+
+## Cartão de memória
+
+Encoste o cartão na canaleta de trás, com os contatos virados para você, e empurre para baixo com o polegar. Se travar, vire o cartão, sem forçar. Para tirar, puxe para cima. Serve um cartão SD ou um microSD com adaptador.

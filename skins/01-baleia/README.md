@@ -37,7 +37,7 @@ The weight is for 100% infill, so less infill uses less. Swap any colour you lik
 | [mesa1-azul.3mf](mesa1-azul.3mf) | blue | Camera front |
 | [mesa2-branco.3mf](mesa2-branco.3mf) | white | Camera back |
 | [mesa3-branco.3mf](mesa3-branco.3mf) | white | Printer back |
-| [mesa4-branco.3mf](mesa4-branco.3mf) | white | Printer frame, Flash back, Lens ring 1, Lens ring 2, Lens ring 3, Lens ring 4, Lens ring 5, Card cover, Flash window, Ornament 1, Ornament 2, Clip × 4 |
+| [mesa4-branco.3mf](mesa4-branco.3mf) | white | Printer frame, Flash back, Lens ring 1, Lens ring 2, Lens ring 3, Lens ring 4, Lens ring 5, Flash window, Ornament 1, Ornament 2, Clip × 4 |
 | [mesa5-amarelo.3mf](mesa5-amarelo.3mf) | yellow | Encoder dial, Shutter button |
 | [mesa6-turquesa.3mf](mesa6-turquesa.3mf) | turquoise | Printer front |
 | [mesa7-turquesa.3mf](mesa7-turquesa.3mf) | turquoise | Flash front |
@@ -64,3 +64,7 @@ The rest of the electronics is the same for every skin: see [parts and wiring](.
 5. Hold the screen and the encoder with the four clips.
 6. Follow the [step by step](../../docs/assembly.md) for the board and the wires. Its pictures and closing order are for the classic body, so use the [3D model](https://evon09.github.io/DsCam-Wigglegrams-/docs/skins.html?t=01&lang=en) to see where each part goes.
 7. In the code, set `TELA_GRANDE` to `1` in [ajustes.h](../../codigo/libraries/dsiCam/src/ajustes.h).
+
+## Memory card
+
+Lay the card in the channel on the back, contacts facing you, and push it down with your thumb. If it jams, turn it over, never force it. Pull it up to take it out. It fits an SD card or a microSD in an adapter.

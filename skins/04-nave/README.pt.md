@@ -37,7 +37,7 @@ O peso é com 100% de preenchimento. Com menos, gasta menos. Pode trocar qualque
 | [mesa1-branco.3mf](mesa1-branco.3mf) | branco | Frente da câmera |
 | [mesa2-branco.3mf](mesa2-branco.3mf) | branco | Moldura da impressora, Janela do flash |
 | [mesa3-grafite.3mf](mesa3-grafite.3mf) | grafite | Costas da câmera |
-| [mesa4-grafite.3mf](mesa4-grafite.3mf) | grafite | Costas da impressora, Frente da impressora, Tampinha do cartão, Presilha × 4 |
+| [mesa4-grafite.3mf](mesa4-grafite.3mf) | grafite | Costas da impressora, Frente da impressora, Presilha × 4 |
 | [mesa5-grafite.3mf](mesa5-grafite.3mf) | grafite | Costas do flash, Frente do flash, Aro 1 das lentes |
 | [mesa6-laranja.3mf](mesa6-laranja.3mf) | laranja | Dial do encoder, Botão de foto, Enfeite 2 |
 | [mesa7-ciano.3mf](mesa7-ciano.3mf) | ciano | Enfeite 1, Enfeite 3 |
@@ -64,3 +64,7 @@ O resto da eletrônica é igual para todas: veja as [peças e ligações](../../
 5. Prenda a tela e o encoder com as quatro presilhas.
 6. Siga o [passo a passo](../../docs/montagem.md) para a placa e os fios. As fotos e a ordem de fechar são do corpo clássico, então use o [modelo 3D](https://evon09.github.io/DsCam-Wigglegrams-/docs/skins.html?t=04&lang=pt) para ver onde cada peça vai.
 7. No código, mude `TELA_GRANDE` para `1` em [ajustes.h](../../codigo/libraries/dsiCam/src/ajustes.h).
+
+## Cartão de memória
+
+Tire o flash primeiro: o cartão sai pelo mesmo trilho. Encoste o cartão na canaleta de trás, com os contatos virados para você, e empurre para baixo com o polegar. Se travar, vire o cartão, sem forçar. Para tirar, puxe para cima. Serve um cartão SD ou um microSD com adaptador.

@@ -38,7 +38,7 @@ O peso é com 100% de preenchimento. Com menos, gasta menos. Pode trocar qualque
 | [mesa2-roxo.3mf](mesa2-roxo.3mf) | roxo | Costas da câmera |
 | [mesa3-roxo.3mf](mesa3-roxo.3mf) | roxo | Costas da impressora |
 | [mesa4-roxo.3mf](mesa4-roxo.3mf) | roxo | Frente da impressora |
-| [mesa5-roxo.3mf](mesa5-roxo.3mf) | roxo | Aro 1 das lentes, Tampinha do cartão, Presilha × 4 |
+| [mesa5-roxo.3mf](mesa5-roxo.3mf) | roxo | Aro 1 das lentes, Presilha × 4 |
 | [mesa6-creme.3mf](mesa6-creme.3mf) | creme | Frente do flash, Dial do encoder, Janela do flash |
 | [mesa7-turquesa.3mf](mesa7-turquesa.3mf) | turquesa | Moldura da impressora, Costas do flash, Botão de foto, Enfeite 1 |
 
@@ -64,3 +64,7 @@ O resto da eletrônica é igual para todas: veja as [peças e ligações](../../
 5. Prenda a tela e o encoder com as quatro presilhas.
 6. Siga o [passo a passo](../../docs/montagem.md) para a placa e os fios. As fotos e a ordem de fechar são do corpo clássico, então use o [modelo 3D](https://evon09.github.io/DsCam-Wigglegrams-/docs/skins.html?t=05&lang=pt) para ver onde cada peça vai.
 7. No código, mude `TELA_GRANDE` para `1` em [ajustes.h](../../codigo/libraries/dsiCam/src/ajustes.h).
+
+## Cartão de memória
+
+Tire o flash primeiro: o cartão sai pelo mesmo trilho. Encoste o cartão na canaleta de trás, com os contatos virados para você, e empurre para baixo com o polegar. Se travar, vire o cartão, sem forçar. Para tirar, puxe para cima. Serve um cartão SD ou um microSD com adaptador.

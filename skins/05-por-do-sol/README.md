@@ -38,7 +38,7 @@ The weight is for 100% infill, so less infill uses less. Swap any colour you lik
 | [mesa2-roxo.3mf](mesa2-roxo.3mf) | purple | Camera back |
 | [mesa3-roxo.3mf](mesa3-roxo.3mf) | purple | Printer back |
 | [mesa4-roxo.3mf](mesa4-roxo.3mf) | purple | Printer front |
-| [mesa5-roxo.3mf](mesa5-roxo.3mf) | purple | Lens ring 1, Card cover, Clip × 4 |
+| [mesa5-roxo.3mf](mesa5-roxo.3mf) | purple | Lens ring 1, Clip × 4 |
 | [mesa6-creme.3mf](mesa6-creme.3mf) | cream | Flash front, Encoder dial, Flash window |
 | [mesa7-turquesa.3mf](mesa7-turquesa.3mf) | turquoise | Printer frame, Flash back, Shutter button, Ornament 1 |
 
@@ -64,3 +64,7 @@ The rest of the electronics is the same for every skin: see [parts and wiring](.
 5. Hold the screen and the encoder with the four clips.
 6. Follow the [step by step](../../docs/assembly.md) for the board and the wires. Its pictures and closing order are for the classic body, so use the [3D model](https://evon09.github.io/DsCam-Wigglegrams-/docs/skins.html?t=05&lang=en) to see where each part goes.
 7. In the code, set `TELA_GRANDE` to `1` in [ajustes.h](../../codigo/libraries/dsiCam/src/ajustes.h).
+
+## Memory card
+
+Take the flash off first: the card uses the same rail. Lay the card in the channel on the back, contacts facing you, and push it down with your thumb. If it jams, turn it over, never force it. Pull it up to take it out. It fits an SD card or a microSD in an adapter.

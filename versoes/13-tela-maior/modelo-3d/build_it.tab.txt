@@ -1977,7 +1977,7 @@
   },
   {
    "title": "Ponha o dial e o cartão",
-   "note": "Alinhe o lado chato do eixo e empurre o dial.\nEle tem de apertar e dar clique.\nO cartão desce pela fenda da moldura. Se travar, vire-o: não force.",
+   "note": "Alinhe o lado chato do eixo e empurre o dial.\nEle tem de apertar e dar clique.\nO cartão desce pela fenda da moldura. Se travar, vire-o: não force.\nPara trocar o cartão depois, tire o flash antes.",
    "moves": [
     {
      "add": "dial",

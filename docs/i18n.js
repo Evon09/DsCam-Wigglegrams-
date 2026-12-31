@@ -104,7 +104,6 @@ const PARES = [
 ['Costas do flash', 'Flash back'],
 ['Corpo do flash', 'Flash body'],
 ['Janela do flash', 'Flash window'],
-['Tampinha do cartão', 'Card cover'],
 ['Pinos macho, 6', 'Male pins, 6'],
 ['Pinos macho, 3', 'Male pins, 3'],
 ['Conector fêmea de 6 pinos', '6-pin female header'],

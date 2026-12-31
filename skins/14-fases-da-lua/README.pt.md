@@ -67,3 +67,7 @@ O resto da eletrônica é igual para todas: veja as [peças e ligações](../../
 5. Prenda a tela e o encoder com as quatro presilhas.
 6. Siga o [passo a passo](../../docs/montagem.md) para a placa, os fios e a ordem de fechar.
 7. No código, mude `TELA_GRANDE` para `1` em [ajustes.h](../../codigo/libraries/dsiCam/src/ajustes.h).
+
+## Cartão de memória
+
+Ele desce reto pela fenda do teto. Se o flash estiver na frente, tire o flash primeiro.
