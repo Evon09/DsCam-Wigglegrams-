@@ -23,10 +23,10 @@ Os preços abaixo são estimativas do começo. Os preços mais novos (os da TME 
 | Botão, resistores, diodo 1N5817, capacitores de 1000 µF e 100 nF, conectores, cabos jumper, placa perfurada | | 7 |
 | Encaixe da impressora: barras de 6 pinos, macho e fêmea, e 4 ímãs de 10 × 3 mm | | 2 |
 | Flash, opcional: módulo LED branco 3 W de 5 V com 3 pinos, 4 ímãs de 10 × 3 mm | | 3 |
-| Tela TFT 1,8" ST7735 (128 × 160) com leitor de cartão SD | já tenho | 0 |
-| **Total** | | **40** |
+| Tela TFT 2,8" ILI9341 (240 × 320), módulo MSP2807 de 86 × 50 mm com leitor de cartão SD: [Eckstein](https://eckstein-shop.de/28inch-TFT-Touchscreen-Display-Modul-ILI9341-240x320-mit-SPI-Schnittstelle-EN) | 1 | 10 |
+| **Total** | | **50** |
 
-À parte: impressora térmica QR701 TTL de 58 mm (cerca de 24 €), papel térmico de 57 × 30 mm e power bank de 5 V / 3 A. Só o preço da câmera (2 €) é real, os outros são estimativa.
+À parte: impressora térmica QR701 TTL de 58 mm (cerca de 24 €), papel térmico de 57 × 30 mm e power bank de 5 V / 3 A. Só os preços da câmera (2 €) e da tela são reais, os outros são estimativa. O envio da tela para Portugal começa em uns 8 €. Confira a medida antes de comprar outra: algumas de 2,8" têm 81 × 51 mm e não cabem.
 
 ## Caixa em 3D
 
@@ -50,8 +50,8 @@ Cada peça usa uma cor só, para impressora sem multicor. Nenhuma precisa de sup
 
 | Mesa | Filamento | Peças |
 |---|---|---|
-| 1 | branco brilhante | frente da câmera, painel das lentes, módulo da impressora e moldura do encaixe |
-| 2 | branco brilhante | flash, dial, presilhas, pé do conector e molduras do cartão, do botão, do USB-C e do flash |
+| 1 | branco brilhante | frente da câmera, módulo da impressora, moldura do USB-C, pé do conector e presilhas |
+| 2 | branco brilhante | flash, dial, painel das lentes e molduras do cartão, do botão, do flash e do encaixe |
 | 3 | azul-água transparente | traseira da câmera e tampa do módulo |
 | 4 | azul-água transparente | aro das lentes, moldura e tampa do flash |
 | 5 | verde-lima | botão de foto, trava da impressora e anel da lente do meio |
@@ -62,7 +62,7 @@ Sem o flash ou sem a impressora, imprima só as peças que quiser, uma a uma, em
 - Se entrar luz de lado nas fotos, imprima o aro das lentes em branco.
 - Imprimir a frente sobre vidro limpo deixa o branco mais brilhante.
 
-Os arquivos para a Ender 3 estão em [../3d](../3d). Para girar a câmera e ver por dentro, abra o [modelo 3D](https://evon09.github.io/DsCam-Wigglegrams-/docs/modelo.html). A montagem passo a passo está em [montagem.md](montagem.md), e os arquivos do modelo em [versoes/12-menos-parafusos/modelo-3d](../versoes/12-menos-parafusos/modelo-3d). Meça as suas peças antes de imprimir.
+Os arquivos para a Ender 3 estão em [../3d](../3d). Para girar a câmera e ver por dentro, abra o [modelo 3D](https://evon09.github.io/DsCam-Wigglegrams-/docs/modelo.html). A montagem passo a passo, em 3D, está em [Circuito e montagem](https://evon09.github.io/DsCam-Wigglegrams-/docs/camera.html), e os arquivos do modelo em [versoes/13-tela-maior/modelo-3d](../versoes/13-tela-maior/modelo-3d). Meça as suas peças antes de imprimir.
 
 ## Ligações
 

@@ -6,7 +6,7 @@
 > Este projeto ainda não foi montado nem testado. Siga com calma, confira cada medida e peça para alguém que entende de eletrônica olhar o circuito antes de ligar.
 
 > [!NOTE]
-> Este guia é da caixa 12, com a placa de 18,2 × 6,2 cm. A caixa 13, da tela maior, e as 13 skins de corpo clássico aceitam uma placa bem menor, de 17,5 × 3,8 cm, com tudo em conectores: siga o [passo a passo em 3D](https://evon09.github.io/DsCam-Wigglegrams-/docs/camera.html). Os pinos são os mesmos nas duas.
+> Este guia é da caixa 12, com a tela de 1,8" e a placa de 18,2 × 6,2 cm. Os arquivos para imprimir essa caixa estão em [versoes/12-menos-parafusos/3d](../versoes/12-menos-parafusos/3d). A caixa atual, a 13, da tela de 2,8", e as 13 skins de corpo clássico aceitam uma placa bem menor, de 17,5 × 3,8 cm, com tudo em conectores: siga o [passo a passo em 3D](https://evon09.github.io/DsCam-Wigglegrams-/docs/camera.html). Os pinos são os mesmos nas duas.
 
 Para ver esta placa fio a fio, abra a [bancada antiga](https://evon09.github.io/DsCam-Wigglegrams-/docs/antigo/bancada.html). Para ver onde cada peça fica, use o [modelo 3D](https://evon09.github.io/DsCam-Wigglegrams-/docs/modelo.html).
 
@@ -19,7 +19,7 @@ Os preços estão em [projeto.md](projeto.md#peças).
 | 1 | Placa ESP32-S3 N16R8, 44 pinos | 63 × 28 mm |
 | 6 | Módulo OV7670 **sem FIFO**, 18 pinos | 5 e uma de reserva, todas do mesmo vendedor |
 | 1 | MCP23017 DIP-28 e soquete de 28 pinos estreito | |
-| 1 | Tela TFT 1,8" ST7735, 128 × 160, com leitor SD | 58 × 34 mm |
+| 1 | Tela TFT 1,8" ST7735, 128 × 160, com leitor SD | 58 × 34 mm, só na caixa 12. A caixa 13 e as skins usam a de 2,8" ILI9341, de 86 × 50 mm |
 | 1 | Cartão SD, ou microSD com adaptador | |
 | 1 | Encoder KY-040, eixo em D de 6 mm | |
 | 1 | Chave tátil 12 × 12 × 7 mm, 4 pinos | botão de foto |

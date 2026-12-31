@@ -38,7 +38,7 @@ svg text{font-family:"M PLUS Rounded 1c","Segoe UI",sans-serif;font-weight:700}
 .parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px;margin-top:14px}
 .pt{display:grid;grid-template-columns:44px 74px minmax(0,1fr) 92px;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
 .pt svg{width:74px;height:62px}
-.pt b{display:block;line-height:1.25}.pt small{color:var(--soft);font-size:14px;line-height:1.35;display:block}
+.pt b{display:block;line-height:1.25}.pt small{color:var(--soft);font-size:14px;line-height:1.35;display:block}.pt .cp{grid-column:3;grid-row:2;justify-self:start;font-size:14px}
 .pt.ok b{text-decoration:line-through;text-decoration-color:var(--hot);text-decoration-thickness:2px}
 input[type=checkbox]{width:26px;height:26px;accent-color:var(--hot);margin:9px}
 input[type=number]{appearance:textfield;-moz-appearance:textfield}input[type=number]::-webkit-inner-spin-button{appearance:none;margin:0}
@@ -424,6 +424,7 @@ $('defs').innerHTML=`<linearGradient id="mt" x2="1" y2="1"><stop offset="0" stop
 
 /* ---------- pecas ---------- */
 const PARTS={
+tft:['Tela TFT 2,8" ILI9341, 240 × 320','Módulo MSP2807 de 86 × 50 mm, com leitor SD. Confira essa medida: algumas telas de 2,8" têm 81 × 51 mm e não cabem.',1,10,()=>[tft(0,0),'-6 -8 368 226'],['https://eckstein-shop.de/28inch-TFT-Touchscreen-Display-Modul-ILI9341-240x320-mit-SPI-Schnittstelle-EN','Comprar na Eckstein']],
 ov:['OV7670 sem FIFO','18 pinos, 640 × 480. Cinco na câmera e uma de reserva, do mesmo vendedor.',6,2,()=>[ov(0,0,9),'-6 -6 232 232']],
 esp:['ESP32-S3 N16R8','Placa de 44 pinos. O N16R8 traz os 8 MB de PSRAM que guardam as fotos.',1,12,()=>[esp(0,0),'-20 -34 220 440']],
 mcp:['MCP23017 (DIP-28)','Com soquete. Liga e desliga as câmeras e lê os botões.',1,2,()=>[mcp(10,20),'-10 0 90 240']],
@@ -448,14 +449,13 @@ fio:['Fio e estanho','Fio fino para sinais e um mais grosso para os 5 V.',1,.5,(
 led:['Módulo LED branco 3 W, 5 V','Para o flash, opcional. Com 3 pinos (S, + e G) e placa de uns 30 × 23 mm.',1,2,()=>[led(0,0),'-6 -6 192 150']],
 ima:['Ímã de neodímio 10 × 3 mm','Dois na câmera e dois no flash. Opcional, junto com o flash.',4,.3,()=>['<ellipse cx="44" cy="46" rx="32" ry="13" fill="#7f8b90"/><rect x="12" y="34" width="64" height="12" fill="#9aa6ab"/><ellipse cx="44" cy="34" rx="32" ry="13" fill="url(#mt)" stroke="#8b979b"/>','4 12 80 52']]};
 const EXTRA={
-tft:['Tela TFT 2,8" ILI9341, 240 × 320','Módulo de 86 × 50 mm com leitor SD. A de 1,8" ST7735 também serve, na versão 12 da caixa.',1,9,()=>[tft(0,0),'-6 -8 368 226']],
 sd:['Cartão SD','Tamanho grande, ou microSD com adaptador. Até 32 GB, em FAT32.',1,5,()=>['<path d="M6 4h34l10 12v46a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z" fill="#1b1c1f"/>'+[0,1,2,3,4,5].map(i=>rect(11+i*6,8,4,12,'#e9c25a')).join('')+tx(28,48,'32 GB',12,'#fff','middle'),'0 0 56 70']],
 pb:['Power bank 5 V / 3 A','Alimenta a câmera e a impressora.',1,15,()=>[rect(4,10,100,50,'#f1f3f3',10,'stroke="#8b979b" stroke-width="2"')+tx(54,41,'5 V / 3 A',16,'#2b3a3f','middle'),'0 0 108 70']],
 prn:['Impressora QR701 TTL, 58 mm','GOOJPRT QR701 TTL ou JP-QR701-TTL, 5 a 9 V. Não compre a RS232.',1,24,()=>[printer(0,0),'-6 -6 352 216']],
 papel:['Papel térmico 57 × 30 mm','O 57 × 35 também serve pela ficha. O 57 × 40 não: o limite é 39 mm.',1,4,()=>['<circle cx="40" cy="36" r="30" fill="#f7f6f1" stroke="#b9b5a6" stroke-width="2"/><circle cx="40" cy="36" r="21" fill="none" stroke="#d9d5c6" stroke-width="2"/><circle cx="40" cy="36" r="10" fill="#5b6066"/><path d="M10 36V66H34" fill="none" stroke="#b9b5a6" stroke-width="2"/>','4 2 72 68']]};
 const have=new Set(store.get('tem',[])),price=store.get('preco',{});
 const eur=n=>{const s=n.toLocaleString(lingua==='en'?'en-US':'pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});return lingua==='en'?'€'+s:s+' €'};
-function prow([k,p]){const[s,v]=p[4]();const q=p[2]>1?p[2]+' × ':'';return `<div class="pt${have.has(k)?' ok':''}" data-k="${k}"><input type="checkbox" id="t-${k}" aria-label="Já tenho: ${p[0].replace('"','&quot;')}" ${have.has(k)?'checked':''}><svg viewBox="${v}" aria-hidden="true">${s}</svg><label for="t-${k}"><b>${q}${p[0]}</b><small>${p[1]}</small></label><span class="eur"><input type="number" id="p-${k}" min="0" step="0.05" inputmode="decimal" aria-label="Preço unitário de ${p[0].replace('"','&quot;')} em euros" value="${price[k]??p[3]}">€</span></div>`}
+function prow([k,p]){const[s,v]=p[4]();const q=p[2]>1?p[2]+' × ':'';return `<div class="pt${have.has(k)?' ok':''}" data-k="${k}"><input type="checkbox" id="t-${k}" aria-label="Já tenho: ${p[0].replace('"','&quot;')}" ${have.has(k)?'checked':''}><svg viewBox="${v}" aria-hidden="true">${s}</svg><label for="t-${k}"><b>${q}${p[0]}</b><small>${p[1]}</small></label>${p[5]?`<a class="cp" href="${p[5][0]}" target="_blank" rel="noopener">${p[5][1]}</a>`:''}<span class="eur"><input type="number" id="p-${k}" min="0" step="0.05" inputmode="decimal" aria-label="Preço unitário de ${p[0].replace('"','&quot;')} em euros" value="${price[k]??p[3]}">€</span></div>`}
 $('plist').innerHTML=Object.entries(PARTS).map(prow).join('')+'<h3 class="full">À parte, não somado no total</h3>'+Object.entries(EXTRA).map(prow).join('');
 document.querySelectorAll('#plist svg .act').forEach(e=>e.removeAttribute('data-net'));document.querySelectorAll('#plist svg [id]').forEach(e=>e.removeAttribute('id'));
 function total(){let a=0,b=0;for(const k in PARTS){const v=(price[k]??PARTS[k][3])*PARTS[k][2];a+=v;if(!have.has(k))b+=v}$('tcam').textContent=eur(a);$('tfal').textContent=eur(b)}

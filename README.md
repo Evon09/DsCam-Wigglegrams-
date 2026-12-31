@@ -36,12 +36,12 @@ These were made by other people, to show the idea. The dsiCam has not taken its 
 
 - **5 OV7670 cameras**, about €2 each
 - **Three modes:** wigglegram, single photo, and overlay, which shows the previous photo on top to line up the next one
-- **1.8" screen** with an SD card slot, a dial and a shutter button
+- **2.8" screen** with an SD card slot, a dial and a shutter button
 - **Two optional modules:** a flash on top and a thermal printer below that docks with a click
 - **3D-printed case** for an Ender 3, with no supports and one color per part
 - **USB-C power** from an external power bank
 
-The camera parts add up to **about €61**, or **€78 with shipping and import fees** to mainland Portugal (December 2026). That does not count the screen, shutter button, capacitors, power bank, filament, the USB-C input and the tripod nut. The printer is about €24 more. Parts, shops, prices and what still needs checking are in the [shopping list](docs/compras-dsicam.xlsx).
+The camera parts add up to **about €61**, or **€78 with shipping and import fees** to mainland Portugal (December 2026). The 2.8" screen is about €10 more, plus shipping from about €8, at [Eckstein](https://eckstein-shop.de/28inch-TFT-Touchscreen-Display-Modul-ILI9341-240x320-mit-SPI-Schnittstelle-EN). The total also leaves out the parts that only the compact board uses, the shutter button, capacitors, power bank, filament, the USB-C input and the tripod nut. The printer is about €24 more. Parts, shops, prices and what still needs checking are in the [shopping list](docs/compras-dsicam.xlsx).
 
 | Complete | Camera only | Inside | Back |
 |---|---|---|---|
@@ -53,13 +53,13 @@ The camera parts add up to **about €61**, or **€78 with shipping and import 
 
 Build the camera with the look you like. There are 26: 13 with a shape of their own, from a whale to a cathedral, and 13 on the classic body. [Spin them in 3D](https://evon09.github.io/DsCam-Wigglegrams-/docs/skins.html?lang=en), pick one and download its zip. It has the Ender 3 plates, one colour per file, and [a guide with the colours, screws and assembly](skins).
 
-The skins use a 2.8" screen, not the 1.8" one. Nobody has printed one yet.
+The skins use the same 2.8" screen. Nobody has printed one yet.
 
 ## The screen
 
 <p align="center"><a href="https://evon09.github.io/DsCam-Wigglegrams-/docs/interface.html?lang=en"><img src="docs/img/screen.gif" width="480" alt="The camera menu, a photo, the resulting GIF, the album and printing. Click to try it"></a></p>
 
-It is 160 × 128 pixels, inspired by the DSi and DS menus, with 28 themes: Garden, Vapor and one for each [skin](skins). You can [use it in your browser](https://evon09.github.io/DsCam-Wigglegrams-/docs/interface.html?lang=en).
+It is drawn at 160 × 128 pixels and stretched to fill the 320 × 240 screen. It is inspired by the DSi and DS menus, with 28 themes: Garden, Vapor and one for each [skin](skins). You can [use it in your browser](https://evon09.github.io/DsCam-Wigglegrams-/docs/interface.html?lang=en).
 
 <details>
 <summary>See every screen</summary>
@@ -102,11 +102,11 @@ Before connecting anything:
 |---|---|
 | See the parts, pins and warnings | [Parts and wiring](docs/parts-and-wiring.md) |
 | Buy the parts | [Shopping list](docs/compras-dsicam.xlsx), an Excel file in Portuguese with shops in Portugal, links and warnings |
-| Build it step by step | [Assembly](docs/assembly.md) |
 | Test each part as you connect it | [Test sketches](codigo) for the Arduino IDE |
 | Print the case | [3d](3d) for ready-made `.3mf` plates, [3d/stl](3d/stl) for single parts |
 | Give the camera another look | [Skins](skins): 26 looks with ready-made plates and a guide |
 | Build the board and camera step by step in 3D | [Circuit and assembly](https://evon09.github.io/DsCam-Wigglegrams-/docs/camera.html?lang=en) |
+| Build case 12, with the 1.8" screen and the larger board | [Assembly](docs/assembly.md) |
 | Browse the older designs | [Gallery](https://evon09.github.io/DsCam-Wigglegrams-/versoes/?lang=en), or the [versoes](versoes) folder |
 
 Folder and file names are in Portuguese: `versoes` means versions, `mesa` means print plate, `codigo` means code.
@@ -135,9 +135,9 @@ Open an [issue](https://github.com/Evon09/DsCam-Wigglegrams-/issues) in English 
 
 ## How the design changed
 
-| 1 to 4. Square box | 5. Zen garden | 6. Cloud | 7. Pebble | 12. Fewer screws (current) |
-|---|---|---|---|---|
-| ![Square box](versoes/4-caixa-com-impressora-ttl/foto.png) | ![Zen garden](versoes/5-jardim-zen/foto.png) | ![Cloud](versoes/6-nuvem/foto.png) | ![Pebble](versoes/7-seixo-com-flash/foto.png) | ![Fewer screws](versoes/12-menos-parafusos/foto.png) |
+| 1 to 4. Square box | 5. Zen garden | 6. Cloud | 7. Pebble | 12. Fewer screws | 13. Bigger screen (current) |
+|---|---|---|---|---|---|
+| ![Square box](versoes/4-caixa-com-impressora-ttl/foto.png) | ![Zen garden](versoes/5-jardim-zen/foto.png) | ![Cloud](versoes/6-nuvem/foto.png) | ![Pebble](versoes/7-seixo-com-flash/foto.png) | ![Fewer screws](versoes/12-menos-parafusos/foto.png) | ![Bigger screen](versoes/13-tela-maior/foto.png) |
 
 Every version is kept in [versoes](versoes), with its own print files and circuit.
 

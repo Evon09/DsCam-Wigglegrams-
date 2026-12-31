@@ -96,7 +96,7 @@ const PARES = [
 ['Prata e azul-claro, com estrelas de quatro pontas e um planeta nas costas.', 'Silver and light blue, with four-pointed stars and a planet on the back.'],
 ['Tinta Fresca', 'Wet Paint'],
 ['Tinta escorrendo das lentes, flash espetado, raio e setas.', 'Paint dripping from the lenses, a spiky flash, a lightning bolt and arrows.'],
-['Tela de 2,8 polegadas no lugar da de 1,8. Precisa comprar a tela nova.', 'A 2.8-inch screen instead of the 1.8-inch one. It means buying a new screen.'],
+['A atual: tela de 2,8 polegadas no lugar da de 1,8, e uma placa bem menor.', 'The current one: a 2.8-inch screen instead of the 1.8-inch one, and a much smaller board.'],
 ['Costas da câmera', 'Camera back'],
 ['Frente da impressora', 'Printer front'],
 ['Costas da impressora', 'Printer back'],
@@ -144,7 +144,7 @@ const PARES = [
 ['Contorno ondulado e costas azuis transparentes.', 'Wavy outline and a see-through blue back.'],
 ['Lisa e arredondada, com flash opcional em cima e encaixes mais orgânicos.', 'Smooth and rounded, with an optional flash on top and more organic joints.'],
 ['O mesmo seixo, com molduras brancas no cartão, no USB-C e no flash, e bocas ovais para os cabos da impressora.', 'The same pebble, with white trims on the card slot, USB-C and flash, and oval openings for the printer cables.'],
-['O botão de foto ganhou um anel branco que acompanha a curva do teto.', 'The shutter button got a white ring that follows the curve of the top.'], ['A atual: de 28 parafusos para 15. Ganchos e pinos seguram o resto.', 'The current one: from 28 screws down to 15. Hooks and pegs hold the rest.'], ['Um anel verde marca a lente do meio, como na abertura da tela.', 'A green ring marks the middle lens, like in the screen’s opening animation.'], ['A impressora prende com um clique, já com os fios, e uma chavinha verde solta.', 'The printer docks with a click, wires included, and a green key releases it.'],
+['O botão de foto ganhou um anel branco que acompanha a curva do teto.', 'The shutter button got a white ring that follows the curve of the top.'], ['De 28 parafusos para 15. Ganchos e pinos seguram o resto.', 'From 28 screws down to 15. Hooks and pegs hold the rest.'], ['Um anel verde marca a lente do meio, como na abertura da tela.', 'A green ring marks the middle lens, like in the screen’s opening animation.'], ['A impressora prende com um clique, já com os fios, e uma chavinha verde solta.', 'The printer docks with a click, wires included, and a green key releases it.'],
 ...['Caixa quadrada|Square box', 'Com as peças reais|Fitted to the real parts', 'Com cabo jumper|Jumper cable', 'Com a impressora TTL|TTL printer', 'Jardim zen|Zen garden', 'Nuvem|Cloud', 'Seixo com flash|Pebble with flash', 'Conectores com moldura|Framed ports', 'Botão com moldura|Framed button', 'Encaixe com clique|Click dock', 'Anel verde|Green ring', 'Menos parafusos|Fewer screws', 'Tela maior|Bigger screen'].map(s => { const [a, b] = s.split('|'); return [a + ': frente e costas', b + ': front and back']; }),
 
 /* camera screen */
@@ -161,8 +161,8 @@ const PARES = [
 ['Flash encaixado', 'Flash attached'], ['Impressora encaixada', 'Printer attached'], ['Os dois são opcionais. Sem a impressora, a tela pede para encaixar. O flash também desliga em Ajustes.', 'Both are optional. Without the printer, the screen asks you to attach it. The flash can also be turned off in Settings.'],
 ['Todas as telas', 'Every screen'], ['Clique em uma para abrir na câmera lá em cima. As fotos são desenhos de exemplo.', 'Click one to open it on the camera above. The photos are sample drawings.'],
 ['Tela em tamanho aproximado', 'Screen at approximate size'], ['Tamanho de verdade', 'Actual size'],
-['A área acesa da tela de 1,8 polegada mede 35 × 28 mm, mais ou menos como aqui ao lado. Por isso as letras são grandes e cada tela mostra poucas coisas.', 'The lit area of the 1.8-inch screen is 35 × 28 mm, roughly as shown here. That is why the letters are big and each screen shows only a few things.'],
-['Tudo foi desenhado ponto a ponto, só com formas simples e as cores que a ST7735 mostra. O programa final do ESP32 ainda precisa ser escrito.', 'Everything was drawn pixel by pixel, using only simple shapes and the colors the ST7735 can show. The final ESP32 firmware still has to be written.'],
+['A área acesa da tela de 2,8 polegadas mede 58 × 43 mm, mais ou menos como aqui ao lado. As letras são grandes para ler de longe, e cada tela mostra poucas coisas.', 'The lit area of the 2.8-inch screen is 58 × 43 mm, roughly as shown here. The letters are big so you can read them from a distance, and each screen shows only a few things.'],
+['Tudo foi desenhado ponto a ponto, só com formas simples e as cores que a tela mostra. O programa final do ESP32 ainda precisa ser escrito.', 'Everything was drawn pixel by pixel, using only simple shapes and the colors the screen can show. The final ESP32 firmware still has to be written.'],
 ['Ligando', 'Starting'], ['As cinco lentes viram cinco anéis.', 'The five lenses become five rings.'], ['O dial passa os ícones. O botão abre.', 'The dial moves through the icons. The button opens.'], ['O dial troca o modo. O botão tira a foto.', 'The dial changes the mode. The button takes the photo.'], ['A foto anterior aparece por cima, para alinhar.', 'The previous photo shows on top, to line things up.'], ['Tirando', 'Shooting'], ['Uma lente por vez, da 1 à 5.', 'One lens at a time, from 1 to 5.'], ['Foto pronta', 'Photo ready'], ['O GIF já toca. Guarde, imprima ou apague.', 'The GIF is already playing. Save, print or delete.'], ['A etiqueta de anéis marca os GIFs.', 'The ring tag marks the GIFs.'], ['Foto aberta', 'Open photo'], ['O botão manda para a impressora.', 'The button sends it to the printer.'], ['Imprimindo', 'Printing'], ['A foto sai em preto e branco, com pontinhos.', 'The photo comes out in dotted black and white.'], ['Sem impressora', 'No printer'], ['Aparece quando o módulo não está preso.', 'Shows up when the module is not attached.'], ['Tema, GIF, grade, cor da foto e flash.', 'Theme, GIF, grid, photo color and flash.'],
 ['ligando', 'starting'], ['câmera', 'camera'], ['tirando a foto', 'taking the photo'], ['foto pronta', 'photo ready'], ['álbum', 'album'], ['foto aberta', 'open photo'], ['encaixe a impressora', 'attach the printer'], ['imprimindo', 'printing'], ['ajustes', 'settings'],
 
@@ -272,7 +272,7 @@ const PARES = [
 ['Borne de parafuso, 2 vias, 5,08 mm', '2-way screw terminal, 5.08 mm'],
 ['Um para a entrada de 5 V e outro para a força da impressora.', 'One for the 5 V input and one for the printer power.'],
 ['Tela TFT 2,8" ILI9341, 240 × 320', '2.8" ILI9341 TFT screen, 240 × 320'],
-['Módulo de 86 × 50 mm com leitor SD. A de 1,8" ST7735 também serve, na versão 12 da caixa.', '86 × 50 mm module with SD reader. The 1.8" ST7735 also works, in version 12 of the case.'],
+['Módulo MSP2807 de 86 × 50 mm, com leitor SD. Confira essa medida: algumas telas de 2,8" têm 81 × 51 mm e não cabem.', 'MSP2807 module, 86 × 50 mm, with SD reader. Check that size: some 2.8" screens are 81 × 51 mm and do not fit.'], ['Comprar na Eckstein', 'Buy at Eckstein'],
 ['Este navegador não conseguiu abrir o 3D. A lista de fios abaixo tem os mesmos passos.', 'This browser could not open the 3D view. The wire list below has the same steps.']
 ];
 /* text with numbers or other text inside; the inner part goes through tr() */

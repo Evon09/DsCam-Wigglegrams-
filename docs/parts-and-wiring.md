@@ -23,10 +23,10 @@ The prices below are early estimates. For newer prices, pack sizes and shop link
 | Button, resistors, 1N5817 diode, 1000 µF and 100 nF capacitors, connectors, jumper cables, perfboard | | 7 |
 | Printer dock: 6-pin headers, male and female, and four 10 × 3 mm magnets | | 2 |
 | Flash, optional: 5 V, 3 W white LED module with 3 pins, 4 magnets of 10 × 3 mm | | 3 |
-| 1.8" ST7735 TFT screen (128 × 160) with SD card reader | already had it | 0 |
-| **Total** | | **40** |
+| 2.8" ILI9341 TFT screen (240 × 320), 86 × 50 mm MSP2807 module with SD card reader: [Eckstein](https://eckstein-shop.de/28inch-TFT-Touchscreen-Display-Modul-ILI9341-240x320-mit-SPI-Schnittstelle-EN) | 1 | 10 |
+| **Total** | | **50** |
 
-Not included: QR701 TTL 58 mm thermal printer (about €24), 57 × 30 mm thermal paper and a 5 V / 3 A power bank. Only the camera price (€2) is real, the others are estimates.
+Not included: QR701 TTL 58 mm thermal printer (about €24), 57 × 30 mm thermal paper and a 5 V / 3 A power bank. Only the camera (€2) and screen prices are real, the others are estimates. Shipping the screen to Portugal starts at about €8. Check the size before buying another one: some 2.8" screens are 81 × 51 mm and do not fit.
 
 ## 3D-printed case
 
@@ -50,8 +50,8 @@ Each part uses a single color, for printers without multicolor. None needs suppo
 
 | Plate | Filament | Parts |
 |---|---|---|
-| 1 | glossy white | camera front, lens panel, printer module and dock trim |
-| 2 | glossy white | flash, dial, clips, connector foot, and trims for the card, button, USB-C and flash |
+| 1 | glossy white | camera front, printer module, USB-C trim, connector foot and clips |
+| 2 | glossy white | flash, dial, lens panel, and trims for the card, button, flash and dock |
 | 3 | transparent aqua | camera back and module cover |
 | 4 | transparent aqua | lens ring, printer bezel and flash cover |
 | 5 | lime green | shutter button, printer latch and middle lens ring |
@@ -62,7 +62,7 @@ If you skip the flash or the printer, print only the parts you want, one by one,
 - If light leaks in sideways in your photos, print the lens ring in white.
 - Printing the front on clean glass makes the white glossier.
 
-The Ender 3 files are in [../3d](../3d). To spin the camera and look inside, open the [3D model](https://evon09.github.io/DsCam-Wigglegrams-/docs/modelo.html?lang=en). The step-by-step build is in [assembly.md](assembly.md), and the model files are in [versoes/12-menos-parafusos/modelo-3d](../versoes/12-menos-parafusos/modelo-3d). Measure your parts before printing.
+The Ender 3 files are in [../3d](../3d). To spin the camera and look inside, open the [3D model](https://evon09.github.io/DsCam-Wigglegrams-/docs/modelo.html?lang=en). The 3D step-by-step build is in [Circuit and assembly](https://evon09.github.io/DsCam-Wigglegrams-/docs/camera.html?lang=en), and the model files are in [versoes/13-tela-maior/modelo-3d](../versoes/13-tela-maior/modelo-3d). Measure your parts before printing.
 
 ## Wiring
 

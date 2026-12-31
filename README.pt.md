@@ -36,12 +36,12 @@ Estes foram feitos por outras pessoas, para mostrar a ideia. A dsiCam ainda não
 
 - **5 câmeras OV7670** de uns 2 € cada
 - **Três modos:** wigglegram, foto normal e sobreposição, que mostra a foto anterior por cima para alinhar a próxima
-- **Tela de 1,8"** com cartão SD, um dial e um botão de foto
+- **Tela de 2,8"** com cartão SD, um dial e um botão de foto
 - **Dois módulos opcionais:** flash em cima e impressora térmica embaixo, que prende com um clique
 - **Caixa impressa em 3D** numa Ender 3, sem suporte e com uma cor por peça
 - **Energia por USB-C**, com power bank por fora
 
-As peças da câmera somam **cerca de 61 €**, ou **78 € com envio e taxas de importação** para Portugal continental (dezembro de 2026). Isso não conta a tela, o botão de foto, os capacitores, o power bank, o filamento, a entrada USB-C e a porca do tripé. A impressora custa mais uns 24 €. As peças, as lojas, os preços e o que falta confirmar estão na [lista de compras](docs/compras-dsicam.xlsx).
+As peças da câmera somam **cerca de 61 €**, ou **78 € com envio e taxas de importação** para Portugal continental (dezembro de 2026). A tela de 2,8" custa mais uns 10 €, e a partir de uns 8 € de envio, na [Eckstein](https://eckstein-shop.de/28inch-TFT-Touchscreen-Display-Modul-ILI9341-240x320-mit-SPI-Schnittstelle-EN). O total também deixa de fora as peças que só a placa compacta usa, o botão de foto, os capacitores, o power bank, o filamento, a entrada USB-C e a porca do tripé. A impressora custa mais uns 24 €. As peças, as lojas, os preços e o que falta confirmar estão na [lista de compras](docs/compras-dsicam.xlsx).
 
 | Completa | Só a câmera | Por dentro | Costas |
 |---|---|---|---|
@@ -53,13 +53,13 @@ As peças da câmera somam **cerca de 61 €**, ou **78 € com envio e taxas de
 
 Monte a câmera com a cara que você quiser. São 26: 13 com formato próprio, de uma baleia a uma catedral, e 13 no corpo clássico. [Gire todas em 3D](https://evon09.github.io/DsCam-Wigglegrams-/docs/skins.html?lang=pt), escolha uma e baixe o zip dela. Vêm as mesas da Ender 3, uma cor por arquivo, e [um guia com as cores, os parafusos e a montagem](skins/README.pt.md).
 
-As skins usam uma tela de 2,8", não a de 1,8". Ninguém imprimiu nenhuma ainda.
+As skins usam a mesma tela de 2,8". Ninguém imprimiu nenhuma ainda.
 
 ## A tela
 
 <p align="center"><a href="https://evon09.github.io/DsCam-Wigglegrams-/docs/interface.html?lang=pt"><img src="docs/img/tela.gif" width="480" alt="Menu da câmera, foto, GIF pronto, álbum e impressão. Clique para testar"></a></p>
 
-São 160 × 128 pontos, com o jeito dos menus do DSi e do DS, em 28 temas: Jardim, Vapor e um para cada [skin](skins/README.pt.md). Dá para [testar no navegador](https://evon09.github.io/DsCam-Wigglegrams-/docs/interface.html?lang=pt).
+São 160 × 128 pontos, ampliados para encher a tela de 320 × 240, com o jeito dos menus do DSi e do DS, em 28 temas: Jardim, Vapor e um para cada [skin](skins/README.pt.md). Dá para [testar no navegador](https://evon09.github.io/DsCam-Wigglegrams-/docs/interface.html?lang=pt).
 
 <details>
 <summary>Ver todas as telas</summary>
@@ -102,11 +102,11 @@ Antes de ligar qualquer coisa:
 |---|---|
 | Ver as peças, os pinos e os cuidados | [Peças e ligações](docs/projeto.md) |
 | Comprar as peças | [Lista de compras](docs/compras-dsicam.xlsx) em Excel, com lojas em Portugal, links e avisos |
-| Montar passo a passo | [Montagem](docs/montagem.md) |
 | Testar cada peça ao ligar | [Códigos de teste](codigo/README.pt.md) para o Arduino IDE |
 | Imprimir a caixa | [3d](3d): mesas prontas em `.3mf` e peças soltas em [3d/stl](3d/stl) |
 | Escolher outra cara para a câmera | [Skins](skins/README.pt.md): 26 visuais com mesas prontas e guia |
 | Montar a placa e a câmera passo a passo, em 3D | [Circuito e montagem](https://evon09.github.io/DsCam-Wigglegrams-/docs/camera.html?lang=pt) |
+| Montar a caixa 12, com a tela de 1,8" e a placa maior | [Montagem](docs/montagem.md) |
 | Ver os desenhos antigos | [Galeria](https://evon09.github.io/DsCam-Wigglegrams-/versoes/?lang=pt), ou a pasta [versoes](versoes) |
 
 O site também funciona sem internet: baixe tudo em **Code > Download ZIP** e dê dois cliques no `index.html`. Só o modo VR precisa do endereço da internet.
@@ -133,9 +133,9 @@ Abra uma [issue](https://github.com/Evon09/DsCam-Wigglegrams-/issues) em portugu
 
 ## Como o desenho mudou
 
-| 1 a 4. Caixa quadrada | 5. Jardim zen | 6. Nuvem | 7. Seixo | 12. Menos parafusos (atual) |
-|---|---|---|---|---|
-| ![Caixa quadrada](versoes/4-caixa-com-impressora-ttl/foto.png) | ![Jardim zen](versoes/5-jardim-zen/foto.png) | ![Nuvem](versoes/6-nuvem/foto.png) | ![Seixo](versoes/7-seixo-com-flash/foto.png) | ![Menos parafusos](versoes/12-menos-parafusos/foto.png) |
+| 1 a 4. Caixa quadrada | 5. Jardim zen | 6. Nuvem | 7. Seixo | 12. Menos parafusos | 13. Tela maior (atual) |
+|---|---|---|---|---|---|
+| ![Caixa quadrada](versoes/4-caixa-com-impressora-ttl/foto.png) | ![Jardim zen](versoes/5-jardim-zen/foto.png) | ![Nuvem](versoes/6-nuvem/foto.png) | ![Seixo](versoes/7-seixo-com-flash/foto.png) | ![Menos parafusos](versoes/12-menos-parafusos/foto.png) | ![Tela maior](versoes/13-tela-maior/foto.png) |
 
 Todas as versões estão guardadas em [versoes](versoes), com os arquivos de impressão e o circuito de cada época.
 

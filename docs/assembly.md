@@ -6,7 +6,7 @@
 > This project has not been built or tested yet. Take it slowly, check every measurement and ask someone who knows electronics to look at the circuit before powering it.
 
 > [!NOTE]
-> This guide is for case 12, with the 18.2 × 6.2 cm board. Case 13, the one with the bigger screen, and the 13 classic-body skins take a much smaller board, 17.5 × 3.8 cm, with everything on connectors: follow the [3D step-by-step](https://evon09.github.io/DsCam-Wigglegrams-/docs/camera.html?lang=en). The pins are the same on both.
+> This guide is for case 12, with the 1.8" screen and the 18.2 × 6.2 cm board. The print files for that case are in [versoes/12-menos-parafusos/3d](../versoes/12-menos-parafusos/3d). The current case, 13, with the 2.8" screen, and the 13 classic-body skins take a much smaller board, 17.5 × 3.8 cm, with everything on connectors: follow the [3D step-by-step](https://evon09.github.io/DsCam-Wigglegrams-/docs/camera.html?lang=en). The pins are the same on both.
 
 To see this board wire by wire, open the [old bench](https://evon09.github.io/DsCam-Wigglegrams-/docs/antigo/bancada.html?lang=en). To see where each part goes, use the [3D model](https://evon09.github.io/DsCam-Wigglegrams-/docs/modelo.html?lang=en).
 
@@ -19,7 +19,7 @@ Prices are in [parts-and-wiring.md](parts-and-wiring.md#parts).
 | 1 | ESP32-S3 N16R8 board, 44 pins | 63 × 28 mm |
 | 6 | OV7670 module **without FIFO**, 18 pins | 5 and one spare, all from the same seller |
 | 1 | MCP23017 DIP-28 and a narrow 28-pin socket | |
-| 1 | 1.8" ST7735 TFT screen, 128 × 160, with SD reader | 58 × 34 mm |
+| 1 | 1.8" ST7735 TFT screen, 128 × 160, with SD reader | 58 × 34 mm, case 12 only. Case 13 and the skins use the 2.8" ILI9341, 86 × 50 mm |
 | 1 | SD card, or microSD with adapter | |
 | 1 | KY-040 encoder, 6 mm D shaft | |
 | 1 | 12 × 12 × 7 mm tactile switch, 4 pins | shutter button |
