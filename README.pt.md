@@ -7,7 +7,7 @@
 <p align="center">
   <a href="https://evon09.github.io/DsCam-Wigglegrams-/?lang=pt"><b>Site</b></a> ·
   <a href="https://evon09.github.io/DsCam-Wigglegrams-/docs/modelo.html?lang=pt"><b>Modelo 3D e VR</b></a> ·
-  <a href="https://evon09.github.io/DsCam-Wigglegrams-/docs/camera.html?lang=pt"><b>Circuito interativo</b></a> ·
+  <a href="https://evon09.github.io/DsCam-Wigglegrams-/docs/camera.html?lang=pt"><b>Montagem em 3D</b></a> ·
   <a href="https://evon09.github.io/DsCam-Wigglegrams-/docs/skins.html?lang=pt"><b>Escolher a skin</b></a> ·
   <a href="https://evon09.github.io/DsCam-Wigglegrams-/docs/interface.html?lang=pt"><b>Testar a tela</b></a>
 </p>
@@ -106,7 +106,7 @@ Antes de ligar qualquer coisa:
 | Testar cada peça ao ligar | [Códigos de teste](codigo/README.pt.md) para o Arduino IDE |
 | Imprimir a caixa | [3d](3d): mesas prontas em `.3mf` e peças soltas em [3d/stl](3d/stl) |
 | Escolher outra cara para a câmera | [Skins](skins/README.pt.md): 26 visuais com mesas prontas e guia |
-| Clicar em cada fio | [Circuito interativo](https://evon09.github.io/DsCam-Wigglegrams-/docs/camera.html?lang=pt) |
+| Montar a placa e a câmera passo a passo, em 3D | [Circuito e montagem](https://evon09.github.io/DsCam-Wigglegrams-/docs/camera.html?lang=pt) |
 | Ver os desenhos antigos | [Galeria](https://evon09.github.io/DsCam-Wigglegrams-/versoes/?lang=pt), ou a pasta [versoes](versoes) |
 
 O site também funciona sem internet: baixe tudo em **Code > Download ZIP** e dê dois cliques no `index.html`. Só o modo VR precisa do endereço da internet.

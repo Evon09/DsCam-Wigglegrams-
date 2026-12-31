@@ -1,0 +1,40 @@
+partdown 3
+part "Conectores da placa" {
+  color "#1b1b1d"
+  bought
+  // rough: massa estimada
+  mass 12 g
+  designation "Barra macho 90 graus 1x40 cortada (2, 5, 3, 4, 8 e 2), dois bornes KF301-2P e rede A09-472J"
+  // Barras macho deitadas, na borda de cima
+  sketch bar_plan on xz(-26.2 mm) {
+    b0 = rect(4.98 mm, 2.4 mm, center: [-52.07 mm, 44.80 mm])
+    b1 = rect(12.60 mm, 2.4 mm, center: [-78.74 mm, 44.80 mm])
+    b2 = rect(7.52 mm, 2.4 mm, center: [12.70 mm, 44.80 mm])
+    b3 = rect(10.06 mm, 2.4 mm, center: [24.13 mm, 44.80 mm])
+    b4 = rect(20.22 mm, 2.4 mm, center: [41.91 mm, 44.80 mm])
+    dados = rect(2.4 mm, 5 mm, center: [-24.46 mm, 11.45 mm])
+  }
+  bars = extrude(bar_plan, 2.5 mm, down: true)
+  // Pinos dos cabos
+  sketch pin_plan on xz(-27.2 mm) {
+    p0 = repeat(rect(0.64 mm, 7 mm), at: row(from: [-53.34 mm, 49.20 mm], to: [-50.8 mm, 49.20 mm], count: 2))
+    p1 = repeat(rect(0.64 mm, 7 mm), at: row(from: [-83.82 mm, 49.20 mm], to: [-73.66 mm, 49.20 mm], count: 5))
+    p2 = repeat(rect(0.64 mm, 7 mm), at: row(from: [10.16 mm, 49.20 mm], to: [15.24 mm, 49.20 mm], count: 3))
+    p3 = repeat(rect(0.64 mm, 7 mm), at: row(from: [20.32 mm, 49.20 mm], to: [27.94 mm, 49.20 mm], count: 4))
+    p4 = repeat(rect(0.64 mm, 7 mm), at: row(from: [33.02 mm, 49.20 mm], to: [50.8 mm, 49.20 mm], count: 8))
+    pd = repeat(rect(7 mm, 0.64 mm), at: row(from: [-28.86 mm, 10.18 mm], to: [-28.86 mm, 12.72 mm], count: 2))
+  }
+  needles = extrude(pin_plan, 0.64 mm, down: true)
+  // Dois bornes de parafuso
+  sketch block_plan on xz(-26.2 mm) { blocks = rect(20.3 mm, 7.4 mm, center: [20.32 mm, 15.26 mm]) }
+  blocks = extrude(block_plan, 10 mm, down: true)
+  sketch screw_plan on xz(-36.2 mm) { heads = repeat(circle(d: 3.4 mm), at: row(from: [12.7 mm, 15.66 mm], to: [27.94 mm, 15.66 mm], count: 4)) }
+  heads = extrude(screw_plan, 0.2 mm, down: true)
+  // Rede de resistores
+  sketch net_plan on xz(-26.2 mm) { net = rect(22.6 mm, 2.4 mm, center: [25.4 mm, 20.34 mm]) }
+  net = extrude(net_plan, 5.6 mm, down: true)
+  color needles "#e3b04b"
+  color blocks "#2f9a57"
+  color heads "#c9ced3"
+  frame here = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

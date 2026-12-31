@@ -34,6 +34,8 @@
 <text xml:space="preserve" x="302" y="333" font-size="12" fill="#1f4e8c" text-anchor="end" font-weight="400" font-family="Consolas,monospace">D7</text>
 <text xml:space="preserve" x="508" y="333" font-size="12" fill="#1a1a1a" text-anchor="start" font-weight="400" font-family="Consolas,monospace">GPIO18</text>
 <polyline points="310,356 500,356" fill="none" stroke="#1f4e8c" stroke-width="1.8"/>
+<rect x="388" y="350" width="34" height="12" fill="#fff" stroke="#1f4e8c" stroke-width="1.8"/>
+<text xml:space="preserve" x="405" y="346" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="400">47 Ω</text>
 <text xml:space="preserve" x="302" y="360" font-size="12" fill="#1f4e8c" text-anchor="end" font-weight="400" font-family="Consolas,monospace">XCLK</text>
 <text xml:space="preserve" x="508" y="360" font-size="12" fill="#1a1a1a" text-anchor="start" font-weight="400" font-family="Consolas,monospace">GPIO1</text>
 <polyline points="310,383 500,383" fill="none" stroke="#1f4e8c" stroke-width="1.8"/>
@@ -57,6 +59,8 @@
 <circle cx="440" cy="464" r="3.6" fill="#1f4e8c"/>
 <text xml:space="preserve" x="405" y="516" font-size="11" fill="#666" text-anchor="middle" font-weight="400">4k7 para 3V3</text>
 <text xml:space="preserve" x="405" y="531" font-size="11" fill="#666" text-anchor="middle" font-weight="400">em SDA e SCL</text>
+<text xml:space="preserve" x="405" y="554" font-size="11" fill="#666" text-anchor="middle" font-weight="400">100 µF de 3V3 para GND,</text>
+<text xml:space="preserve" x="405" y="569" font-size="11" fill="#666" text-anchor="middle" font-weight="400">perto da CAM 1</text>
 <rect x="90" y="604" width="300" height="252" rx="4" fill="#f7f7f5" stroke="#1a1a1a" stroke-width="1.8"/>
 <text xml:space="preserve" x="240" y="624" font-size="14" fill="#1a1a1a" text-anchor="middle" font-weight="700">U1 MCP23017 (DIP-28)</text>
 <text xml:space="preserve" x="102" y="650" font-size="12" fill="#1f4e8c" text-anchor="start" font-weight="400" font-family="Consolas,monospace">13 SDA</text>
@@ -89,13 +93,13 @@
 <polyline points="471,798 477,798" fill="none" stroke="#1a1a1a" stroke-width="2"/>
 <text xml:space="preserve" x="445" y="750" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="700">FOTO</text>
 <rect x="900" y="70" width="250" height="254" rx="4" fill="#f7f7f5" stroke="#1a1a1a" stroke-width="1.8"/>
-<text xml:space="preserve" x="1025" y="94" font-size="14" fill="#1a1a1a" text-anchor="middle" font-weight="700">Sua tela TFT 1,8 pol + cartão</text>
+<text xml:space="preserve" x="1025" y="94" font-size="14" fill="#1a1a1a" text-anchor="middle" font-weight="700">Tela TFT + cartão</text>
 <text xml:space="preserve" x="722" y="126" font-size="12" fill="#1a1a1a" text-anchor="end" font-weight="400" font-family="Consolas,monospace">GPIO12</text>
 <polyline points="730,122 900,122" fill="none" stroke="#1f4e8c" stroke-width="1.8"/>
 <text xml:space="preserve" x="908" y="126" font-size="12" fill="#1f4e8c" text-anchor="start" font-weight="400" font-family="Consolas,monospace">SCK e SD_SCK</text>
 <text xml:space="preserve" x="722" y="153" font-size="12" fill="#1a1a1a" text-anchor="end" font-weight="400" font-family="Consolas,monospace">GPIO11</text>
 <polyline points="730,149 900,149" fill="none" stroke="#1f4e8c" stroke-width="1.8"/>
-<text xml:space="preserve" x="908" y="153" font-size="12" fill="#1f4e8c" text-anchor="start" font-weight="400" font-family="Consolas,monospace">SDA e SD_MOSI</text>
+<text xml:space="preserve" x="908" y="153" font-size="12" fill="#1f4e8c" text-anchor="start" font-weight="400" font-family="Consolas,monospace">SDI (ou SDA) e SD_MOSI</text>
 <text xml:space="preserve" x="722" y="180" font-size="12" fill="#1a1a1a" text-anchor="end" font-weight="400" font-family="Consolas,monospace">GPIO13</text>
 <polyline points="730,176 900,176" fill="none" stroke="#1f4e8c" stroke-width="1.8"/>
 <text xml:space="preserve" x="908" y="180" font-size="12" fill="#1f4e8c" text-anchor="start" font-weight="400" font-family="Consolas,monospace">SD_MISO</text>
@@ -104,9 +108,10 @@
 <text xml:space="preserve" x="908" y="207" font-size="12" fill="#1f4e8c" text-anchor="start" font-weight="400" font-family="Consolas,monospace">CS</text>
 <text xml:space="preserve" x="722" y="234" font-size="12" fill="#1a1a1a" text-anchor="end" font-weight="400" font-family="Consolas,monospace">GPIO14</text>
 <polyline points="730,230 900,230" fill="none" stroke="#1f4e8c" stroke-width="1.8"/>
-<text xml:space="preserve" x="908" y="234" font-size="12" fill="#1f4e8c" text-anchor="start" font-weight="400" font-family="Consolas,monospace">A0 (é o DC)</text>
+<text xml:space="preserve" x="908" y="234" font-size="12" fill="#1f4e8c" text-anchor="start" font-weight="400" font-family="Consolas,monospace">DC (ou A0)</text>
 <text xml:space="preserve" x="722" y="261" font-size="12" fill="#1a1a1a" text-anchor="end" font-weight="400" font-family="Consolas,monospace">GPIO9</text>
 <polyline points="730,257 900,257" fill="none" stroke="#1f4e8c" stroke-width="1.8"/>
+<text xml:space="preserve" x="815" y="272" font-size="11" fill="#666" text-anchor="middle" font-weight="400">4k7 para 3V3</text>
 <text xml:space="preserve" x="908" y="261" font-size="12" fill="#1f4e8c" text-anchor="start" font-weight="400" font-family="Consolas,monospace">SD_CS</text>
 <polyline points="860,284 900,284" fill="none" stroke="#1f4e8c" stroke-width="1.8"/>
 <text xml:space="preserve" x="854" y="288" font-size="12" fill="#1f4e8c" text-anchor="end" font-weight="400">U1 pino 1</text>

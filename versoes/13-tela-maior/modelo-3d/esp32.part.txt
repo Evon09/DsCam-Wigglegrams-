@@ -10,8 +10,8 @@ part "ESP32-S3 N16R8" {
   param length = 63 mm in 57..70 mm "Comprimento da placa"
   param across = 28 mm in 25.5..28.5 mm "Largura da placa"
   let y0 = 37.2 mm
-  // why: meio furo para o lado e uma fileira abaixo, para não dividir furos com as câmeras
-  let z0 = front.lens_z - cam.pins_below - 1.27 mm - 2.54 mm + 12.7 mm
+  // why: uma fileira de pinos em cima e outra embaixo dos pinos das câmeras, para a placa ficar baixa
+  let z0 = front.lens_z - cam.pins_below - 6.35 mm
   // why: foi para o lado do dial, para a tela grande caber sem engrossar a câmera
   let x0 = -21.59 mm
   // Placa deitada atrás da placa perfurada

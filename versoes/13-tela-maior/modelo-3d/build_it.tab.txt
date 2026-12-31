@@ -2,7 +2,7 @@
  "title": "Build it",
  "about": "Imprimir, comprar, soldar e montar tudo",
  "show": "build",
- "format": "4.161",
+ "format": "4.163",
  "buy": [
   {
    "name": "{material} 1,75 mm, branco brilhante",
@@ -92,10 +92,18 @@
   },
   {
    "name": "Resistor 4,7 kΩ, 1/4 W",
-   "count": 7
+   "count": 1
   },
   {
    "name": "Resistor 1 kΩ, 1/4 W",
+   "count": 1
+  },
+  {
+   "name": "Resistor 47 Ω, 1/4 W",
+   "count": 1
+  },
+  {
+   "name": "Capacitor eletrolítico 100 µF, 10 V",
    "count": 1
   },
   {
@@ -108,16 +116,16 @@
   },
   {
    "name": "Fio flexível fino, AWG 28 a 30, várias cores",
-   "note": "Cerca de 10 m"
+   "note": "Cerca de 6 m"
   },
   {
    "name": "Fio AWG 22, vermelho e preto",
    "note": "0,7 m de cada, para os 5 V e a força da impressora"
   },
   {
-   "name": "Cabo jumper macho-fêmea, 20 cm",
-   "note": "8 para a tela e 3 para o conector do flash (J3). Uma tira de 40 dá e sobra.",
-   "count": 11
+   "name": "Cabo jumper fêmea-fêmea, 20 cm",
+   "note": "Tela 8, cartão 4, encoder 5, flash 3, botão 2 e impressora 2. Uma tira de 40 dá.",
+   "count": 24
   },
   {
    "name": "Rolo de papel térmico de 57 × 30 mm",
@@ -209,7 +217,7 @@
  "steps": [
   {
    "title": "Solde as duas barras do ESP32",
-   "note": "Elas ficam no verso da placa.\nA de baixo vai na primeira linha livre abaixo dos pinos das câmeras.\nA de cima fica 10 furos acima dela.\nDeixe o ESP32 encaixado nelas enquanto solda, para ficarem retas.",
+   "note": "Duas barras 1 × 22 nas linhas O e E, colunas 16 a 37, no verso da placa.\nDeixe o ESP32 encaixado nelas enquanto solda, para ficarem retas.",
    "moves": [
     {
      "add": "soquetes_esp",
@@ -233,7 +241,7 @@
   },
   {
    "title": "Solde as cinco barras das câmeras",
-   "note": "Elas ficam na frente da placa, a CAM 3 no centro.\nConte 14 furos do centro de uma ao centro da outra.\nSolde um pino, confira se está reta, depois solde o resto.",
+   "note": "Elas ficam na frente da placa, nas linhas L e M, a CAM 3 no centro.\nConte 14 furos do centro de uma ao centro da outra.\nSolde um pino, confira se está reta, depois solde o resto.",
    "moves": [
     {
      "add": [
@@ -261,7 +269,7 @@
   },
   {
    "title": "Solde o resto no verso",
-   "note": "Soquete do MCP23017, ainda sem o chip.\nCapacitor deitado: a faixa clara é o GND.\nDeixe livres as duas fileiras de furos de baixo, no meio da placa: o encaixe da impressora passa ali.",
+   "note": "Soquete do MCP23017 nas linhas J e G, ainda sem o chip.\nRede de resistores, barras macho deitadas e bornes.\nCapacitor deitado: a faixa clara é o GND.\nResistores, diodo e capacitores pequenos: furos no site, em Circuito.",
    "moves": [
     {
      "add": "mcp23017",
@@ -273,66 +281,219 @@
      "add": "capacitor",
      "on": "placa",
      "from": "+y"
+    },
+    {
+     "add": "conectores",
+     "on": "placa",
+     "from": "+y"
     }
    ],
    "solder": {
     "parts": [
      "mcp23017",
-     "capacitor"
+     "capacitor",
+     "conectores"
     ],
     "on": "placa"
    }
   },
   {
    "title": "Ligue 3V3 e GND",
-   "note": "ESP 3V3: pinos 1 e 17 das cinco câmeras, 9 e 18 do MCP.\nESP GND: pino 2 das câmeras, 10, 15, 16 e 17 do MCP.\n100 nF entre os pinos 9 e 10 do MCP.\nSiga os nomes escritos na sua câmera. Vista pelo verso, a ordem espelha.",
+   "note": "Todos os fios ficam do lado das câmeras.\nESP 3V3: pinos 1 e 17 das cinco câmeras, 9 e 18 do MCP.\nESP GND: pino 2 das câmeras, 10, 15, 16 e 17 do MCP.\nOs furos de cada ponta estão no site, em Circuito.",
    "wires": [
     {
      "color": [
       "#ff6a3d",
       "#ff6a3d",
-      "black"
+      "#ff6a3d"
      ],
      "d": "0.7 mm",
      "ends": "solder",
      "from": [
       [
        "placa",
-       "-81.28 mm",
-       "26.4 mm",
-       "38.10 mm"
+       "45.72 mm",
+       "24.40 mm",
+       "40.66 mm"
+      ],
+      [
+       "placa",
+       "40.64 mm",
+       "24.40 mm",
+       "22.88 mm"
+      ],
+      [
+       "placa",
+       "25.40 mm",
+       "24.40 mm",
+       "40.66 mm"
+      ]
+     ],
+     "to": [
+      [
+       "placa",
+       "50.80 mm",
+       "24.40 mm",
+       "43.20 mm"
+      ],
+      [
+       "placa",
+       "35.56 mm",
+       "24.40 mm",
+       "20.34 mm"
+      ],
+      [
+       "placa",
+       "33.02 mm",
+       "24.40 mm",
+       "43.20 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "#ff6a3d",
+      "#ff6a3d",
+      "#ff6a3d"
+     ],
+     "d": "0.7 mm",
+     "ends": "solder",
+     "from": [
+      [
+       "placa",
+       "35.56 mm",
+       "24.40 mm",
+       "30.50 mm"
+      ],
+      [
+       "placa",
+       "60.96 mm",
+       "24.40 mm",
+       "40.66 mm"
+      ],
+      [
+       "placa",
+       "45.72 mm",
+       "24.40 mm",
+       "40.66 mm"
+      ]
+     ],
+     "to": [
+      [
+       "placa",
+       "40.64 mm",
+       "24.40 mm",
+       "22.88 mm"
+      ],
+      [
+       "placa",
+       "50.80 mm",
+       "24.40 mm",
+       "43.20 mm"
+      ],
+      [
+       "placa",
+       "50.80 mm",
+       "24.40 mm",
+       "30.50 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "#ff6a3d",
+      "#ff6a3d",
+      "#ff6a3d"
+     ],
+     "d": "0.7 mm",
+     "ends": "solder",
+     "from": [
+      [
+       "placa",
+       "40.64 mm",
+       "24.40 mm",
+       "22.88 mm"
+      ],
+      [
+       "placa",
+       "45.72 mm",
+       "24.40 mm",
+       "40.66 mm"
       ],
       [
        "placa",
        "-60.96 mm",
-       "26.4 mm",
-       "38.10 mm"
+       "24.40 mm",
+       "40.66 mm"
+      ]
+     ],
+     "to": [
+      [
+       "placa",
+       "50.80 mm",
+       "24.40 mm",
+       "30.50 mm"
+      ],
+      [
+       "placa",
+       "33.02 mm",
+       "24.40 mm",
+       "43.20 mm"
+      ],
+      [
+       "placa",
+       "-48.26 mm",
+       "24.40 mm",
+       "43.20 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "#ff6a3d",
+      "#ff6a3d",
+      "#ff6a3d"
+     ],
+     "d": "0.7 mm",
+     "ends": "solder",
+     "from": [
+      [
+       "placa",
+       "-25.40 mm",
+       "24.40 mm",
+       "40.66 mm"
+      ],
+      [
+       "placa",
+       "10.16 mm",
+       "24.40 mm",
+       "40.66 mm"
       ],
       [
        "placa",
        "-81.28 mm",
-       "26.4 mm",
-       "35.60 mm"
+       "24.40 mm",
+       "40.66 mm"
       ]
      ],
      "to": [
       [
        "placa",
-       "-45.72 mm",
-       "26.4 mm",
-       "38.10 mm"
+       "-10.16 mm",
+       "24.40 mm",
+       "40.66 mm"
       ],
       [
        "placa",
-       "-25.40 mm",
-       "26.4 mm",
-       "38.10 mm"
+       "25.40 mm",
+       "24.40 mm",
+       "40.66 mm"
       ],
       [
        "placa",
-       "-45.72 mm",
-       "26.4 mm",
-       "35.60 mm"
+       "-60.96 mm",
+       "24.40 mm",
+       "40.66 mm"
       ]
      ]
     },
@@ -340,7 +501,7 @@
      "color": [
       "#ff6a3d",
       "#ff6a3d",
-      "black"
+      "#ff6a3d"
      ],
      "d": "0.7 mm",
      "ends": "solder",
@@ -348,161 +509,664 @@
       [
        "placa",
        "-45.72 mm",
-       "26.4 mm",
-       "38.10 mm"
-      ],
-      [
-       "placa",
-       "-25.40 mm",
-       "26.4 mm",
-       "38.10 mm"
-      ],
-      [
-       "placa",
-       "-45.72 mm",
-       "26.4 mm",
-       "35.60 mm"
-      ]
-     ],
-     "to": [
-      [
-       "placa",
-       "-10.16 mm",
-       "26.4 mm",
-       "38.10 mm"
-      ],
-      [
-       "placa",
-       "10.16 mm",
-       "26.4 mm",
-       "38.10 mm"
+       "24.40 mm",
+       "40.66 mm"
       ],
       [
        "placa",
        "-10.16 mm",
-       "26.4 mm",
-       "35.60 mm"
-      ]
-     ]
-    },
-    {
-     "color": [
-      "#ff6a3d",
-      "#ff6a3d",
-      "black"
-     ],
-     "d": "0.7 mm",
-     "ends": "solder",
-     "from": [
-      [
-       "placa",
-       "-10.16 mm",
-       "26.4 mm",
-       "38.10 mm"
+       "24.40 mm",
+       "40.66 mm"
       ],
-      [
-       "placa",
-       "10.16 mm",
-       "26.4 mm",
-       "38.10 mm"
-      ],
-      [
-       "placa",
-       "-10.16 mm",
-       "26.4 mm",
-       "35.60 mm"
-      ]
-     ],
-     "to": [
-      [
-       "placa",
-       "25.40 mm",
-       "26.4 mm",
-       "38.10 mm"
-      ],
-      [
-       "placa",
-       "45.72 mm",
-       "26.4 mm",
-       "38.10 mm"
-      ],
-      [
-       "placa",
-       "25.40 mm",
-       "26.4 mm",
-       "35.60 mm"
-      ]
-     ]
-    },
-    {
-     "color": [
-      "#ff6a3d",
-      "#ff6a3d",
-      "black"
-     ],
-     "d": "0.7 mm",
-     "ends": "solder",
-     "from": [
-      [
-       "placa",
-       "25.40 mm",
-       "26.4 mm",
-       "38.10 mm"
-      ],
-      [
-       "placa",
-       "45.72 mm",
-       "26.4 mm",
-       "38.10 mm"
-      ],
-      [
-       "placa",
-       "25.40 mm",
-       "26.4 mm",
-       "35.60 mm"
-      ]
-     ],
-     "to": [
       [
        "placa",
        "60.96 mm",
-       "26.4 mm",
-       "38.10 mm"
+       "24.40 mm",
+       "40.66 mm"
+      ]
+     ],
+     "to": [
+      [
+       "placa",
+       "-25.40 mm",
+       "24.40 mm",
+       "40.66 mm"
+      ],
+      [
+       "placa",
+       "10.16 mm",
+       "24.40 mm",
+       "40.66 mm"
       ],
       [
        "placa",
        "81.28 mm",
-       "26.4 mm",
-       "38.10 mm"
+       "24.40 mm",
+       "40.66 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "#ff6a3d",
+      "black",
+      "black"
+     ],
+     "d": "0.7 mm",
+     "ends": "solder",
+     "from": [
+      [
+       "placa",
+       "-81.28 mm",
+       "24.40 mm",
+       "40.66 mm"
+      ],
+      [
+       "placa",
+       "48.26 mm",
+       "24.40 mm",
+       "22.88 mm"
+      ],
+      [
+       "placa",
+       "25.40 mm",
+       "24.40 mm",
+       "33.04 mm"
+      ]
+     ],
+     "to": [
+      [
+       "placa",
+       "-78.74 mm",
+       "24.40 mm",
+       "20.34 mm"
+      ],
+      [
+       "placa",
+       "50.80 mm",
+       "24.40 mm",
+       "25.42 mm"
+      ],
+      [
+       "placa",
+       "22.86 mm",
+       "24.40 mm",
+       "38.12 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "black",
+      "black",
+      "black"
+     ],
+     "d": "0.7 mm",
+     "ends": "solder",
+     "from": [
+      [
+       "placa",
+       "38.10 mm",
+       "24.40 mm",
+       "30.50 mm"
+      ],
+      [
+       "placa",
+       "22.86 mm",
+       "24.40 mm",
+       "38.12 mm"
+      ],
+      [
+       "placa",
+       "5.08 mm",
+       "24.40 mm",
+       "43.20 mm"
+      ]
+     ],
+     "to": [
+      [
+       "placa",
+       "43.18 mm",
+       "24.40 mm",
+       "22.88 mm"
+      ],
+      [
+       "placa",
+       "15.24 mm",
+       "24.40 mm",
+       "43.20 mm"
+      ],
+      [
+       "placa",
+       "15.24 mm",
+       "24.40 mm",
+       "43.20 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "black",
+      "black",
+      "black"
+     ],
+     "d": "0.7 mm",
+     "ends": "solder",
+     "from": [
+      [
+       "placa",
+       "-81.28 mm",
+       "24.40 mm",
+       "33.04 mm"
+      ],
+      [
+       "placa",
+       "-45.72 mm",
+       "24.40 mm",
+       "33.04 mm"
       ],
       [
        "placa",
        "60.96 mm",
-       "26.4 mm",
-       "35.60 mm"
+       "24.40 mm",
+       "33.04 mm"
+      ]
+     ],
+     "to": [
+      [
+       "placa",
+       "-83.82 mm",
+       "24.40 mm",
+       "43.20 mm"
+      ],
+      [
+       "placa",
+       "-50.80 mm",
+       "24.40 mm",
+       "43.20 mm"
+      ],
+      [
+       "placa",
+       "50.80 mm",
+       "24.40 mm",
+       "25.42 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "black",
+      "black",
+      "black"
+     ],
+     "d": "0.7 mm",
+     "ends": "solder",
+     "from": [
+      [
+       "placa",
+       "5.08 mm",
+       "24.40 mm",
+       "17.80 mm"
+      ],
+      [
+       "placa",
+       "25.40 mm",
+       "24.40 mm",
+       "33.04 mm"
+      ],
+      [
+       "placa",
+       "38.10 mm",
+       "24.40 mm",
+       "30.50 mm"
+      ]
+     ],
+     "to": [
+      [
+       "placa",
+       "17.78 mm",
+       "24.40 mm",
+       "15.26 mm"
+      ],
+      [
+       "placa",
+       "38.10 mm",
+       "24.40 mm",
+       "30.50 mm"
+      ],
+      [
+       "placa",
+       "35.56 mm",
+       "24.40 mm",
+       "43.20 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "black",
+      "black",
+      "black"
+     ],
+     "d": "0.7 mm",
+     "ends": "solder",
+     "from": [
+      [
+       "placa",
+       "-45.72 mm",
+       "24.40 mm",
+       "33.04 mm"
+      ],
+      [
+       "placa",
+       "-81.28 mm",
+       "24.40 mm",
+       "33.04 mm"
+      ],
+      [
+       "placa",
+       "-10.16 mm",
+       "24.40 mm",
+       "33.04 mm"
+      ]
+     ],
+     "to": [
+      [
+       "placa",
+       "-48.26 mm",
+       "24.40 mm",
+       "17.80 mm"
+      ],
+      [
+       "placa",
+       "-78.74 mm",
+       "24.40 mm",
+       "17.80 mm"
+      ],
+      [
+       "placa",
+       "5.08 mm",
+       "24.40 mm",
+       "43.20 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "black"
+     ],
+     "d": "0.7 mm",
+     "ends": "solder",
+     "from": [
+      [
+       "placa",
+       "-48.26 mm",
+       "24.40 mm",
+       "17.80 mm"
+      ]
+     ],
+     "to": [
+      [
+       "placa",
+       "-78.74 mm",
+       "24.40 mm",
+       "17.80 mm"
       ]
      ]
     }
    ]
   },
   {
-   "title": "Ligue os 12 fios de imagem",
-   "note": "D0 a D3: GPIO 4, 5, 6, 7 nos pinos 16, 15, 14, 13.\nD4 a D7: GPIO 15, 16, 17, 18 nos pinos 12, 11, 10, 9.\nXCLK: GPIO 1 no 8. PCLK: GPIO 2 no 7.\nVSYNC: GPIO 42 no 5. HREF: GPIO 41 no 6.\nCada fio passa pelas cinco câmeras.",
+   "title": "Ligue os fios de imagem",
+   "note": "Cada fio passa pelas cinco câmeras. O desenho mostra só o trecho que chega nelas.\nD0 a D3: GPIO 4 a 7. D4 a D7: GPIO 15 a 18.\nXCLK: GPIO 1, pelo resistor de 47 Ω. PCLK: 2. VSYNC: 42. HREF: 41.\nOs furos de cada ponta estão no site, em Circuito.",
    "wires": [
     {
      "color": [
-      "#8d5a35",
-      "#e23b3b",
-      "#f28a1c",
-      "#f5d327",
-      "#3fae4f",
-      "#3b7de0",
-      "#9b59d0",
-      "#a9b0b5",
-      "#ffffff",
-      "#19c3c9",
       "#ff8ac2",
+      "#b7e04a",
       "#b7e04a"
+     ],
+     "d": "0.7 mm",
+     "ends": "solder",
+     "from": [
+      [
+       "placa",
+       "-40.64 mm",
+       "24.40 mm",
+       "40.66 mm"
+      ],
+      [
+       "placa",
+       "-40.64 mm",
+       "24.40 mm",
+       "33.04 mm"
+      ],
+      [
+       "placa",
+       "-5.08 mm",
+       "24.40 mm",
+       "33.04 mm"
+      ]
+     ],
+     "to": [
+      [
+       "placa",
+       "-35.56 mm",
+       "24.40 mm",
+       "17.80 mm"
+      ],
+      [
+       "placa",
+       "-33.02 mm",
+       "24.40 mm",
+       "17.80 mm"
+      ],
+      [
+       "placa",
+       "-33.02 mm",
+       "24.40 mm",
+       "17.80 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "#19c3c9",
+      "#f4f4f0",
+      "#f4f4f0"
+     ],
+     "d": "0.7 mm",
+     "ends": "solder",
+     "from": [
+      [
+       "placa",
+       "-38.10 mm",
+       "24.40 mm",
+       "40.66 mm"
+      ],
+      [
+       "placa",
+       "-38.10 mm",
+       "24.40 mm",
+       "33.04 mm"
+      ],
+      [
+       "placa",
+       "-2.54 mm",
+       "24.40 mm",
+       "33.04 mm"
+      ]
+     ],
+     "to": [
+      [
+       "placa",
+       "-38.10 mm",
+       "24.40 mm",
+       "17.80 mm"
+      ],
+      [
+       "placa",
+       "-35.56 mm",
+       "24.40 mm",
+       "22.88 mm"
+      ],
+      [
+       "placa",
+       "-35.56 mm",
+       "24.40 mm",
+       "22.88 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "#a9b0b5",
+      "#a9b0b5",
+      "#9b59d0"
+     ],
+     "d": "0.7 mm",
+     "ends": "solder",
+     "from": [
+      [
+       "placa",
+       "-35.56 mm",
+       "24.40 mm",
+       "40.66 mm"
+      ],
+      [
+       "placa",
+       "0.00 mm",
+       "24.40 mm",
+       "40.66 mm"
+      ],
+      [
+       "placa",
+       "-35.56 mm",
+       "24.40 mm",
+       "33.04 mm"
+      ]
+     ],
+     "to": [
+      [
+       "placa",
+       "-22.86 mm",
+       "24.40 mm",
+       "43.20 mm"
+      ],
+      [
+       "placa",
+       "-22.86 mm",
+       "24.40 mm",
+       "43.20 mm"
+      ],
+      [
+       "placa",
+       "-25.40 mm",
+       "24.40 mm",
+       "43.20 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "#9b59d0",
+      "#3b7de0",
+      "#3b7de0"
+     ],
+     "d": "0.7 mm",
+     "ends": "solder",
+     "from": [
+      [
+       "placa",
+       "0.00 mm",
+       "24.40 mm",
+       "33.04 mm"
+      ],
+      [
+       "placa",
+       "-33.02 mm",
+       "24.40 mm",
+       "40.66 mm"
+      ],
+      [
+       "placa",
+       "2.54 mm",
+       "24.40 mm",
+       "40.66 mm"
+      ]
+     ],
+     "to": [
+      [
+       "placa",
+       "-25.40 mm",
+       "24.40 mm",
+       "43.20 mm"
+      ],
+      [
+       "placa",
+       "-27.94 mm",
+       "24.40 mm",
+       "43.20 mm"
+      ],
+      [
+       "placa",
+       "-27.94 mm",
+       "24.40 mm",
+       "43.20 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "#3fae4f",
+      "#3fae4f",
+      "#f5d327"
+     ],
+     "d": "0.7 mm",
+     "ends": "solder",
+     "from": [
+      [
+       "placa",
+       "-33.02 mm",
+       "24.40 mm",
+       "33.04 mm"
+      ],
+      [
+       "placa",
+       "2.54 mm",
+       "24.40 mm",
+       "33.04 mm"
+      ],
+      [
+       "placa",
+       "-30.48 mm",
+       "24.40 mm",
+       "40.66 mm"
+      ]
+     ],
+     "to": [
+      [
+       "placa",
+       "-30.48 mm",
+       "24.40 mm",
+       "43.20 mm"
+      ],
+      [
+       "placa",
+       "-30.48 mm",
+       "24.40 mm",
+       "43.20 mm"
+      ],
+      [
+       "placa",
+       "-33.02 mm",
+       "24.40 mm",
+       "43.20 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "#f5d327",
+      "#f28a1c",
+      "#f28a1c"
+     ],
+     "d": "0.7 mm",
+     "ends": "solder",
+     "from": [
+      [
+       "placa",
+       "-66.04 mm",
+       "24.40 mm",
+       "40.66 mm"
+      ],
+      [
+       "placa",
+       "-30.48 mm",
+       "24.40 mm",
+       "33.04 mm"
+      ],
+      [
+       "placa",
+       "-66.04 mm",
+       "24.40 mm",
+       "33.04 mm"
+      ]
+     ],
+     "to": [
+      [
+       "placa",
+       "-33.02 mm",
+       "24.40 mm",
+       "43.20 mm"
+      ],
+      [
+       "placa",
+       "-35.56 mm",
+       "24.40 mm",
+       "43.20 mm"
+      ],
+      [
+       "placa",
+       "-35.56 mm",
+       "24.40 mm",
+       "43.20 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "#e23b3b",
+      "#e23b3b",
+      "#8d5a35"
+     ],
+     "d": "0.7 mm",
+     "ends": "solder",
+     "from": [
+      [
+       "placa",
+       "-27.94 mm",
+       "24.40 mm",
+       "40.66 mm"
+      ],
+      [
+       "placa",
+       "-63.50 mm",
+       "24.40 mm",
+       "40.66 mm"
+      ],
+      [
+       "placa",
+       "-27.94 mm",
+       "24.40 mm",
+       "33.04 mm"
+      ]
+     ],
+     "to": [
+      [
+       "placa",
+       "-38.10 mm",
+       "24.40 mm",
+       "43.20 mm"
+      ],
+      [
+       "placa",
+       "-38.10 mm",
+       "24.40 mm",
+       "43.20 mm"
+      ],
+      [
+       "placa",
+       "-40.64 mm",
+       "24.40 mm",
+       "43.20 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "#8d5a35",
+      "#f4f4f0"
      ],
      "d": "0.7 mm",
      "ends": "solder",
@@ -510,654 +1174,28 @@
       [
        "placa",
        "-63.50 mm",
-       "26.4 mm",
-       "35.60 mm"
+       "24.40 mm",
+       "33.04 mm"
       ],
       [
        "placa",
-       "-63.50 mm",
-       "26.4 mm",
-       "38.10 mm"
-      ],
-      [
-       "placa",
-       "-66.04 mm",
-       "26.4 mm",
-       "35.60 mm"
-      ],
-      [
-       "placa",
-       "-66.04 mm",
-       "26.4 mm",
-       "38.10 mm"
-      ],
-      [
-       "placa",
-       "-68.58 mm",
-       "26.4 mm",
-       "35.60 mm"
-      ],
-      [
-       "placa",
-       "-68.58 mm",
-       "26.4 mm",
-       "38.10 mm"
-      ],
-      [
-       "placa",
-       "-71.12 mm",
-       "26.4 mm",
-       "35.60 mm"
-      ],
-      [
-       "placa",
-       "-71.12 mm",
-       "26.4 mm",
-       "38.10 mm"
-      ],
-      [
-       "placa",
-       "-73.66 mm",
-       "26.4 mm",
-       "35.60 mm"
-      ],
-      [
-       "placa",
-       "-73.66 mm",
-       "26.4 mm",
-       "38.10 mm"
-      ],
-      [
-       "placa",
-       "-76.20 mm",
-       "26.4 mm",
-       "38.10 mm"
-      ],
-      [
-       "placa",
-       "-76.20 mm",
-       "26.4 mm",
-       "35.60 mm"
+       "-40.64 mm",
+       "24.40 mm",
+       "17.80 mm"
       ]
      ],
      "to": [
       [
        "placa",
-       "-27.94 mm",
-       "26.4 mm",
-       "35.60 mm"
-      ],
-      [
-       "placa",
-       "-27.94 mm",
-       "26.4 mm",
-       "38.10 mm"
-      ],
-      [
-       "placa",
-       "-30.48 mm",
-       "26.4 mm",
-       "35.60 mm"
-      ],
-      [
-       "placa",
-       "-30.48 mm",
-       "26.4 mm",
-       "38.10 mm"
-      ],
-      [
-       "placa",
-       "-33.02 mm",
-       "26.4 mm",
-       "35.60 mm"
-      ],
-      [
-       "placa",
-       "-33.02 mm",
-       "26.4 mm",
-       "38.10 mm"
-      ],
-      [
-       "placa",
-       "-35.56 mm",
-       "26.4 mm",
-       "35.60 mm"
-      ],
-      [
-       "placa",
-       "-35.56 mm",
-       "26.4 mm",
-       "38.10 mm"
-      ],
-      [
-       "placa",
-       "-38.10 mm",
-       "26.4 mm",
-       "35.60 mm"
-      ],
-      [
-       "placa",
-       "-38.10 mm",
-       "26.4 mm",
-       "38.10 mm"
-      ],
-      [
-       "placa",
        "-40.64 mm",
-       "26.4 mm",
-       "38.10 mm"
+       "24.40 mm",
+       "43.20 mm"
       ],
       [
        "placa",
-       "-40.64 mm",
-       "26.4 mm",
-       "35.60 mm"
-      ]
-     ],
-     "via": [
-      [
-       "placa",
-       "-53.3 mm",
-       "28.4 mm",
-       "31 mm"
-      ]
-     ]
-    },
-    {
-     "color": [
-      "#8d5a35",
-      "#e23b3b",
-      "#f28a1c",
-      "#f5d327",
-      "#3fae4f",
-      "#3b7de0",
-      "#9b59d0",
-      "#a9b0b5",
-      "#ffffff",
-      "#19c3c9",
-      "#ff8ac2",
-      "#b7e04a"
-     ],
-     "d": "0.7 mm",
-     "ends": "solder",
-     "from": [
-      [
-       "placa",
-       "-27.94 mm",
-       "26.4 mm",
-       "35.60 mm"
-      ],
-      [
-       "placa",
-       "-27.94 mm",
-       "26.4 mm",
-       "38.10 mm"
-      ],
-      [
-       "placa",
-       "-30.48 mm",
-       "26.4 mm",
-       "35.60 mm"
-      ],
-      [
-       "placa",
-       "-30.48 mm",
-       "26.4 mm",
-       "38.10 mm"
-      ],
-      [
-       "placa",
-       "-33.02 mm",
-       "26.4 mm",
-       "35.60 mm"
-      ],
-      [
-       "placa",
-       "-33.02 mm",
-       "26.4 mm",
-       "38.10 mm"
-      ],
-      [
-       "placa",
-       "-35.56 mm",
-       "26.4 mm",
-       "35.60 mm"
-      ],
-      [
-       "placa",
-       "-35.56 mm",
-       "26.4 mm",
-       "38.10 mm"
-      ],
-      [
-       "placa",
-       "-38.10 mm",
-       "26.4 mm",
-       "35.60 mm"
-      ],
-      [
-       "placa",
-       "-38.10 mm",
-       "26.4 mm",
-       "38.10 mm"
-      ],
-      [
-       "placa",
-       "-40.64 mm",
-       "26.4 mm",
-       "38.10 mm"
-      ],
-      [
-       "placa",
-       "-40.64 mm",
-       "26.4 mm",
-       "35.60 mm"
-      ]
-     ],
-     "to": [
-      [
-       "placa",
-       "7.62 mm",
-       "26.4 mm",
-       "35.60 mm"
-      ],
-      [
-       "placa",
-       "7.62 mm",
-       "26.4 mm",
-       "38.10 mm"
-      ],
-      [
-       "placa",
-       "5.08 mm",
-       "26.4 mm",
-       "35.60 mm"
-      ],
-      [
-       "placa",
-       "5.08 mm",
-       "26.4 mm",
-       "38.10 mm"
-      ],
-      [
-       "placa",
-       "2.54 mm",
-       "26.4 mm",
-       "35.60 mm"
-      ],
-      [
-       "placa",
-       "2.54 mm",
-       "26.4 mm",
-       "38.10 mm"
-      ],
-      [
-       "placa",
-       "0.00 mm",
-       "26.4 mm",
-       "35.60 mm"
-      ],
-      [
-       "placa",
-       "0.00 mm",
-       "26.4 mm",
-       "38.10 mm"
-      ],
-      [
-       "placa",
-       "-2.54 mm",
-       "26.4 mm",
-       "35.60 mm"
-      ],
-      [
-       "placa",
-       "-2.54 mm",
-       "26.4 mm",
-       "38.10 mm"
-      ],
-      [
-       "placa",
-       "-5.08 mm",
-       "26.4 mm",
-       "38.10 mm"
-      ],
-      [
-       "placa",
-       "-5.08 mm",
-       "26.4 mm",
-       "35.60 mm"
-      ]
-     ]
-    },
-    {
-     "color": [
-      "#8d5a35",
-      "#e23b3b",
-      "#f28a1c",
-      "#f5d327",
-      "#3fae4f",
-      "#3b7de0",
-      "#9b59d0",
-      "#a9b0b5",
-      "#ffffff",
-      "#19c3c9",
-      "#ff8ac2",
-      "#b7e04a"
-     ],
-     "d": "0.7 mm",
-     "ends": "solder",
-     "from": [
-      [
-       "placa",
-       "7.62 mm",
-       "26.4 mm",
-       "35.60 mm"
-      ],
-      [
-       "placa",
-       "7.62 mm",
-       "26.4 mm",
-       "38.10 mm"
-      ],
-      [
-       "placa",
-       "5.08 mm",
-       "26.4 mm",
-       "35.60 mm"
-      ],
-      [
-       "placa",
-       "5.08 mm",
-       "26.4 mm",
-       "38.10 mm"
-      ],
-      [
-       "placa",
-       "2.54 mm",
-       "26.4 mm",
-       "35.60 mm"
-      ],
-      [
-       "placa",
-       "2.54 mm",
-       "26.4 mm",
-       "38.10 mm"
-      ],
-      [
-       "placa",
-       "0.00 mm",
-       "26.4 mm",
-       "35.60 mm"
-      ],
-      [
-       "placa",
-       "0.00 mm",
-       "26.4 mm",
-       "38.10 mm"
-      ],
-      [
-       "placa",
-       "-2.54 mm",
-       "26.4 mm",
-       "35.60 mm"
-      ],
-      [
-       "placa",
-       "-2.54 mm",
-       "26.4 mm",
-       "38.10 mm"
-      ],
-      [
-       "placa",
-       "-5.08 mm",
-       "26.4 mm",
-       "38.10 mm"
-      ],
-      [
-       "placa",
-       "-5.08 mm",
-       "26.4 mm",
-       "35.60 mm"
-      ]
-     ],
-     "to": [
-      [
-       "placa",
-       "43.18 mm",
-       "26.4 mm",
-       "35.60 mm"
-      ],
-      [
-       "placa",
-       "43.18 mm",
-       "26.4 mm",
-       "38.10 mm"
-      ],
-      [
-       "placa",
-       "40.64 mm",
-       "26.4 mm",
-       "35.60 mm"
-      ],
-      [
-       "placa",
-       "40.64 mm",
-       "26.4 mm",
-       "38.10 mm"
-      ],
-      [
-       "placa",
-       "38.10 mm",
-       "26.4 mm",
-       "35.60 mm"
-      ],
-      [
-       "placa",
-       "38.10 mm",
-       "26.4 mm",
-       "38.10 mm"
-      ],
-      [
-       "placa",
-       "35.56 mm",
-       "26.4 mm",
-       "35.60 mm"
-      ],
-      [
-       "placa",
-       "35.56 mm",
-       "26.4 mm",
-       "38.10 mm"
-      ],
-      [
-       "placa",
-       "33.02 mm",
-       "26.4 mm",
-       "35.60 mm"
-      ],
-      [
-       "placa",
-       "33.02 mm",
-       "26.4 mm",
-       "38.10 mm"
-      ],
-      [
-       "placa",
-       "30.48 mm",
-       "26.4 mm",
-       "38.10 mm"
-      ],
-      [
-       "placa",
-       "30.48 mm",
-       "26.4 mm",
-       "35.60 mm"
-      ]
-     ]
-    },
-    {
-     "color": [
-      "#8d5a35",
-      "#e23b3b",
-      "#f28a1c",
-      "#f5d327",
-      "#3fae4f",
-      "#3b7de0",
-      "#9b59d0",
-      "#a9b0b5",
-      "#ffffff",
-      "#19c3c9",
-      "#ff8ac2",
-      "#b7e04a"
-     ],
-     "d": "0.7 mm",
-     "ends": "solder",
-     "from": [
-      [
-       "placa",
-       "43.18 mm",
-       "26.4 mm",
-       "35.60 mm"
-      ],
-      [
-       "placa",
-       "43.18 mm",
-       "26.4 mm",
-       "38.10 mm"
-      ],
-      [
-       "placa",
-       "40.64 mm",
-       "26.4 mm",
-       "35.60 mm"
-      ],
-      [
-       "placa",
-       "40.64 mm",
-       "26.4 mm",
-       "38.10 mm"
-      ],
-      [
-       "placa",
-       "38.10 mm",
-       "26.4 mm",
-       "35.60 mm"
-      ],
-      [
-       "placa",
-       "38.10 mm",
-       "26.4 mm",
-       "38.10 mm"
-      ],
-      [
-       "placa",
-       "35.56 mm",
-       "26.4 mm",
-       "35.60 mm"
-      ],
-      [
-       "placa",
-       "35.56 mm",
-       "26.4 mm",
-       "38.10 mm"
-      ],
-      [
-       "placa",
-       "33.02 mm",
-       "26.4 mm",
-       "35.60 mm"
-      ],
-      [
-       "placa",
-       "33.02 mm",
-       "26.4 mm",
-       "38.10 mm"
-      ],
-      [
-       "placa",
-       "30.48 mm",
-       "26.4 mm",
-       "38.10 mm"
-      ],
-      [
-       "placa",
-       "30.48 mm",
-       "26.4 mm",
-       "35.60 mm"
-      ]
-     ],
-     "to": [
-      [
-       "placa",
-       "78.74 mm",
-       "26.4 mm",
-       "35.60 mm"
-      ],
-      [
-       "placa",
-       "78.74 mm",
-       "26.4 mm",
-       "38.10 mm"
-      ],
-      [
-       "placa",
-       "76.20 mm",
-       "26.4 mm",
-       "35.60 mm"
-      ],
-      [
-       "placa",
-       "76.20 mm",
-       "26.4 mm",
-       "38.10 mm"
-      ],
-      [
-       "placa",
-       "73.66 mm",
-       "26.4 mm",
-       "35.60 mm"
-      ],
-      [
-       "placa",
-       "73.66 mm",
-       "26.4 mm",
-       "38.10 mm"
-      ],
-      [
-       "placa",
-       "71.12 mm",
-       "26.4 mm",
-       "35.60 mm"
-      ],
-      [
-       "placa",
-       "71.12 mm",
-       "26.4 mm",
-       "38.10 mm"
-      ],
-      [
-       "placa",
-       "68.58 mm",
-       "26.4 mm",
-       "35.60 mm"
-      ],
-      [
-       "placa",
-       "68.58 mm",
-       "26.4 mm",
-       "38.10 mm"
-      ],
-      [
-       "placa",
-       "66.04 mm",
-       "26.4 mm",
-       "38.10 mm"
-      ],
-      [
-       "placa",
-       "66.04 mm",
-       "26.4 mm",
-       "35.60 mm"
+       "-45.72 mm",
+       "24.40 mm",
+       "22.88 mm"
       ]
      ]
     }
@@ -1165,12 +1203,111 @@
   },
   {
    "title": "Ligue SDA e SCL",
-   "note": "SDA: GPIO 40 no pino 4 das câmeras e 13 do MCP.\nSCL: GPIO 39 no pino 3 das câmeras e 12 do MCP.\nUm resistor de 4,7 kΩ de cada fio para 3V3.",
+   "note": "SDA: GPIO 40 no pino 4 das câmeras e 13 do MCP.\nSCL: GPIO 39 no pino 3 das câmeras e 12 do MCP.\nOs dois passam pela rede de resistores.",
    "wires": [
     {
      "color": [
-      "#4aa3ff",
+      "#ffe45c",
+      "#ffe45c",
       "#ffe45c"
+     ],
+     "d": "0.7 mm",
+     "ends": "solder",
+     "from": [
+      [
+       "placa",
+       "27.94 mm",
+       "24.40 mm",
+       "40.66 mm"
+      ],
+      [
+       "placa",
+       "63.50 mm",
+       "24.40 mm",
+       "40.66 mm"
+      ],
+      [
+       "placa",
+       "27.94 mm",
+       "24.40 mm",
+       "40.66 mm"
+      ]
+     ],
+     "to": [
+      [
+       "placa",
+       "43.18 mm",
+       "24.40 mm",
+       "30.50 mm"
+      ],
+      [
+       "placa",
+       "43.18 mm",
+       "24.40 mm",
+       "30.50 mm"
+      ],
+      [
+       "placa",
+       "17.78 mm",
+       "24.40 mm",
+       "20.34 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "#ffe45c",
+      "#ffe45c",
+      "#ffe45c"
+     ],
+     "d": "0.7 mm",
+     "ends": "solder",
+     "from": [
+      [
+       "placa",
+       "-43.18 mm",
+       "24.40 mm",
+       "40.66 mm"
+      ],
+      [
+       "placa",
+       "-7.62 mm",
+       "24.40 mm",
+       "40.66 mm"
+      ],
+      [
+       "placa",
+       "-7.62 mm",
+       "24.40 mm",
+       "40.66 mm"
+      ]
+     ],
+     "to": [
+      [
+       "placa",
+       "-27.94 mm",
+       "24.40 mm",
+       "17.80 mm"
+      ],
+      [
+       "placa",
+       "-27.94 mm",
+       "24.40 mm",
+       "17.80 mm"
+      ],
+      [
+       "placa",
+       "17.78 mm",
+       "24.40 mm",
+       "20.34 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "#ffe45c",
+      "#4aa3ff",
+      "#4aa3ff"
      ],
      "d": "0.7 mm",
      "ends": "solder",
@@ -1178,136 +1315,125 @@
       [
        "placa",
        "-78.74 mm",
-       "26.4 mm",
-       "35.60 mm"
+       "24.40 mm",
+       "40.66 mm"
+      ],
+      [
+       "placa",
+       "27.94 mm",
+       "24.40 mm",
+       "33.04 mm"
+      ],
+      [
+       "placa",
+       "27.94 mm",
+       "24.40 mm",
+       "33.04 mm"
+      ]
+     ],
+     "to": [
+      [
+       "placa",
+       "-43.18 mm",
+       "24.40 mm",
+       "40.66 mm"
+      ],
+      [
+       "placa",
+       "20.32 mm",
+       "24.40 mm",
+       "20.34 mm"
+      ],
+      [
+       "placa",
+       "45.72 mm",
+       "24.40 mm",
+       "30.50 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "#4aa3ff",
+      "#4aa3ff",
+      "#4aa3ff"
+     ],
+     "d": "0.7 mm",
+     "ends": "solder",
+     "from": [
+      [
+       "placa",
+       "63.50 mm",
+       "24.40 mm",
+       "33.04 mm"
+      ],
+      [
+       "placa",
+       "-43.18 mm",
+       "24.40 mm",
+       "33.04 mm"
+      ],
+      [
+       "placa",
+       "-7.62 mm",
+       "24.40 mm",
+       "33.04 mm"
+      ]
+     ],
+     "to": [
+      [
+       "placa",
+       "45.72 mm",
+       "24.40 mm",
+       "30.50 mm"
+      ],
+      [
+       "placa",
+       "-30.48 mm",
+       "24.40 mm",
+       "17.80 mm"
+      ],
+      [
+       "placa",
+       "-30.48 mm",
+       "24.40 mm",
+       "17.80 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "#4aa3ff",
+      "#4aa3ff"
+     ],
+     "d": "0.7 mm",
+     "ends": "solder",
+     "from": [
+      [
+       "placa",
+       "-7.62 mm",
+       "24.40 mm",
+       "33.04 mm"
       ],
       [
        "placa",
        "-78.74 mm",
-       "26.4 mm",
-       "38.10 mm"
+       "24.40 mm",
+       "33.04 mm"
       ]
      ],
      "to": [
       [
        "placa",
-       "-43.18 mm",
-       "26.4 mm",
-       "35.60 mm"
+       "20.32 mm",
+       "24.40 mm",
+       "20.34 mm"
       ],
       [
        "placa",
        "-43.18 mm",
-       "26.4 mm",
-       "38.10 mm"
-      ]
-     ]
-    },
-    {
-     "color": [
-      "#4aa3ff",
-      "#ffe45c"
-     ],
-     "d": "0.7 mm",
-     "ends": "solder",
-     "from": [
-      [
-       "placa",
-       "-43.18 mm",
-       "26.4 mm",
-       "35.60 mm"
-      ],
-      [
-       "placa",
-       "-43.18 mm",
-       "26.4 mm",
-       "38.10 mm"
-      ]
-     ],
-     "to": [
-      [
-       "placa",
-       "-7.62 mm",
-       "26.4 mm",
-       "35.60 mm"
-      ],
-      [
-       "placa",
-       "-7.62 mm",
-       "26.4 mm",
-       "38.10 mm"
-      ]
-     ]
-    },
-    {
-     "color": [
-      "#4aa3ff",
-      "#ffe45c"
-     ],
-     "d": "0.7 mm",
-     "ends": "solder",
-     "from": [
-      [
-       "placa",
-       "-7.62 mm",
-       "26.4 mm",
-       "35.60 mm"
-      ],
-      [
-       "placa",
-       "-7.62 mm",
-       "26.4 mm",
-       "38.10 mm"
-      ]
-     ],
-     "to": [
-      [
-       "placa",
-       "27.94 mm",
-       "26.4 mm",
-       "35.60 mm"
-      ],
-      [
-       "placa",
-       "27.94 mm",
-       "26.4 mm",
-       "38.10 mm"
-      ]
-     ]
-    },
-    {
-     "color": [
-      "#4aa3ff",
-      "#ffe45c"
-     ],
-     "d": "0.7 mm",
-     "ends": "solder",
-     "from": [
-      [
-       "placa",
-       "27.94 mm",
-       "26.4 mm",
-       "35.60 mm"
-      ],
-      [
-       "placa",
-       "27.94 mm",
-       "26.4 mm",
-       "38.10 mm"
-      ]
-     ],
-     "to": [
-      [
-       "placa",
-       "63.50 mm",
-       "26.4 mm",
-       "35.60 mm"
-      ],
-      [
-       "placa",
-       "63.50 mm",
-       "26.4 mm",
-       "38.10 mm"
+       "24.40 mm",
+       "33.04 mm"
       ]
      ]
     }
@@ -1315,267 +1441,562 @@
   },
   {
    "title": "Ligue o PWDN de cada câmera",
-   "note": "Pinos 21, 22, 23, 24 e 25 do MCP, na ordem CAM 1 a CAM 5.\nVão no pino 18 de cada câmera, um fio só para cada.\nUm resistor de 4,7 kΩ de cada fio para 3V3.",
+   "note": "Pinos 21, 22, 23, 24 e 25 do MCP, na ordem CAM 1 a CAM 5.\nVão no pino 18 de cada câmera, um fio só para cada.",
    "wires": [
     {
      "color": [
-      "#ff9ec7"
-     ],
-     "d": "0.7 mm",
-     "ends": "solder",
-     "from": [
-      "placa",
-      "-44.0 mm",
-      "26.4 mm",
-      "27 mm"
-     ],
-     "to": [
-      "placa",
-      "-60.96 mm",
-      "26.4 mm",
-      "35.60 mm"
-     ]
-    },
-    {
-     "color": [
-      "#ffb46b"
-     ],
-     "d": "0.7 mm",
-     "ends": "solder",
-     "from": [
-      "placa",
-      "-41.5 mm",
-      "26.4 mm",
-      "27 mm"
-     ],
-     "to": [
-      "placa",
-      "-25.40 mm",
-      "26.4 mm",
-      "35.60 mm"
-     ]
-    },
-    {
-     "color": [
+      "#ff9ec7",
+      "#ffb46b",
       "#ffe98a"
      ],
      "d": "0.7 mm",
      "ends": "solder",
      "from": [
-      "placa",
-      "-38.9 mm",
-      "26.4 mm",
-      "27 mm"
+      [
+       "placa",
+       "-60.96 mm",
+       "24.40 mm",
+       "33.04 mm"
+      ],
+      [
+       "placa",
+       "-25.40 mm",
+       "24.40 mm",
+       "33.04 mm"
+      ],
+      [
+       "placa",
+       "10.16 mm",
+       "24.40 mm",
+       "33.04 mm"
+      ]
      ],
      "to": [
-      "placa",
-      "10.16 mm",
-      "26.4 mm",
-      "35.60 mm"
+      [
+       "placa",
+       "33.02 mm",
+       "24.40 mm",
+       "22.88 mm"
+      ],
+      [
+       "placa",
+       "30.48 mm",
+       "24.40 mm",
+       "22.88 mm"
+      ],
+      [
+       "placa",
+       "27.94 mm",
+       "24.40 mm",
+       "22.88 mm"
+      ]
      ]
     },
     {
      "color": [
-      "#a8e6a1"
-     ],
-     "d": "0.7 mm",
-     "ends": "solder",
-     "from": [
-      "placa",
-      "-36.4 mm",
-      "26.4 mm",
-      "27 mm"
-     ],
-     "to": [
-      "placa",
-      "45.72 mm",
-      "26.4 mm",
-      "35.60 mm"
-     ]
-    },
-    {
-     "color": [
+      "#a8e6a1",
       "#a5c8ff"
      ],
      "d": "0.7 mm",
      "ends": "solder",
      "from": [
-      "placa",
-      "-33.8 mm",
-      "26.4 mm",
-      "27 mm"
-     ],
-     "to": [
-      "placa",
-      "81.28 mm",
-      "26.4 mm",
-      "35.60 mm"
-     ]
-    }
-   ]
-  },
-  {
-   "title": "Solde os fios da impressora",
-   "note": "Quatro fios de 12 cm. A outra ponta vai no conector J1, mais adiante.\n5 V e GND: fio grosso, AWG 22.\nRX da impressora: GPIO 8.\nTX da impressora: GPIO 3, passando pelo resistor de 1 kΩ.\nCapacitor entre 5 V e GND.",
-   "show": [
-    "placa"
-   ]
-  },
-  {
-   "title": "Ligue os 5 V ao ESP32",
-   "note": "Fio grosso da entrada USB-C para os 5 V e o GND da placa.\nDos 5 V ao pino 5V do ESP, passe pelo diodo 1N5817.\nA faixa do diodo fica do lado do ESP.",
-   "wires": [
-    {
-     "color": [
-      "red",
-      "black"
-     ],
-     "d": "1.2 mm",
-     "ends": "solder",
-     "from": [
-      "usb_c",
-      "-89.5 mm",
-      "34 mm",
-      "18.3 mm"
-     ],
-     "to": [
-      "placa",
-      "-74 mm",
-      "26.8 mm",
-      "20 mm"
-     ]
-    }
-   ]
-  },
-  {
-   "title": "Ligue a tela",
-   "note": "Use só os 8 primeiros pinos, contando do VCC. Os de toque (T_) ficam livres.\nA ponta fêmea do cabo jumper entra no pino. A ponta macho é soldada na placa.\nVCC e LED em 3V3, GND no GND.\nCS: GPIO 10. RESET: pino 1 do MCP. DC: GPIO 14. SDI: GPIO 11. SCK: GPIO 12.\nNos 4 furos do cartão, solde fios finos.\nSD_SCK: 12. SD_MOSI: 11. SD_MISO: 13. SD_CS: 9.",
-   "wires": [
-    {
-     "color": [
-      "red",
-      "black",
-      "#3fae4f",
-      "#f28a1c",
-      "white",
-      "#3b7de0",
-      "#f5d327",
-      "#ff6a3d"
-     ],
-     "d": "0.9 mm",
-     "ends": [
-      "plug",
-      "solder"
-     ],
-     "from": [
       [
-       "tela",
-       "97 mm",
-       "29.6 mm",
-       "61.51 mm"
+       "placa",
+       "45.72 mm",
+       "24.40 mm",
+       "33.04 mm"
       ],
       [
-       "tela",
-       "97 mm",
-       "29.6 mm",
-       "43.73 mm"
+       "placa",
+       "81.28 mm",
+       "24.40 mm",
+       "33.04 mm"
       ]
      ],
      "to": [
       [
        "placa",
-       "88 mm",
-       "26.6 mm",
-       "61.5 mm"
+       "25.40 mm",
+       "24.40 mm",
+       "22.88 mm"
       ],
       [
        "placa",
-       "88 mm",
-       "26.6 mm",
-       "43.7 mm"
+       "22.86 mm",
+       "24.40 mm",
+       "22.88 mm"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ligue a impressora e o flash",
+   "note": "RX da impressora: GPIO 8. TX: GPIO 3, pelo resistor de 1 kΩ.\nSinal do flash: pino 4 do MCP, com 4,7 kΩ para o GND.\nOs furos de cada ponta estão no site, em Circuito.",
+   "wires": [
+    {
+     "color": [
+      "#f4f4f0",
+      "#b7e04a",
+      "#c7a6ff"
+     ],
+     "d": "0.7 mm",
+     "ends": "solder",
+     "from": [
+      [
+       "placa",
+       "-20.32 mm",
+       "24.40 mm",
+       "43.20 mm"
+      ],
+      [
+       "placa",
+       "-17.78 mm",
+       "24.40 mm",
+       "43.20 mm"
+      ],
+      [
+       "placa",
+       "12.70 mm",
+       "24.40 mm",
+       "38.12 mm"
+      ]
+     ],
+     "to": [
+      [
+       "placa",
+       "-22.86 mm",
+       "24.40 mm",
+       "12.72 mm"
+      ],
+      [
+       "placa",
+       "-27.94 mm",
+       "24.40 mm",
+       "22.88 mm"
+      ],
+      [
+       "placa",
+       "10.16 mm",
+       "24.40 mm",
+       "43.20 mm"
       ]
      ]
     },
     {
      "color": [
-      "#19c3c9",
-      "white",
-      "#b7e04a",
+      "#c7a6ff",
+      "#b7e04a"
+     ],
+     "d": "0.7 mm",
+     "ends": "solder",
+     "from": [
+      [
+       "placa",
+       "22.86 mm",
+       "24.40 mm",
+       "30.50 mm"
+      ],
+      [
+       "placa",
+       "-17.78 mm",
+       "24.40 mm",
+       "22.88 mm"
+      ]
+     ],
+     "to": [
+      [
+       "placa",
+       "12.70 mm",
+       "24.40 mm",
+       "38.12 mm"
+      ],
+      [
+       "placa",
+       "-22.86 mm",
+       "24.40 mm",
+       "10.18 mm"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ligue os 5 V",
+   "note": "Fio grosso entre os dois bornes e o capacitor.\nDos 5 V ao pino 5V do ESP, passe pelo diodo 1N5817.\nA faixa do diodo fica do lado do ESP.",
+   "wires": [
+    {
+     "color": [
+      "black",
+      "black",
+      "#e0142d"
+     ],
+     "d": "1.2 mm",
+     "ends": "solder",
+     "from": [
+      [
+       "placa",
+       "17.78 mm",
+       "24.40 mm",
+       "15.26 mm"
+      ],
+      [
+       "placa",
+       "40.64 mm",
+       "24.40 mm",
+       "7.64 mm"
+      ],
+      [
+       "placa",
+       "2.54 mm",
+       "24.40 mm",
+       "43.20 mm"
+      ]
+     ],
+     "to": [
+      [
+       "placa",
+       "27.94 mm",
+       "24.40 mm",
+       "15.26 mm"
+      ],
+      [
+       "placa",
+       "27.94 mm",
+       "24.40 mm",
+       "15.26 mm"
+      ],
+      [
+       "placa",
+       "7.62 mm",
+       "24.40 mm",
+       "30.50 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "#e0142d",
+      "#e0142d",
+      "#e0142d"
+     ],
+     "d": "1.2 mm",
+     "ends": "solder",
+     "from": [
+      [
+       "placa",
+       "12.70 mm",
+       "24.40 mm",
+       "15.26 mm"
+      ],
+      [
+       "placa",
+       "7.62 mm",
+       "24.40 mm",
+       "20.34 mm"
+      ],
+      [
+       "placa",
+       "40.64 mm",
+       "24.40 mm",
+       "12.72 mm"
+      ]
+     ],
+     "to": [
+      [
+       "placa",
+       "22.86 mm",
+       "24.40 mm",
+       "15.26 mm"
+      ],
+      [
+       "placa",
+       "12.70 mm",
+       "24.40 mm",
+       "15.26 mm"
+      ],
+      [
+       "placa",
+       "22.86 mm",
+       "24.40 mm",
+       "15.26 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "#e0142d"
+     ],
+     "d": "1.2 mm",
+     "ends": "solder",
+     "from": [
+      [
+       "placa",
+       "7.62 mm",
+       "24.40 mm",
+       "20.34 mm"
+      ]
+     ],
+     "to": [
+      [
+       "placa",
+       "12.70 mm",
+       "24.40 mm",
+       "43.20 mm"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ligue a barra da tela e do cartão",
+   "note": "CS: GPIO 10. DC: 14. SDI: 11. SCK: 12. RESET: pino 1 do MCP.\nCartão: SD_SCK 12, SD_MOSI 11, SD_MISO 13, SD_CS 9.\nA tela entra depois, com cabos jumper fêmea-fêmea.",
+   "wires": [
+    {
+     "color": [
+      "#a9b0b5",
+      "#a9b0b5",
       "#3fae4f"
      ],
      "d": "0.7 mm",
      "ends": "solder",
      "from": [
       [
-       "tela",
-       "16 mm",
-       "37.4 mm",
-       "48.81 mm"
+       "placa",
+       "15.24 mm",
+       "24.40 mm",
+       "20.34 mm"
       ],
       [
-       "tela",
-       "16 mm",
-       "37.4 mm",
-       "41.19 mm"
+       "placa",
+       "-12.70 mm",
+       "24.40 mm",
+       "43.20 mm"
+      ],
+      [
+       "placa",
+       "-10.16 mm",
+       "24.40 mm",
+       "43.20 mm"
       ]
      ],
      "to": [
       [
        "placa",
-       "14 mm",
-       "26.6 mm",
-       "48.8 mm"
+       "20.32 mm",
+       "24.40 mm",
+       "43.20 mm"
       ],
       [
        "placa",
-       "14 mm",
-       "26.6 mm",
-       "41.2 mm"
+       "20.32 mm",
+       "24.40 mm",
+       "43.20 mm"
+      ],
+      [
+       "placa",
+       "38.10 mm",
+       "24.40 mm",
+       "43.20 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "#3b7de0",
+      "#3b7de0",
+      "#f5d327"
+     ],
+     "d": "0.7 mm",
+     "ends": "solder",
+     "from": [
+      [
+       "placa",
+       "22.86 mm",
+       "24.40 mm",
+       "43.20 mm"
+      ],
+      [
+       "placa",
+       "-7.62 mm",
+       "24.40 mm",
+       "43.20 mm"
+      ],
+      [
+       "placa",
+       "27.94 mm",
+       "24.40 mm",
+       "43.20 mm"
+      ]
+     ],
+     "to": [
+      [
+       "placa",
+       "45.72 mm",
+       "24.40 mm",
+       "43.20 mm"
+      ],
+      [
+       "placa",
+       "22.86 mm",
+       "24.40 mm",
+       "43.20 mm"
+      ],
+      [
+       "placa",
+       "48.26 mm",
+       "24.40 mm",
+       "43.20 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "#f5d327",
+      "#9b59d0",
+      "#f28a1c"
+     ],
+     "d": "0.7 mm",
+     "ends": "solder",
+     "from": [
+      [
+       "placa",
+       "-5.08 mm",
+       "24.40 mm",
+       "43.20 mm"
+      ],
+      [
+       "placa",
+       "-2.54 mm",
+       "24.40 mm",
+       "43.20 mm"
+      ],
+      [
+       "placa",
+       "0.00 mm",
+       "24.40 mm",
+       "43.20 mm"
+      ]
+     ],
+     "to": [
+      [
+       "placa",
+       "27.94 mm",
+       "24.40 mm",
+       "43.20 mm"
+      ],
+      [
+       "placa",
+       "25.40 mm",
+       "24.40 mm",
+       "43.20 mm"
+      ],
+      [
+       "placa",
+       "43.18 mm",
+       "24.40 mm",
+       "43.20 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "#f4f4f0"
+     ],
+     "d": "0.7 mm",
+     "ends": "solder",
+     "from": [
+      [
+       "placa",
+       "15.24 mm",
+       "24.40 mm",
+       "30.50 mm"
+      ]
+     ],
+     "to": [
+      [
+       "placa",
+       "40.64 mm",
+       "24.40 mm",
+       "43.20 mm"
       ]
      ]
     }
    ]
   },
   {
-   "title": "Solde os fios do encoder e do botão",
-   "note": "Encoder: CLK no GPIO 47, DT no GPIO 21, SW no pino 3 do MCP.\nO + do encoder vai em 3V3, nunca em 5 V.\nBotão: um lado no pino 2 do MCP, o outro no GND.\nUse dois pinos em diagonal na chave.",
+   "title": "Ligue as barras do encoder e do botão",
+   "note": "Encoder: CLK no GPIO 47, DT no 21, SW no pino 3 do MCP.\nO + do encoder vai em 3V3, nunca em 5 V.\nBotão: um lado no pino 2 do MCP, o outro no GND.",
    "wires": [
     {
      "color": [
       "#19c3c9",
       "#ff8ac2",
-      "#b7e04a",
-      "red",
-      "black"
+      "#ff3f7f"
      ],
      "d": "0.7 mm",
      "ends": "solder",
      "from": [
       [
-       "encoder",
-       "-83.1 mm",
-       "36 mm",
-       "25 mm"
+       "placa",
+       "-7.62 mm",
+       "24.40 mm",
+       "17.80 mm"
       ],
       [
-       "encoder",
-       "-72.9 mm",
-       "36 mm",
-       "25 mm"
+       "placa",
+       "-5.08 mm",
+       "24.40 mm",
+       "17.80 mm"
+      ],
+      [
+       "placa",
+       "17.78 mm",
+       "24.40 mm",
+       "30.50 mm"
       ]
      ],
      "to": [
       [
        "placa",
-       "-83 mm",
-       "26.6 mm",
-       "14 mm"
+       "-73.66 mm",
+       "24.40 mm",
+       "43.20 mm"
       ],
       [
        "placa",
-       "-73 mm",
-       "26.6 mm",
-       "14 mm"
+       "-76.20 mm",
+       "24.40 mm",
+       "43.20 mm"
+      ],
+      [
+       "placa",
+       "-53.34 mm",
+       "24.40 mm",
+       "43.20 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "#b7e04a"
+     ],
+     "d": "0.7 mm",
+     "ends": "solder",
+     "from": [
+      [
+       "placa",
+       "20.32 mm",
+       "24.40 mm",
+       "30.50 mm"
+      ]
+     ],
+     "to": [
+      [
+       "placa",
+       "-78.74 mm",
+       "24.40 mm",
+       "43.20 mm"
       ]
      ]
     }
@@ -1744,7 +2165,7 @@
   },
   {
    "title": "Prepare o encaixe do flash",
-   "note": "Cole os dois ímãs por dentro do teto, um com o lado norte para cima e o outro com o sul.\nSem saber qual é qual, tudo bem: basta um puxar e o outro empurrar um terceiro ímã.\nPasse os fios da capinha fêmea de 3 jumpers pelo furo oval, de cima para baixo.\nEla fica no bloco do teto, com a boca para cima. Cole.\nCorte as outras pontas e solde na placa: pino 4 do MCP, 5 V no meio e GND.\nCom os 5 V no meio, o flash virado não queima nada.",
+   "note": "Cole os dois ímãs por dentro do teto, um com o lado norte para cima e o outro com o sul.\nSem saber qual é qual, tudo bem: basta um puxar e o outro empurrar um terceiro ímã.\nPasse os fios da capinha fêmea de 3 jumpers pelo furo oval, de cima para baixo.\nEla fica no bloco do teto, com a boca para cima. Cole.\nA outra ponta dos cabos encaixa na barra do flash: colunas 39 (S), 40 (5 V) e 41 (GND).\nCom os 5 V no meio, o flash virado não queima nada.",
    "moves": [
     {
      "add": [
@@ -1770,7 +2191,7 @@
   },
   {
    "title": "Prepare o encaixe da impressora",
-   "note": "Cole a moldura oval no furo de baixo, por fora.\nO J1 é a barra fêmea de 6 pinos. O pino 1 fica do lado da tela.\nUna as pernas 1 e 2 (5 V) e as pernas 3 e 4 (GND), cada par com o seu fio grosso. Na 5 vai o RX e na 6 o TX.\nDesça o conector por dentro, com a boca para baixo, até as costas ficarem rentes ao fundo da moldura.\nCole em volta e isole as pernas.",
+   "note": "Cole a moldura oval no furo de baixo, por fora.\nO J1 é a barra fêmea de 6 pinos. O pino 1 fica do lado da tela.\nUna as pernas 1 e 2 (5 V) e as pernas 3 e 4 (GND), cada par com o seu fio grosso, que vai no borne da impressora. Na 5 vai o RX (B26) e na 6 o TX (C26).\nDesça o conector por dentro, com a boca para baixo, até as costas ficarem rentes ao fundo da moldura.\nCole em volta e isole as pernas.",
    "moves": [
     {
      "add": "moldura_impressora",
@@ -1795,7 +2216,7 @@
   },
   {
    "title": "Monte o botão de foto",
-   "note": "Ponha a moldura redonda no furo, por fora.\nTeste o botão por dentro: gire a moldura até ele correr sem raspar.\nCole só a moldura, com duas gotinhas, e espere secar.\nPonha o botão por dentro e deslize a chave por baixo até passar o ressalto.\nAperte algumas vezes: tem de dar clique.",
+   "note": "Ponha a moldura redonda no furo, por fora.\nTeste o botão por dentro: gire a moldura até ele correr sem raspar.\nCole só a moldura, com duas gotinhas, e espere secar.\nPonha o botão por dentro e deslize a chave por baixo até passar o ressalto.\nAperte algumas vezes: tem de dar clique.\nOs dois cabos dele encaixam nas colunas 14 e 15.",
    "moves": [
     {
      "add": "moldura_botao",
@@ -1832,7 +2253,7 @@
   },
   {
    "title": "Monte a tela",
-   "note": "Vidro para fora, com a boca do cartão para cima.\nEntre com a tela inclinada: a borda de baixo vai primeiro, debaixo dos dois ganchos. Depois encoste em cima, até os quatro pinos entrarem nos furos da placa.\nDuas presilhas em cima, com M3 × {parafuso.length as length}.\nPara tirar, solte só as duas presilhas.",
+   "note": "Vidro para fora, com a boca do cartão para cima.\nEntre com a tela inclinada: a borda de baixo vai primeiro, debaixo dos dois ganchos. Depois encoste em cima, até os quatro pinos entrarem nos furos da placa.\nDuas presilhas em cima, com M3 × {parafuso.length as length}.\nPara tirar, solte só as duas presilhas.\nOs 8 cabos vão nas colunas 48 a 55, e os 4 do cartão nas 43 a 46.",
    "moves": [
     {
      "add": [
@@ -1896,7 +2317,7 @@
   },
   {
    "title": "Monte o encoder",
-   "note": "Os cinco pinos ficam para baixo.\nO eixo sai pelo furo redondo.\nDuas presilhas, com M3 × {parafuso.length as length}.",
+   "note": "Os cinco pinos ficam para baixo.\nO eixo sai pelo furo redondo.\nDuas presilhas, com M3 × {parafuso.length as length}.\nOs 5 cabos vão nas colunas 2 a 6: GND, +, SW, DT e CLK.",
    "moves": [
     {
      "add": "eixo",
@@ -1937,7 +2358,7 @@
   },
   {
    "title": "Encaixe a entrada USB-C",
-   "note": "Ela fica do lado do dial.\nEla vai na prateleira, com a boca virada para o furo da lateral.\nPonha a moldura por fora: ela centra a entrada.\nTeste com um cabo, que tem de entrar até o fim.\nFixe a placa com cola quente e a moldura com cola instantânea.",
+   "note": "Ela fica do lado do dial.\nEla vai na prateleira, com a boca virada para o furo da lateral.\nPonha a moldura por fora: ela centra a entrada.\nTeste com um cabo, que tem de entrar até o fim.\nFixe a placa com cola quente e a moldura com cola instantânea.\nOs 5 V e o GND dela vão no borne de entrada.",
    "moves": [
     {
      "add": "usb_c",

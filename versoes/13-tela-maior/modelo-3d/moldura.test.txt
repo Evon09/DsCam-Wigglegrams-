@@ -1,6 +1,6 @@
 {
  "title": "Moldura, 2 parafusos",
- "format": "5.161",
+ "format": "5.163",
  "target": 2,
  "body": "modulo.moldura",
  "inputs": [
@@ -8,10 +8,10 @@
  ],
  "partMaterial": "PLA",
  "madeFor": {
-  "loads": "source=d1aggcl2166136261;axis=z;parts=01cp6,1,0 0wxgb,1,0 44g02,5,0 4elfe,1,0 51qw0,1,0 5spd7,1,0 65kg9,1,1 66m3b,1,0 68v5c,1,0 6gzzz,1,0 6himj,10,2 7cpjq,1,0 991gl,1,0 9n6hj,5,0 abdxh,8,0 c9zxe,1,0 cbcwa,1,0 chh9t,1,0 ddp48,1,1 dtnci,1,0 e1awd,5,0 gt478,1,0 hcizz,1,0 hnn9l,1,1 isle4,1,0 ixyjz,1,0 j54vp,1,0 jbwy5,1,0 k22pa,1,0 l4yzy,1,0 l51km,1,0 mtboz,2,0 nxl3s,4,0 oi4hr,1,0 ougym,1,0 pk2gu,1,0 qvlsr,1,0 rbbp3,1,0 rxbrb,1,0 sxxx9,1,0 syafi,1,0 trcmv,1,0 trp07,1,0 vdu8m,5,0 y568m,1,0 yth2o,1,0;65kg9:contact=-84,84,-84,84 -23.6,-13.9,-16,-13.9 -77.7,-7.3,-77.7,-7.3;6himj:contact=-84,84,-61.9,56.3,-56.3,61.9 -23.6,-13.9,-21.6,-21.6,-13.9,-13.9 -77.7,-7.3,-45.3,-45.3,-39.7,-39.7;ddp48:contact=-84,84,-38,35.4 -23.6,-13.9,-23.6,-13.9 -77.7,-7.3,-75,-22.1;hnn9l:contact=-84,84,-55.5,55.5 -23.6,-13.9,-23.6,-13.9 -77.7,-7.3,-75,-10;6himj:material=304 stainless;modulo.moldura.edge_t @ modulo.moldura.edge_t:mm1:4 @ modulo.moldura.edge_t=4;hnn9l:layout=7220,0,0,5.5,-42.5,168,9.7,70.4;#=1ik5ygo",
+  "loads": "source=debqau52166136261;axis=z;parts=01cp6,1,0 0wxgb,1,0 44g02,5,0 4elfe,1,0 51qw0,1,0 5spd7,1,0 65kg9,1,1 66m3b,1,0 68v5c,1,0 6gzzz,1,0 6himj,10,2 7cpjq,1,0 991gl,1,0 9n6hj,5,0 abdxh,8,0 aym77,1,0 c9zxe,1,0 cbcwa,1,0 chh9t,1,0 ddp48,1,1 dtnci,1,0 e1awd,5,0 gt478,1,0 hcizz,1,0 hnn9l,1,1 isle4,1,0 ixyjz,1,0 j54vp,1,0 jbwy5,1,0 k22pa,1,0 l4yzy,1,0 l51km,1,0 mtboz,2,0 nxl3s,4,0 oi4hr,1,0 ougym,1,0 pk2gu,1,0 qvlsr,1,0 rbbp3,1,0 rxbrb,1,0 sxxx9,1,0 syafi,1,0 trcmv,1,0 trp07,1,0 vdu8m,5,0 y568m,1,0 yth2o,1,0;65kg9:contact=-84,84,-84,84 -23.6,-13.9,-16,-13.9 -77.7,-7.3,-77.7,-7.3;6himj:contact=-84,84,-61.9,56.3,-56.3,61.9 -23.6,-13.9,-21.6,-21.6,-13.9,-13.9 -77.7,-7.3,-45.3,-45.3,-39.7,-39.7;ddp48:contact=-84,84,-38,35.4 -23.6,-13.9,-23.6,-13.9 -77.7,-7.3,-75,-22.1;hnn9l:contact=-84,84,-55.5,55.5 -23.6,-13.9,-23.6,-13.9 -77.7,-7.3,-75,-10;6himj:material=304 stainless;modulo.moldura.edge_t @ modulo.moldura.edge_t:mm1:4 @ modulo.moldura.edge_t=4;hnn9l:layout=7220,0,0,5.5,-42.5,168,9.7,70.4;#=l7rslo",
   "touches": "0=1;0:6himj=1;1=1;1:6himj=1;2=1;2:hnn9l=1;3=1;3:hnn9l=1",
   "strength": "formed=",
-  "answer": "source=d1aggcl2166136261;axis=z;solid=542808749;strength=3098537693;up=[0,0,1];asked=3956292321;seconds=22"
+  "answer": "source=debqau52166136261;axis=z;solid=542808749;strength=3098537693;up=[0,0,1];asked=3956292321;seconds=34"
  },
  "partBox": [
   [-84,-23.6,-77.7],

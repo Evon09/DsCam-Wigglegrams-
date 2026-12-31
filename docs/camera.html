@@ -2,10 +2,10 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Câmera de 5 lentes</title>
-<meta name="description" content="Interactive wiring for a 5-lens camera: five OV7670 on one ESP32-S3. Click any wire or pin, with parts list, prices and step-by-step build.">
+<title>Circuito e montagem da dsiCam</title>
+<meta name="description" content="Build a 5-lens camera step by step in 3D: a compact perfboard with five OV7670 on one ESP32-S3, every hole and wire, parts list and prices.">
 <meta property="og:title" content="dsiCam circuit, wire by wire">
-<meta property="og:description" content="Interactive wiring for a 5-lens camera: five OV7670 on one ESP32-S3. Click any wire or pin, with parts list, prices and step-by-step build.">
+<meta property="og:description" content="Build a 5-lens camera step by step in 3D: a compact perfboard with five OV7670 on one ESP32-S3, every hole and wire, parts list and prices.">
 <meta property="og:image" content="https://evon09.github.io/DsCam-Wigglegrams-/docs/img/social.png">
 <meta property="og:url" content="https://evon09.github.io/DsCam-Wigglegrams-/docs/camera.html">
 <meta name="twitter:card" content="summary_large_image">
@@ -34,23 +34,6 @@ button:disabled{opacity:.4;cursor:default}
 :focus-visible{outline:3px solid var(--hot);outline-offset:2px}
 .bar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
 .bar .sp{flex:1}
-.work{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:16px;align-items:stretch}
-#stage{overflow:auto;background:var(--mat);border-radius:16px;height:min(80vh,900px);min-height:440px;cursor:grab}
-#stage.drag{cursor:grabbing;user-select:none}
-#stage svg{display:block;margin:0 auto}
-aside{background:var(--bg);border-radius:16px;padding:18px;display:flex;flex-direction:column;overflow:auto;max-height:min(80vh,900px)}
-aside ul,aside ol{margin:6px 0 12px;padding-left:20px}aside li{margin:3px 0}
-aside .bar{margin:auto 0 0;padding-top:12px}
-.sw{display:inline-block;width:44px;height:10px;border-radius:6px;vertical-align:middle;margin-right:8px;border:1px solid var(--soft)}
-.note{color:var(--soft);font-size:15px}
-.seg,.pin,.part{transition:opacity .18s}
-.seg,.pin,.act{cursor:pointer}
-.dim{opacity:.09}.half{opacity:.4}
-.part.dim{opacity:.22}
-.seg .c{stroke-width:3.8}.seg .o{stroke:#0008;stroke-width:6}.seg .h{stroke:transparent;stroke-width:13}
-.seg.hit .c{stroke-width:6.5}.seg.hit .o{stroke:#fff;stroke-width:11}
-.pin.hit circle{stroke:#fff;stroke-width:4;r:7}
-.lens .glow{opacity:0}.lens.on .glow{opacity:1}
 svg text{font-family:"M PLUS Rounded 1c","Segoe UI",sans-serif;font-weight:700}
 .parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px;margin-top:14px}
 .pt{display:grid;grid-template-columns:44px 74px minmax(0,1fr) 92px;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
@@ -74,44 +57,61 @@ td button{min-height:40px;padding:2px 12px;font-size:15px}
 .care{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 36px;margin-top:16px}
 .care p{margin:0}
 .alt{background:var(--card)}
+.guia{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px}
+.palco{position:relative;background:light-dark(#dff1f5,#0a1a1f);border-radius:16px;height:min(64vh,600px);min-height:420px;overflow:hidden}
+.palco>canvas{position:absolute;inset:0;display:block;cursor:grab;outline-offset:-4px;border-radius:16px}.palco>canvas:active{cursor:grabbing}
+.vistas{position:absolute;left:12px;top:12px;right:12px;display:flex;flex-wrap:wrap;gap:8px;pointer-events:none}.vistas button{pointer-events:auto;min-height:40px;padding:4px 12px;font-size:15px}
+.nome{position:absolute;left:12px;right:12px;bottom:12px;margin:0;max-width:none;pointer-events:none}.nome span{display:inline-block;background:var(--bg);border-radius:10px;padding:6px 12px;font-weight:700}
+#painel{background:var(--bg);border-radius:16px;padding:16px;display:flex;flex-direction:column;height:min(64vh,600px);min-height:420px}
+.qual{display:block}select{font:inherit;font-weight:700;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:12px;min-height:44px;padding:4px 10px;width:100%;margin-top:2px}
+#painel .corpo{flex:1;overflow:auto;margin:14px -8px 0 0;padding-right:8px}#painel h3{font-size:23px}#painel h4{font-size:16px;margin:14px 0 4px;display:flex;align-items:center;gap:8px}
+#painel ol{margin:6px 0 12px;padding-left:22px}#painel ol li{margin:6px 0}
+#painel .bar{margin:12px 0 0;flex-wrap:nowrap}#painel .bar button{flex:1}
+#painel i,td i{flex:none;display:inline-block;width:20px;height:10px;border-radius:5px;box-shadow:0 0 0 1px var(--soft)}
+.fl{list-style:none;margin:0;padding:0}.fl li{display:flex;align-items:center;border-top:1px solid var(--line)}.fl input{flex:none;width:22px;height:22px;margin:0 8px 0 2px}
+.fl button{flex:1;display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;text-align:left;border:0;border-radius:8px;background:none;padding:6px;font-weight:500}.fl button b{white-space:nowrap}.fl button span{color:var(--soft);font-size:14px}
+.fl button[aria-pressed=true]{background:var(--hot);color:var(--hotink)}.fl button[aria-pressed=true] span{color:inherit}.fl .ok b{opacity:.55}
+.semgl{padding:24px}
 .links{display:flex;gap:18px;overflow-x:auto;font-weight:700}.links a{flex:none;padding:8px 0}
-@media(max-width:1000px){.work{grid-template-columns:minmax(0,1fr)}aside{max-height:none}#stage{height:62vh}.parts,.care{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1000px){.guia{grid-template-columns:minmax(0,1fr)}.palco{height:44vh;min-height:290px}#painel{height:auto;min-height:0}#painel .corpo{max-height:none}.parts,.care{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.pt{grid-template-columns:40px 56px minmax(0,1fr) 82px;gap:8px}.pt svg{width:56px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 6em}.stack td::before{content:attr(data-l);float:left;width:5.5em;margin-left:-6em;color:var(--soft)}}
+@media(max-width:600px){.vistas{gap:6px}.vistas button{font-size:14px;padding:2px 9px}#rows tr{grid-template-columns:42px minmax(0,1fr) 62px;gap:0 6px;align-items:center}#rows td{padding:1px 0}#rows td::before{content:none}#rows td:nth-child(1){grid-area:1/1/4/2}#rows td:nth-child(2){grid-area:1/3;text-align:center}#rows td:nth-child(2)::before{content:attr(data-l) " ";float:none;margin:0;font-size:13px}#rows td:nth-child(3){grid-area:1/2}#rows td:nth-child(4){grid-area:2/2}#rows td:nth-child(5){grid-area:3/2}#rows td:nth-child(6){grid-area:2/3/4/4}#rows input{margin:6px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <nav class="site" aria-label="Páginas da dsiCam"><div><a href="../index.html">dsiCam</a><a href="modelo.html">Modelo 3D</a><a href="skins.html">Skins</a><a href="camera.html" aria-current="page">Circuito</a><a href="interface.html">Tela</a><a href="../versoes/index.html">Versões</a><a href="https://github.com/Evon09/DsCam-Wigglegrams-">GitHub</a></div></nav>
 <header class="band top"><div class="in">
-<h1>Câmera de 5 lentes</h1>
-<p>Placas em escala, com os pinos na posição real. Clique em um fio, pino ou peça. Na bancada, gire o encoder para escolher e aperte o botão de foto para abrir ou fotografar. Apertar o encoder volta.</p>
-<nav class="links" aria-label="Seções"><a href="#bancada">Bancada</a><a href="#pecas">Lista de peças</a><a href="#fios">Fio por fio</a><a href="#esquema">Esquema elétrico</a><a href="#cuidados">Antes de ligar</a><a href="interface.html">Testar a tela</a></nav>
-<div class="bar" id="bancada" role="group" aria-label="Mostrar ligações"></div>
-<div class="work">
-<div id="stage" tabindex="0" aria-label="Bancada com as placas e os fios"></div>
-<aside id="panel" aria-live="polite"></aside>
+<h1>Circuito e montagem</h1>
+<p>Tudo numa placa perfurada de 17,5 × 3,8 cm, com o ESP32 e os módulos em conectores. Siga os passos: a placa e a câmera vão se montando em 3D.</p>
+<p>Esta placa cabe na caixa 13, a da tela maior, e nas 13 skins de corpo clássico. A caixa 12 e as skins de formato próprio usam a <a href="montagem.md" id="grande">placa maior</a>, com os mesmos pinos.</p>
+<nav class="links" aria-label="Seções"><a href="#passos">Passo a passo</a><a href="#pecas">Lista de peças</a><a href="#fios">Fio por fio</a><a href="#esquema">Esquema elétrico</a><a href="#cuidados">Antes de ligar</a><a href="interface.html">Testar a tela</a></nav>
+<div class="bar" id="passos"></div>
+<div class="guia">
+<div class="palco" id="palco"><div class="vistas" role="group" aria-label="Ver a placa por outro lado"><button data-d="frente">Lado das câmeras</button><button data-d="verso">Lado do ESP</button><button data-d="passo">Vista do passo</button><button data-d="num" aria-pressed="true">Números dos furos</button></div><p class="nome" id="nome" aria-live="polite"></p></div>
+<div id="painel"></div>
 </div>
-<div class="bar"><button id="zout" aria-label="Afastar">Afastar</button><button id="zin" aria-label="Aproximar">Aproximar</button><button id="zfit">Ver tudo</button><span class="sp"></span><button id="enc">Girar encoder</button><button id="ebtn">Apertar encoder</button><button id="foto" class="go">Botão de foto</button></div>
 </div></header>
 
 <section class="band" id="pecas"><div class="in">
 <h2>Lista de peças</h2>
 <p>Marque o que já tem e troque os preços pelos que encontrar. Só o da OV7670 (2 €) é real. Os outros são estimativa.</p>
 <div class="tot"><div><strong id="tcam"></strong>a câmera completa</div><div><strong id="tfal"></strong>ainda falta comprar para a câmera</div></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
 <div class="parts" id="plist"></div>
 </div></section>
 
 <section class="band alt" id="fios"><div class="in">
 <h2>Fio por fio</h2>
-<p>Marque cada ligação depois de soldar e testar com o multímetro. <b id="fprog"></b></p>
-<label for="busca" class="note">Procurar por pino, sinal ou peça</label>
-<input type="search" id="busca" placeholder="Exemplo: GPIO40, PWDN, encoder">
-<table class="stack"><thead><tr><th>Feito</th><th>Sinal</th><th>De</th><th>Para</th><th>Ver</th></tr></thead><tbody id="rows"></tbody></table>
+<p>Cada fio com os dois furos, na ordem da montagem. Marque depois de soldar e testar com o multímetro. <b id="fprog"></b></p>
+<label for="busca" class="note">Procurar por furo, sinal ou peça</label>
+<input type="search" id="busca" placeholder="Exemplo: K24, PWDN, encoder">
+<table class="stack"><thead><tr><th>Feito</th><th>Passo</th><th>Sinal</th><th>De</th><th>Para</th><th>Ver</th></tr></thead><tbody id="rows"></tbody></table>
 </div></section>
 
 <section class="band" id="esquema"><div class="in">
 <h2>Esquema elétrico</h2>
-<p>O mesmo circuito em forma de esquema. Aqui os pinos seguem a função, não a posição na placa.</p>
+<p>O mesmo circuito em forma de esquema. Aqui os pinos seguem a função, não a posição na placa. Os oito resistores de 4k7 para 3V3 são uma peça só na placa, a rede A09-472J.</p>
 <div class="sch"><!--ESQUEMA-INI--><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 980" role="img" aria-label="Esquema elétrico da câmera"><rect width="100%" height="100%" fill="#fff"/><text xml:space="preserve" x="24" y="34" font-size="18" fill="#1a1a1a" text-anchor="start" font-weight="700">Ligações da câmera</text>
 <rect x="500" y="60" width="230" height="560" rx="4" fill="#f7f7f5" stroke="#1a1a1a" stroke-width="1.8"/>
 <text xml:space="preserve" x="615.0" y="82" font-size="14" fill="#1a1a1a" text-anchor="middle" font-weight="700">ESP32-S3 N16R8</text>
@@ -148,6 +148,8 @@ td button{min-height:40px;padding:2px 12px;font-size:15px}
 <text xml:space="preserve" x="302" y="333" font-size="12" fill="#1f4e8c" text-anchor="end" font-weight="400" font-family="Consolas,monospace">D7</text>
 <text xml:space="preserve" x="508" y="333" font-size="12" fill="#1a1a1a" text-anchor="start" font-weight="400" font-family="Consolas,monospace">GPIO18</text>
 <polyline points="310,356 500,356" fill="none" stroke="#1f4e8c" stroke-width="1.8"/>
+<rect x="388" y="350" width="34" height="12" fill="#fff" stroke="#1f4e8c" stroke-width="1.8"/>
+<text xml:space="preserve" x="405" y="346" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="400">47 Ω</text>
 <text xml:space="preserve" x="302" y="360" font-size="12" fill="#1f4e8c" text-anchor="end" font-weight="400" font-family="Consolas,monospace">XCLK</text>
 <text xml:space="preserve" x="508" y="360" font-size="12" fill="#1a1a1a" text-anchor="start" font-weight="400" font-family="Consolas,monospace">GPIO1</text>
 <polyline points="310,383 500,383" fill="none" stroke="#1f4e8c" stroke-width="1.8"/>
@@ -171,6 +173,8 @@ td button{min-height:40px;padding:2px 12px;font-size:15px}
 <circle cx="440" cy="464" r="3.6" fill="#1f4e8c"/>
 <text xml:space="preserve" x="405" y="516" font-size="11" fill="#666" text-anchor="middle" font-weight="400">4k7 para 3V3</text>
 <text xml:space="preserve" x="405" y="531" font-size="11" fill="#666" text-anchor="middle" font-weight="400">em SDA e SCL</text>
+<text xml:space="preserve" x="405" y="554" font-size="11" fill="#666" text-anchor="middle" font-weight="400">100 µF de 3V3 para GND,</text>
+<text xml:space="preserve" x="405" y="569" font-size="11" fill="#666" text-anchor="middle" font-weight="400">perto da CAM 1</text>
 <rect x="90" y="604" width="300" height="252" rx="4" fill="#f7f7f5" stroke="#1a1a1a" stroke-width="1.8"/>
 <text xml:space="preserve" x="240" y="624" font-size="14" fill="#1a1a1a" text-anchor="middle" font-weight="700">U1 MCP23017 (DIP-28)</text>
 <text xml:space="preserve" x="102" y="650" font-size="12" fill="#1f4e8c" text-anchor="start" font-weight="400" font-family="Consolas,monospace">13 SDA</text>
@@ -203,13 +207,13 @@ td button{min-height:40px;padding:2px 12px;font-size:15px}
 <polyline points="471,798 477,798" fill="none" stroke="#1a1a1a" stroke-width="2"/>
 <text xml:space="preserve" x="445" y="750" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="700">FOTO</text>
 <rect x="900" y="70" width="250" height="254" rx="4" fill="#f7f7f5" stroke="#1a1a1a" stroke-width="1.8"/>
-<text xml:space="preserve" x="1025" y="94" font-size="14" fill="#1a1a1a" text-anchor="middle" font-weight="700">Sua tela TFT 1,8 pol + cartão</text>
+<text xml:space="preserve" x="1025" y="94" font-size="14" fill="#1a1a1a" text-anchor="middle" font-weight="700">Tela TFT + cartão</text>
 <text xml:space="preserve" x="722" y="126" font-size="12" fill="#1a1a1a" text-anchor="end" font-weight="400" font-family="Consolas,monospace">GPIO12</text>
 <polyline points="730,122 900,122" fill="none" stroke="#1f4e8c" stroke-width="1.8"/>
 <text xml:space="preserve" x="908" y="126" font-size="12" fill="#1f4e8c" text-anchor="start" font-weight="400" font-family="Consolas,monospace">SCK e SD_SCK</text>
 <text xml:space="preserve" x="722" y="153" font-size="12" fill="#1a1a1a" text-anchor="end" font-weight="400" font-family="Consolas,monospace">GPIO11</text>
 <polyline points="730,149 900,149" fill="none" stroke="#1f4e8c" stroke-width="1.8"/>
-<text xml:space="preserve" x="908" y="153" font-size="12" fill="#1f4e8c" text-anchor="start" font-weight="400" font-family="Consolas,monospace">SDA e SD_MOSI</text>
+<text xml:space="preserve" x="908" y="153" font-size="12" fill="#1f4e8c" text-anchor="start" font-weight="400" font-family="Consolas,monospace">SDI (ou SDA) e SD_MOSI</text>
 <text xml:space="preserve" x="722" y="180" font-size="12" fill="#1a1a1a" text-anchor="end" font-weight="400" font-family="Consolas,monospace">GPIO13</text>
 <polyline points="730,176 900,176" fill="none" stroke="#1f4e8c" stroke-width="1.8"/>
 <text xml:space="preserve" x="908" y="180" font-size="12" fill="#1f4e8c" text-anchor="start" font-weight="400" font-family="Consolas,monospace">SD_MISO</text>
@@ -218,9 +222,10 @@ td button{min-height:40px;padding:2px 12px;font-size:15px}
 <text xml:space="preserve" x="908" y="207" font-size="12" fill="#1f4e8c" text-anchor="start" font-weight="400" font-family="Consolas,monospace">CS</text>
 <text xml:space="preserve" x="722" y="234" font-size="12" fill="#1a1a1a" text-anchor="end" font-weight="400" font-family="Consolas,monospace">GPIO14</text>
 <polyline points="730,230 900,230" fill="none" stroke="#1f4e8c" stroke-width="1.8"/>
-<text xml:space="preserve" x="908" y="234" font-size="12" fill="#1f4e8c" text-anchor="start" font-weight="400" font-family="Consolas,monospace">A0 (é o DC)</text>
+<text xml:space="preserve" x="908" y="234" font-size="12" fill="#1f4e8c" text-anchor="start" font-weight="400" font-family="Consolas,monospace">DC (ou A0)</text>
 <text xml:space="preserve" x="722" y="261" font-size="12" fill="#1a1a1a" text-anchor="end" font-weight="400" font-family="Consolas,monospace">GPIO9</text>
 <polyline points="730,257 900,257" fill="none" stroke="#1f4e8c" stroke-width="1.8"/>
+<text xml:space="preserve" x="815" y="272" font-size="11" fill="#666" text-anchor="middle" font-weight="400">4k7 para 3V3</text>
 <text xml:space="preserve" x="908" y="261" font-size="12" fill="#1f4e8c" text-anchor="start" font-weight="400" font-family="Consolas,monospace">SD_CS</text>
 <polyline points="860,284 900,284" fill="none" stroke="#1f4e8c" stroke-width="1.8"/>
 <text xml:space="preserve" x="854" y="288" font-size="12" fill="#1f4e8c" text-anchor="end" font-weight="400">U1 pino 1</text>
@@ -314,49 +319,39 @@ td button{min-height:40px;padding:2px 12px;font-size:15px}
 <polyline points="860,946 900,946" fill="none" stroke="#1a1a1a" stroke-width="1.8"/>
 <text xml:space="preserve" x="854" y="950" font-size="12" fill="#1a1a1a" text-anchor="end" font-weight="400">GND</text></svg><!--ESQUEMA-FIM--></div>
 </div></section>
-
 <section class="band alt" id="cuidados"><div class="in">
 <h2>Antes de ligar</h2>
 <div class="care">
 <div style="grid-column:1/-1"><h3>Compre a impressora na versão TTL</h3><p>A QR701 existe em TTL e em RS232, e as duas são iguais por fora. O sinal da RS232 pode chegar a uns 12 V e queima o ESP. Mesmo com a TTL, meça o TXD antes de ligar: tem de dar perto de 3,3 V. Se der 5 V ou negativo, não ligue.</p></div>
 <div><h3>Confira a serigrafia da OV7670</h3><p>A ordem dos 18 pinos segue a versão mais comum do módulo, mas existem variantes, e vista pelo outro lado a ordem fica espelhada. Vale o que estiver escrito na sua placa.</p></div>
-<div><h3>Há dois SDA diferentes</h3><p>O pino SDA da sua tela é o dado do SPI e vai no GPIO11. O SDA das câmeras e do MCP23017 fica no GPIO40. Trocar os dois não queima nada, mas nada aparece.</p></div>
+<div><h3>Câmera com resistores próprios</h3><p>Algumas OV7670 já trazem dois resistores de 4,7 kΩ em SDA e SCL. Com cinco delas o sinal fica pesado e o MCP23017 pode falhar. Se a busca I²C falhar com as câmeras encaixadas, tire esses resistores de quatro delas.</p></div>
+<div><h3>Há dois SDA diferentes</h3><p>Em algumas telas o pino de dados se chama SDA em vez de SDI. Ele é do SPI e vai no GPIO11. O SDA das câmeras e do MCP23017 fica no GPIO40. Trocar os dois não queima nada, mas nada aparece.</p></div>
 <div><h3>Tela em 3,3 V primeiro</h3><p>Em 3,3 V não há risco de queimar. Se a imagem ficar escura, veja se o módulo aceita 5 V no VCC antes de mudar.</p></div>
 <div><h3>Encoder em 3,3 V</h3><p>O KY-040 tem resistores ligados ao pino +. Com 5 V nele, os pinos do ESP receberiam 5 V.</p></div>
 <div><h3>Força da impressora</h3><p>Sai direto da entrada USB, com fio grosso, e nunca do pino 5V do ESP. No J1, os 5 V e o GND usam dois pinos cada, para aguentar a corrente. Polaridade trocada queima a impressora.</p></div>
-<div><h3>Fios de imagem curtos</h3><p>Monte o ESP atrás da CAM 3, no meio. Nenhum fio de câmera deve passar muito de 10 cm.</p></div>
+<div><h3>Fios de imagem curtos</h3><p>O ESP fica atrás das câmeras 2 e 3 para os fios serem curtos. Corte cada um no tamanho, sem sobra.</p></div>
 <div><h3>Flash: só durante a foto</h3><p>O LED de 3 W esquenta. No programa, apague depois da foto e nunca passe de 5 segundos, porque o plástico amolece. Também não acenda enquanto imprime: os dois juntos podem derrubar o power bank.</p></div>
-<div><h3>Ainda não foi testado</h3><p>O circuito não foi montado. O ponto incerto é se VSYNC e HREF também se soltam quando a câmera desliga. O passo 5 da montagem existe para descobrir isso.</p></div>
+<div><h3>Ainda não foi testado</h3><p>O circuito não foi montado. O ponto incerto é se VSYNC e HREF também se soltam quando a câmera desliga. O passo 17 da montagem existe para descobrir isso.</p></div>
 <div><h3>Tempo entre as fotos</h3><p>As cinco devem levar de 0,7 a 1,5 segundo. É uma estimativa: quem posa precisa ficar parado.</p></div>
-<div><h3>Na caixa fica mais apertado</h3><p>Aqui está tudo aberto, para enxergar os fios. Na caixa 3D a placa é cortada em 18,2 × 6,2 cm, com as câmeras de um lado e o ESP do outro.</p></div>
 </div>
 </div></section>
 
-<script src="temas.js"></script>
-<script src="tela.js"></script>
+<script src="lib/three.min.js"></script>
+<script src="ver3d.js"></script>
+<script src="placa.js"></script>
+<script src="placa3d.js"></script>
+<script src="guia3d.js"></script>
 <script>
 {
 const P=15.24,$=i=>document.getElementById(i),f=n=>+n.toFixed(1);
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('cam5.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('cam5.'+k,JSON.stringify(v))}catch{}}};
-
-/* ---------- sinais ---------- */
-const COL={D0:'#8d5a35',D1:'#e23b3b',D2:'#f28a1c',D3:'#f5d327',D4:'#3fae4f',D5:'#3b7de0',D6:'#9b59d0',D7:'#a9b0b5',XCLK:'#ffffff',PCLK:'#19c3c9',VSYNC:'#ff8ac2',HREF:'#b7e04a',SDA:'#4aa3ff',SCL:'#ffe45c','3V3':'#ff6a3d','5V':'#e0142d',GND:'#15181a',PW1:'#ff9ec7',PW2:'#ffb46b',PW3:'#ffe98a',PW4:'#a8e6a1',PW5:'#a5c8ff',CS:'#3fae4f',DC:'#f28a1c',SDI:'#3b7de0',SCK:'#f5d327',MISO:'#9b59d0',SDCS:'#a9b0b5',RST:'#ffffff',CLK:'#19c3c9',DT:'#ff8ac2',SW:'#b7e04a',FOTO:'#ff3f7f',RXD:'#ffffff',TXD:'#b7e04a',FLASH:'#c7a6ff'};
-const TXT={XCLK:'Relógio que o ESP manda para a câmera. Comece em 10 MHz.',PCLK:'Marca a hora certa de ler cada byte da imagem.',VSYNC:'Avisa que começou um quadro novo. Na placa pode estar como VS.',HREF:'Avisa que a linha da imagem é válida. Na placa pode estar como HS.',SDA:'Dados de configuração. As câmeras e o MCP23017 dividem este fio, com um resistor de 4,7 kΩ para 3V3. Não é o pino SDA da tela.',SCL:'Relógio da configuração. As câmeras e o MCP23017 dividem este fio, com um resistor de 4,7 kΩ para 3V3.','3V3':'Alimentação de 3,3 V, vinda do regulador do ESP. O RESET das câmeras também fica aqui.','5V':'Vem da entrada USB. Vai com fio grosso para a impressora e passa pelo diodo antes do ESP. Também alimenta o flash.',FLASH:'Acende o flash. Só fica em nível alto durante a foto. O resistor de 4,7 kΩ para GND deixa o flash apagado quando a câmera liga.',GND:'Terra. Todas as placas precisam estar no mesmo GND.',CS:'Escolhe a tela no barramento SPI.',DC:'Diz à tela se chega comando ou imagem. Na sua tela o pino se chama A0.',SDI:'Dados para a tela e para o cartão, no mesmo fio. Na sua tela o pino se chama SDA, mas não é o SDA das câmeras.',SCK:'Relógio da tela e do cartão, no mesmo fio.',MISO:'Leitura do cartão. É um dos 4 furos soltos no lado do cartão.',SDCS:'Escolhe o cartão no barramento SPI.',RST:'Reinício da tela, feito pelo MCP23017.',CLK:'Giro do encoder, primeiro contato.',DT:'Giro do encoder, segundo contato. Mostra o sentido.',SW:'Apertar o encoder: confirma. Segurar: volta.',FOTO:'Botão de foto. Apertado, liga o pino ao GND.',RXD:'O ESP envia a foto por aqui, direto para a impressora TTL.',TXD:'Resposta da impressora TTL. Passa por 1 kΩ antes do ESP. Meça antes de ligar: tem de dar perto de 3,3 V.'};
-for(let i=0;i<8;i++)TXT['D'+i]='Um dos 8 fios da imagem. É comum às cinco câmeras: só a que está ligada usa o fio.';
-for(let i=1;i<6;i++)TXT['PW'+i]=`Liga e desliga a CAM ${i}. Nível alto desliga. O resistor de 4,7 kΩ faz a câmera começar desligada.`;
-const NAME={SDCS:'CS do cartão',SDI:'SDA da tela (MOSI)',RST:'RST da tela',CLK:'Encoder CLK',DT:'Encoder DT',SW:'Encoder SW',FOTO:'Botão de foto',RXD:'Dados para a impressora (3,3 V)',TXD:'Resposta da impressora (3,3 V)',FLASH:'Sinal do flash',CS:'CS da tela',DC:'A0 da tela (DC)'};
-for(let i=1;i<6;i++)NAME['PW'+i]='PWDN da CAM '+i;
-const nm=k=>NAME[k]||k,base=k=>k.split(':')[0];
-const GR={cam:'Câmeras',pw:'Liga e desliga',tela:'Tela e cartão',ctl:'Encoder e botão',prn:'Impressora',flash:'Flash',en:'Energia'};
+const base=k=>k.split(':')[0];
 
 /* ---------- desenho ---------- */
-let S=[],PINS=[],WIRES=[],reg=true;
+const PINS=[],reg=false;
 const rnd=(p,r=7)=>{let d=`M${f(p[0][0])} ${f(p[0][1])}`;for(let i=1;i<p.length-1;i++){const[a,b,c]=[p[i-1],p[i],p[i+1]],u=(q)=>{const L=Math.hypot(q[0]-b[0],q[1]-b[1])||1,k=Math.min(r,L/2)/L;return[f(b[0]+(q[0]-b[0])*k),f(b[1]+(q[1]-b[1])*k)]},s=u(a),e=u(c);d+=`L${s}Q${f(b[0])} ${f(b[1])} ${e}`}const z=p[p.length-1];return d+`L${f(z[0])} ${f(z[1])}`};
-const wire=(net,g,step,pts,fat)=>{const p=pts.map(q=>[+q[0],+q[1]]);WIRES.push({net,pts:p});const d=rnd(p),b=base(net);S.push(`<g class="seg" data-net="${b}" data-g="${g}" data-step="${step}"><path class="o" d="${d}" fill="none" ${fat?'style="stroke-width:11"':''}/><path class="c" d="${d}" fill="none" stroke="${COL[b]}" ${fat?'style="stroke-width:8"':''}/><path class="h" d="${d}" fill="none"/></g>`)};
-const dot=(net,g,step,x,y)=>S.push(`<g class="seg" data-net="${base(net)}" data-g="${g}" data-step="${step}"><circle cx="${f(x)}" cy="${f(y)}" r="5" fill="#d9dee0" stroke="#5b6468"/></g>`);
 const pin=(x,y,net,who,lab,o={})=>{if(reg)PINS.push({x,y,net,who,lab});const sq=o.sq?`<rect x="${f(x-5.2)}" y="${f(y-5.2)}" width="10.4" height="10.4" rx="1.5" fill="#1c1d20"/>`:'';return `<g class="pin" data-net="${net?base(net):''}" data-who="${who}" data-lab="${lab}">${sq}<circle cx="${f(x)}" cy="${f(y)}" r="3.8" fill="#e9c25a" stroke="#7a5a12" stroke-width="1"/><circle cx="${f(x)}" cy="${f(y)}" r="7.4" fill="transparent"/></g>`};
 const tx=(x,y,t,s=9,c='#fff',a='start',e='')=>`<text x="${f(x)}" y="${f(y)}" font-size="${s}" fill="${c}" text-anchor="${a}" ${e}>${t}</text>`;
-const part=(id,step,g,svg)=>`<g class="part" data-part="${id}" data-step="${step}" data-g="${g}">${svg}</g>`;
 const rect=(x,y,w,h,c,r=0,e='')=>`<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" rx="${r}" fill="${c}" ${e}/>`;
 const sh=(x,y,w,h,r=6)=>rect(x+7,y+9,w,h,'#0004',r);
 const hole=(x,y,r=8)=>`<circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="#cfd6d8" stroke="#8a9599" stroke-width="2.5"/>`;
@@ -425,207 +420,63 @@ function usbc(x,y){return sh(x,y,84,84,4)+rect(x,y,84,84,'#16171a',4)+rect(x+44,
 function printer(x,y,live){return sh(x,y,333,195,14)+rect(x,y,333,195,'#26282c',14,'stroke="#0f1012" stroke-width="2"')+rect(x+8,y+30,317,157,'#303338',12)+rect(x+34,y+36,222,112,'#3b3f45',8,'stroke="#1b1d20" stroke-width="2"')+rect(x+34,y+40,222,5,'#ffffff22',2)+rect(x+272,y+42,26,58,'#1b1d20',5)+rect(x+275,y+46,20,24,'#54595f',3)+[50,55,60,65].map(k=>rect(x+278,y+k,14,2,'#22252a')).join('')+rect(x+75,y+152,184,11,'#0b0c0d',4)+(live?`<g id="paper"></g>`:rect(x+80,y+157,174,34,'#fff'))+`<circle cx="${x+285}" cy="${y+122}" r="4" fill="#5dff8b"/><circle cx="${x+285}" cy="${y+150}" r="11" fill="#1b1d20" stroke="#5b6066" stroke-width="2"/>`+tx(x+145,y+99,'QR701 TTL, 58 mm',18,'#aab2b6','middle')+rect(x+PJ-360,y+7,4.5*P+20,18,'#f3f1ea',3)+PIM.map(q=>pin(x+PJ-350+q[2],y+16,q[0],'Impressora',q[1])).join('')}
 const PRY=1330;
 
-/* ---------- cena ---------- */
-const by=j=>285+j*P,BUS=['3V3','GND','D7','D6','D5','D4','D3','D2','D1','D0','HREF','VSYNC','PCLK','XCLK','SDA','SCL'],camStep=[6,5,4,6,6];
-const bi=n=>BUS.indexOf(n);
-S.push(part('perf',3,'cam',sh(150,20,1320,600,6)+rect(150,20,1320,600,'#c08f4e',6,'stroke="#7f5a28" stroke-width="2"')+rect(158,28,1304,584,'url(#pf)')));
-S.push('<g>'+rect(1236,584,226,28,'#c08f4e',4)+tx(1455,604,'Placa perfurada 10 × 22 cm',16.5,'#3d2a0e','end')+'</g>');
-/* barramento */
-const bs=n=>/^(3V3|GND|SDA|SCL)$/.test(n)?3:4;
-BUS.forEach((n,j)=>wire(n,'cam',bs(n),[[215,by(j)],[n==='SDA'?1275:n==='GND'||j>1&&j<14?1212:1300,by(j)]]));
-for(let i=0;i<5;i++)for(let k=0;k<9;k++)for(const[a,yy,o]of[[OVA[k],YA,-P/2],[OVB[k],YB,0]]){const n=ovNet(a,i),X=colx(i,k);if(a==='PWDN')continue;const Y=by(bi(n));wire(n,'cam',camStep[i],[[X,yy],[X+o,yy+P/2],[X+o,Y]]);dot(n,'cam',camStep[i],X+o,Y)}
-/* PWDN com resistor */
-for(let i=0;i<5;i++){const n='PW'+(i+1),X=colx(i,8),st=camStep[i],ch=632+9*(4-i),V=1160+11*(4-i),r=7-i;
-wire(n,'pw',st,[[X,YB],[X,ch],[V,ch],[V,my(r)],[MX+45.7,my(r)]]);
-wire(n,'pw',st,[[X,353.6],[X+22,353.6],[X+22,344]]);wire('3V3','pw',st,[[X+22,by(0)],[X+22,296]]);dot(n,'pw',st,X,353.6);
-S.push(part('r47',st,'pw',res(X+22,320,1,R47)))}
-/* I2C: resistores e MCP */
-wire('SDA','cam',3,[[1275,by(14)],[1275,344]]);wire('3V3','cam',3,[[1275,by(0)],[1275,296]]);wire('SCL','cam',3,[[1300,by(15)],[1300,344]]);wire('3V3','cam',3,[[1300,by(0)],[1300,296]]);
-S.push(part('r47',3,'cam',res(1275,320,1,R47)+res(1300,320,1,R47)));
-/* ESP ao barramento */
-for(let i=0;i<8;i++){const x=[629,618,607,596,566,554,542,530][i],q=colx(1,7)-i*P/2,Y=by(bi('D'+i)),J=530+9*i;wire('D'+i,'cam',4,[[q,Y],[q,J],[x,J],[x,ey(3+i)],[EL,ey(3+i)]]);dot('D'+i,'cam',4,q,Y)}
-['XCLK','PCLK','VSYNC','HREF'].forEach((n,i)=>{const x=842+10*i;wire(n,'cam',4,[[x,by(bi(n))],[x,ey(3+i)],[ER,ey(3+i)]]);dot(n,'cam',4,x,by(bi(n)))});
-['SDA','SCL'].forEach((n,i)=>{const x=[882,colx(3,1)-P/2][i];wire(n,'cam',3,[[x,by(bi(n))],[x,ey(7+i)],[ER,ey(7+i)]]);dot(n,'cam',3,x,by(bi(n)))});
-wire('3V3','en',3,[[641,by(0)],[641,ey(0)],[EL,ey(0)]]);dot('3V3','en',3,641,by(0));
-wire('GND','en',3,[[831,by(1)],[831,ey(0)],[ER,ey(0)]]);dot('GND','en',3,831,by(1));
-/* MCP */
-[['3V3',1062,8,1029,560],['GND',1050,9,1018,545],['SCL',994,11],['SDA',982,12]].forEach(([n,x,r,x2,J])=>{const g=n[0]==='S'?'cam':'en';wire(n,g,3,[[x,by(bi(n))],...(J?[[x,J],[x2,J]]:[]),[x2||x,my(r)],[MX,my(r)]]);dot(n,g,3,x,by(bi(n)))});
-wire('3V3','en',3,[[MX+45.7,my(10)],[1148,my(10)],[1148,1000],[1029,1000],[1029,my(8)]]);
-wire('GND','en',3,[[MX+45.7,my(11)],[1139,my(11)],[1139,985],[1018,985],[1018,my(9)]]);wire('GND','en',3,[[MX+45.7,my(12)],[1139,my(12)]]);wire('GND','en',3,[[MX+45.7,my(13)],[1139,my(13)]]);
-/* tela e cartao */
-wire('RST','tela',3,[[MX,my(0)],[1060,my(0)],[1060,690],[508,690],[508,ty(4)],[TP,ty(4)]]);
-wire('3V3','tela',2,[[EL,ey(1)],[494,ey(1)],[494,ty(0)],[TP,ty(0)]]);wire('3V3','tela',2,[[494,ty(0)],[494,ty(7)],[TP,ty(7)]]);
-wire('SCK','tela',2,[[TP,ty(1)],[594,ty(1)],[594,ey(17)],[EL,ey(17)]]);wire('SDI','tela',2,[[TP,ty(2)],[606,ty(2)],[606,ey(16)],[EL,ey(16)]]);
-wire('DC','tela',2,[[TP,ty(3)],[618,ty(3)],[618,ey(19)],[EL,ey(19)]]);wire('CS','tela',2,[[TP,ty(5)],[630,ty(5)],[630,ey(15)],[EL,ey(15)]]);
-wire('GND','tela',2,[[EL,ey(21)],[582,ey(21)],[582,ty(6)],[TP,ty(6)]]);
-[['SCK',594,17,1],['MISO',534,18],['SDI',606,16,1],['SDCS',570,14]].forEach(([n,x,e,junta],r)=>{const L=TX0-20-13*(3-r),B=1118+12*(3-r),p=[[TX0+12,sy(r)],[L,sy(r)],[L,B],[x,B],[x,ey(e)]];if(!junta)p.push([EL,ey(e)]);wire(n,'tela',2,p);if(junta)dot(n,'tela',2,x,ey(e))});
-/* encoder e botao */
-wire('CLK','ctl',3,[[ER,ey(16)],[905,ey(16)],[905,ky(0)],[938,ky(0)]]);wire('DT','ctl',3,[[ER,ey(17)],[893,ey(17)],[893,ky(1)],[938,ky(1)]]);
-wire('SW','ctl',3,[[MX,my(2)],[1036,my(2)],[1036,1018],[917,1018],[917,ky(2)],[938,ky(2)]]);
-wire('3V3','ctl',3,[[1029,1000],[1029,1029],[925,1029],[925,ky(3)],[938,ky(3)]]);
-wire('GND','ctl',3,[[ER,ey(20)],[881,ey(20)],[881,ky(4)],[938,ky(4)]]);
-wire('FOTO','ctl',3,[[MX,my(1)],[1048,my(1)],[1048,1012],[1160,1012],[1160,1086],[1174,1086]]);
-wire('GND','ctl',3,[[1258,1086],[1272,1086],[1272,1176],[881,1176],[881,ky(4)]]);
-/* energia */
-wire('5V','en',7,[[1019,1275],[958,1275],[958,1215],[PJ+4*P,1215],[PJ+4*P,PYC]],1);wire('5V','en',7,[[PJ+5*P,1215],[PJ+5*P,PYC]],1);dot('5V','en',7,PJ+5*P,1215);
-wire('GND','en',7,[[1019,1305],[940,1305],[940,1245],[PJ+2*P,1245],[PJ+2*P,PYC]],1);wire('GND','en',7,[[PJ+3*P,1245],[PJ+3*P,PYC]],1);dot('GND','en',7,PJ+3*P,1245);
-wire('5V','en',7,[[708,1215],[708,1150],[700,1150]]);wire('5V:esp','en',7,[[656,1150],[640,1150],[640,ey(20)],[EL,ey(20)]]);
-wire('GND','en',7,[[ER,ey(21)],[830,ey(21)],[830,1245]]);dot('GND','en',7,830,1245);dot('5V','en',7,708,1215);
-/* impressora */
-wire('RXD','prn',8,[[EL,ey(11)],[558,ey(11)],[558,1216],[PJ+P,1216],[PJ+P,PYC]]);
-wire('TXD:esp','prn',8,[[EL,ey(12)],[546,ey(12)],[546,1230],[516,1230]]);wire('TXD:prn','prn',8,[[464,1230],[452,1230],[452,1246],[PJ,1246],[PJ,PYC]]);
-PJ1.forEach((q,i)=>{const d=PIM.find(k=>k[0]===q[0]),X=PJ+d[2];wire(q[0],'prn',8,[[PJ+i*P,PYC],[PJ+i*P,1298],[X,1298],[X,PRY+16]],i>1)});
-/* flash */
-wire('FLASH','flash',9,[[MX,my(3)],[1070,my(3)],[1070,738],[1270,738],[1270,FJY],[FJX,FJY]]);wire('FLASH','flash',9,[[1270,FJY],[1270,940]]);wire('GND','flash',9,[[1270,988],[1270,1002],[1296,1002]]);
-wire('5V','flash',9,[[958,1220],[1284,1220],[1284,FJY+P],[FJX,FJY+P]]);wire('GND','flash',9,[[940,1250],[940,1232],[1296,1232],[1296,FJY+2*P],[FJX,FJY+2*P]]);
-dot('FLASH','flash',9,1270,FJY);dot('GND','flash',9,1296,1002);dot('5V','flash',9,958,1220);dot('GND','flash',9,940,1250);
-PJ3.forEach((q,i)=>wire(q[0],'flash',9,[[FJX,FJY+i*P],[1359,FJY+i*P]]));
-S.push(`<g class="part" data-part="led" data-step="9" data-g="flash">${rect(1332,830,210,170,'#ffffff14',44,'stroke="#ffffffb0" stroke-width="2.5" stroke-dasharray="8 7"')}</g>`,part('r47',9,'flash',res(1270,964,1,R47)),part('jmp',9,'flash',barraV(FJX,FJY,PJ3,'Conector J3')),part('led',9,'flash',led(1347,846,1)));
-/* pecas por cima dos fios */
-for(let i=0;i<5;i++)S.push(part('ov',camStep[i],'cam',ov(cx(i),CY,i)+tx(cx(i)+105,CY+17,'CAM '+(i+1),15,'#fff','middle')));
-S.push(part('esp',1,'en',esp(EX,EY)),part('tft',2,'tela',tft(TX0,TY0,1)),part('mcp',3,'ctl',mcp(MX,MY)),part('c104',3,'en',cer(1056,(my(8)+my(9))/2)),part('ky',3,'ctl',ky040(KX,KY)),part('btn',3,'ctl',btn(BX,BY)));
-S.push(part('dio',7,'en',dio(678,1150)),part('cap',7,'en',cap(760,1230)),part('usbc',7,'en',usbc(1010,1250)));
-S.push(part('r1k',8,'prn',res(490,1230,0,R1K)));
-S.push(part('prn',8,'prn',printer(350,PRY,1)));
-S.push(part('doca',8,'prn',doca(PJ,PYC,'Conector J1')));
-S.push(part('pb',7,'en',`<path d="M1096 1292H1160" stroke="#f4f6f6" stroke-width="13"/><path d="M1096 1292H1160" stroke="#c9d0d2" stroke-width="3"/>`+sh(1160,1243,270,108,22)+rect(1160,1243,270,108,'#f1f3f3',22,'stroke="#b9c2c5" stroke-width="2"')+tx(1295,1290,'Power bank (reduzido)',21,'#2b3a3f','middle')+tx(1295,1318,'5 V / 3 A',18,'#5b6b70','middle')+[0,1,2,3].map(i=>`<circle cx="${1262+i*22}" cy="1337" r="4" fill="#3b9cff"/>`).join('')));
-const LB=[[732,1120,'ESP32-S3 N16R8','middle',1],[312,876,'Sua tela TFT de 1,8" com cartão','middle',2],[1262,897,'U1 MCP23017','end',3],[1310,880,'J3','middle',9],[1437,1024,'Flash (opcional)','middle',9],[1258,970,'4,7 k','end',9],[1016,1204,'Encoder KY-040','middle',3],[1216,1040,'FOTO','middle',3],[722,1158,'1N5817','start',7],[800,1204,'1000 µF','start',7],[1052,1356,'Entrada USB 5 V','middle',7],[528,1290,'J1, encaixe da impressora','end',8],[704,1430,'Impressora térmica','start',8],[704,1454,'(meia escala)','start',8],[490,1212,'1 k','middle',8]];
-S.push(LB.map(([x,y,t,a,s])=>`<g class="part" data-part="" data-step="${s}">${tx(x,y,t,19,'#fff',a,'paint-order="stroke" stroke="#0007" stroke-width="4"')}</g>`).join(''));
-const DEF=`<defs><radialGradient id="fl"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#fffdf0e0"/><stop offset="1" stop-color="#fff0"/></radialGradient><linearGradient id="mt" x2="1" y2="1"><stop offset="0" stop-color="#eef1f2"/><stop offset="1" stop-color="#a9b3b7"/></linearGradient><radialGradient id="gl" cx=".4" cy=".35"><stop offset="0" stop-color="#6a7ff0"/><stop offset=".6" stop-color="#2a1e58"/><stop offset="1" stop-color="#0a0716"/></radialGradient><pattern id="pf" width="${P}" height="${P}" patternUnits="userSpaceOnUse" x="${f(colx(0,0)-P/2)}" y="${f(YA-P/2)}"><circle cx="${P/2}" cy="${P/2}" r="4.6" fill="#d9a066" stroke="#9c6a2c"/><circle cx="${P/2}" cy="${P/2}" r="2.4" fill="#4d3512"/></pattern><pattern id="gd" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0H0V60" fill="none" stroke="#fff" stroke-opacity=".16"/></pattern></defs>`;
-const VB=[40,-10,1514,1615];
-$('stage').innerHTML=`<svg id="sv" viewBox="${VB.join(' ')}">${DEF}<rect x="${VB[0]}" y="${VB[1]}" width="${VB[2]}" height="${VB[3]}" fill="url(#gd)"/>${S.join('')}</svg>`;
-reg=false;
+$('defs').innerHTML=`<linearGradient id="mt" x2="1" y2="1"><stop offset="0" stop-color="#eef1f2"/><stop offset="1" stop-color="#a9b3b7"/></linearGradient><radialGradient id="gl" cx=".4" cy=".35"><stop offset="0" stop-color="#6a7ff0"/><stop offset=".6" stop-color="#2a1e58"/><stop offset="1" stop-color="#0a0716"/></radialGradient><radialGradient id="fl"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff0"/></radialGradient><pattern id="pf" width="${P}" height="${P}" patternUnits="userSpaceOnUse"><circle cx="${P/2}" cy="${P/2}" r="4.8" fill="#cfd6d8"/><circle cx="${P/2}" cy="${P/2}" r="2.4" fill="#0a1712"/></pattern>`;
 
-/* ---------- passos ---------- */
-const STEPS=[
-['Teste o ESP sozinho',['Ligue o ESP32-S3 no computador, na porta UART.','Grave o código deste passo.','No monitor serial, confirme 8 MB de PSRAM.'],'Só avance se o ESP gravar e mostrar a PSRAM.',['01-esp']],
-['Tela e cartão',['Ligue VCC e LED em 3V3 e o GND.','Ligue SCK, SDA, CS e A0. O SDA da tela vai no GPIO11, não no fio SDA das câmeras.','No lado do cartão, puxe SCK e MOSI dos mesmos fios da tela. Depois ligue SD_MISO e SD_CS.'],'A tela mostra uma cor cheia e o cartão grava um arquivo. Até o passo 3, ligue o RESET da tela em 3V3.',['02-tela','03-cartao']],
-['Expansor, encoder e botão',['Na placa perfurada, estique os fios 3V3, GND, SDA e SCL. Os dois resistores de 4,7 kΩ de SDA e SCL entram já agora.','Solde o soquete do MCP23017 e encaixe o chip com a meia-lua para cima.','Ligue SDA, SCL, 3V3, GND, RESET em 3V3 e A0, A1, A2 em GND.','Solde o capacitor de 100 nF entre os pinos 9 e 10.','Ligue o encoder e o botão. Passe o RESET da tela para o pino 1.'],'Uma busca I²C encontra o endereço 0x20, e os botões respondem.',['04-expansor','05-encoder-e-botao']],
-['Primeira câmera (CAM 3)',['Estique os 12 fios de imagem ao lado dos quatro que já estão na placa.','Solde a barra fêmea da CAM 3, no meio.','Ligue o PWDN dela no pino 23 do MCP23017, com 4,7 kΩ para 3V3.'],'A imagem aparece na tela. Neste ponto você já tem uma câmera estilo DSi.',['06-uma-camera']],
-['Segunda câmera (CAM 2)',['Solde a barra da CAM 2 nos mesmos fios.','PWDN dela no pino 22, com 4,7 kΩ para 3V3.','Alterne as duas várias vezes e meça o tempo.'],'As duas imagens saem limpas. Se houver riscos ou falha, VSYNC ou HREF não estão se soltando: pare aqui antes de soldar as outras.',['07-duas-cameras']],
-['As outras três',['CAM 1 no pino 21, CAM 4 no pino 24, CAM 5 no pino 25.','Um resistor de 4,7 kΩ para 3V3 em cada PWDN.'],'As cinco fotos saem em sequência e balançam na tela.',['08-cinco-cameras']],
-['Energia',['Entrada USB de 5 V com fio grosso até o J1: 5 V nos furos 1 e 2, GND nos furos 3 e 4.','Capacitor de 1000 µF entre 5 V e GND, com a faixa clara no GND.','Diodo 1N5817 com a faixa virada para o ESP.'],'O pino 5V do ESP mede cerca de 4,7 V, e a câmera funciona no power bank.',['09-energia']],
-['Impressora',['Veja na etiqueta ou no manual a ordem dos 5 fios. Na QR701 costumam ser GND, RX, TX, DTR e VH.','Ligue-a sozinha nos 5 V e meça o TXD parado contra o GND. Tem de dar perto de 3,3 V. Se der 5 V ou negativo, não ligue no ESP.','Emende o cabo nos fios do pé do conector: VH nos pinos 1 e 2, GND nos pinos 3 e 4, RX no 5 e TX no 6. O DTR fica solto, com a ponta isolada.','Confira a polaridade com o multímetro. Com a câmera desligada, encoste o módulo por baixo e empurre até dar clique.'],'A foto sai impressa sem o ESP reiniciar.',['10-impressora']],
-['Flash (opcional)',['Ligue o pino 4 do MCP23017 no pino 1 do J3, com 4,7 kΩ dali para o GND.','Os 5 V vão no pino do meio e o GND no pino 3. Assim, encaixado ao contrário, ele só não acende.','Confira com o multímetro: 5 V no meio e 0 V no pino 1 com a câmera parada.','Encaixe o flash e acenda por meio segundo.'],'O LED acende forte com o sinal de 3,3 V do MCP23017, apaga sozinho e o ESP não reinicia. Se ficar fraco, seu módulo quer 5 V no S: use um transistor.',['11-flash','12-camera-completa']]
-];
-const PINFO={'46':'Pino de configuração na partida. Deixe livre.','0':'É o botão BOOT. Deixe livre.','45':'Define a tensão da memória na partida. Deixe livre.','38':'LED RGB em algumas versões da placa. Deixe livre.','48':'LED RGB em algumas versões da placa. Deixe livre.','35':'Usado pela PSRAM. Não ligue nada.','36':'Usado pela PSRAM. Não ligue nada.','37':'Usado pela PSRAM. Não ligue nada.','19':'USB do ESP. Deixe livre.','20':'USB do ESP. Deixe livre.'};
+/* ---------- pecas ---------- */
 const PARTS={
 ov:['OV7670 sem FIFO','18 pinos, 640 × 480. Cinco na câmera e uma de reserva, do mesmo vendedor.',6,2,()=>[ov(0,0,9),'-6 -6 232 232']],
 esp:['ESP32-S3 N16R8','Placa de 44 pinos. O N16R8 traz os 8 MB de PSRAM que guardam as fotos.',1,12,()=>[esp(0,0),'-20 -34 220 440']],
 mcp:['MCP23017 (DIP-28)','Com soquete. Liga e desliga as câmeras e lê os botões.',1,2,()=>[mcp(10,20),'-10 0 90 240']],
 ky:['Encoder KY-040','Gira para trocar de modo, aperta para confirmar.',1,2,()=>[ky040(0,0),'-6 -6 176 134']],
 btn:['Botão 12 × 12 mm','Só para tirar a foto.',1,.3,()=>[btn(16,6),'0 0 106 92']],
-r47:['Resistor 4,7 kΩ','Cinco nos PWDN, dois em SDA e SCL e um no flash.',8,.05,()=>[res(40,34,0,R47),'4 10 72 48']],
+rede:['Rede de 8 resistores de 4,7 kΩ (A09-472J)','Uma peça de 9 pinos que troca oito resistores soltos: PWDN das cinco câmeras, SDA, SCL e SD_CS.',1,.3,()=>[rect(6,14,136,34,'#1b1c20',3)+`<circle cx="16" cy="31" r="4" fill="#fff"/>`+tx(82,37,'A09-472J',17,'#e9ebed','middle')+[...Array(9)].map((_,i)=>rect(12+i*P,48,4,22,'#c7cdd0')).join(''),'0 4 148 72']],
+r47:['Resistor 4,7 kΩ','Deixa o flash apagado quando a câmera liga.',1,.05,()=>[res(40,34,0,R47),'4 10 72 48']],
+r47o:['Resistor 47 Ω','No XCLK, para o sinal chegar limpo às câmeras.',1,.05,()=>[res(40,34,0,['#f5d327','#8a4bc0','#111','#c9a24a']),'4 10 72 48']],
 r1k:['Resistor 1 kΩ','No TXD da impressora.',1,.15,()=>[res(40,34,0,R1K),'4 10 72 48']],
 dio:['Diodo 1N5817','Entre os 5 V e o ESP. A faixa fica do lado do ESP.',1,.2,()=>[dio(40,30),'2 6 76 48']],
 cap:['Capacitor 1000 µF, 10 V','Segura os picos da impressora. A faixa clara é o GND.',1,.3,()=>[cap(36,36),'0 0 80 80']],
 c104:['Capacitor 100 nF','Cerâmico (104), colado no MCP23017.',1,.1,()=>[cer(20,20),'0 2 40 36']],
-jmp:['Cabos jumper macho-fêmea, 20 cm','Tira de 40: 8 para a tela, 3 para o flash (J3) e sobra. Junto, uma barra reta de 3 pinos, no flash.',1,1.5,()=>[barra(18,24,PJ1.slice(0,3),''),'0 6 68 36']],
+c100:['Capacitor 100 µF, 10 V','Entre 3V3 e GND, perto da CAM 1, longe do outro capacitor.',1,.15,()=>[cap(36,36),'0 0 80 80']],
+jmp:['Cabos jumper fêmea-fêmea, 20 cm','Tira de 40: tela 8, encoder 5, cartão 4, flash 3, botão 2 e dados da impressora 2. Corte uma ponta quando o módulo não tiver pinos.',1,1.5,()=>[barra(18,24,PJ1.slice(0,3),''),'0 6 68 36']],
 doca:['Encaixe da impressora (J1)','Barra fêmea de 6 pinos na câmera, barra macho de 6 pinos no módulo e 4 ímãs de 10 × 3 mm. Fio AWG 22 nos 5 V e no GND.',1,1.5,()=>[doca(26,24,''),'0 0 128 50']],
 usbc:['Entrada USB-C de 5 V','Plaquinha com os pinos VBUS e GND.',1,.5,()=>[usbc(0,0),'-4 -4 106 100']],
-perf:['Placa perfurada 10 × 22 cm','Para as cinco câmeras lado a lado.',1,2,()=>[rect(0,0,122,76,'#c08f4e',4)+rect(0,0,122,76,'url(#pf)'),'-4 -4 130 84']],
+perf:['Placa perfurada 10 × 22 cm','Dupla face, com furos metalizados. A placa pronta usa só 17,5 × 3,8 cm: de uma saem duas.',1,2,()=>[rect(0,0,122,76,'#1b7a4c',4)+rect(0,0,122,76,'url(#pf)'),'-4 -4 130 84']],
 bar:['Barras fêmea','Cinco de 2 × 9 e duas de 1 × 22, para encaixar câmeras e ESP.',1,1,()=>[rect(4,20,8*P+16,P+16,'#1c1d20',2)+[...Array(18)].map((_,i)=>`<circle cx="${12+i%9*P}" cy="${28+(i>8)*P}" r="4" fill="#e9c25a"/>`).join(''),'0 4 148 62']],
+mac:['Barra macho deitada (90°), 40 pinos','Corte em pedaços de 8, 5, 4, 3, 2 e 2 para os módulos.',1,.5,()=>[rect(4,30,8*P+4,P,'#1c1d20',2)+[...Array(8)].map((_,i)=>rect(10+i*P,6,4,24,'#e9c25a')+rect(10+i*P,45,4,12,'#e9c25a')).join(''),'0 2 134 58']],
+borne:['Borne de parafuso, 2 vias, 5,08 mm','Um para a entrada de 5 V e outro para a força da impressora.',2,.3,()=>[rect(6,8,72,56,'#2f9a57',3)+[24,60].map(x=>`<circle cx="${x}" cy="32" r="12" fill="#c9ced3" stroke="#7d868a" stroke-width="2"/><path d="M${x-7} 37L${x+7} 27" stroke="#2b2e31" stroke-width="3"/>`).join('')+rect(14,50,20,10,'#0c2a18')+rect(50,50,20,10,'#0c2a18'),'0 2 84 68']],
 fio:['Fio e estanho','Fio fino para sinais e um mais grosso para os 5 V.',1,.5,()=>['<path d="M10 40C40 0 60 80 90 30" fill="none" stroke="#e0142d" stroke-width="7"/><path d="M10 54C40 14 60 94 90 44" fill="none" stroke="#3b7de0" stroke-width="5"/>','0 0 100 80']],
 led:['Módulo LED branco 3 W, 5 V','Para o flash, opcional. Com 3 pinos (S, + e G) e placa de uns 30 × 23 mm.',1,2,()=>[led(0,0),'-6 -6 192 150']],
 ima:['Ímã de neodímio 10 × 3 mm','Dois na câmera e dois no flash. Opcional, junto com o flash.',4,.3,()=>['<ellipse cx="44" cy="46" rx="32" ry="13" fill="#7f8b90"/><rect x="12" y="34" width="64" height="12" fill="#9aa6ab"/><ellipse cx="44" cy="34" rx="32" ry="13" fill="url(#mt)" stroke="#8b979b"/>','4 12 80 52']]};
 const EXTRA={
-tft:['Tela TFT 1,8" ST7735','Você já tem. 128 × 160, vermelha, com leitor de cartão no verso.',1,0,()=>[tft(0,0),'-6 -8 368 226']],
+tft:['Tela TFT 2,8" ILI9341, 240 × 320','Módulo de 86 × 50 mm com leitor SD. A de 1,8" ST7735 também serve, na versão 12 da caixa.',1,9,()=>[tft(0,0),'-6 -8 368 226']],
 sd:['Cartão SD','Tamanho grande, ou microSD com adaptador. Até 32 GB, em FAT32.',1,5,()=>['<path d="M6 4h34l10 12v46a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z" fill="#1b1c1f"/>'+[0,1,2,3,4,5].map(i=>rect(11+i*6,8,4,12,'#e9c25a')).join('')+tx(28,48,'32 GB',12,'#fff','middle'),'0 0 56 70']],
 pb:['Power bank 5 V / 3 A','Alimenta a câmera e a impressora.',1,15,()=>[rect(4,10,100,50,'#f1f3f3',10,'stroke="#8b979b" stroke-width="2"')+tx(54,41,'5 V / 3 A',16,'#2b3a3f','middle'),'0 0 108 70']],
 prn:['Impressora QR701 TTL, 58 mm','GOOJPRT QR701 TTL ou JP-QR701-TTL, 5 a 9 V. Não compre a RS232.',1,24,()=>[printer(0,0),'-6 -6 352 216']],
 papel:['Papel térmico 57 × 30 mm','O 57 × 35 também serve pela ficha. O 57 × 40 não: o limite é 39 mm.',1,4,()=>['<circle cx="40" cy="36" r="30" fill="#f7f6f1" stroke="#b9b5a6" stroke-width="2"/><circle cx="40" cy="36" r="21" fill="none" stroke="#d9d5c6" stroke-width="2"/><circle cx="40" cy="36" r="10" fill="#5b6066"/><path d="M10 36V66H34" fill="none" stroke="#b9b5a6" stroke-width="2"/>','4 2 72 68']]};
-const ALL={...PARTS,...EXTRA};
-
-/* ---------- lista de fios ---------- */
-const E=(n,s,r)=>`ESP GPIO${n}`,ROWS=[];
-const add=(g,net,de,para,antes)=>ROWS.push({g,net,de,para,id:net+'|'+de+'|'+(antes||para)});
-[['D0',4,16],['D1',5,15],['D2',6,14],['D3',7,13],['D4',15,12],['D5',16,11],['D6',17,10],['D7',18,9],['XCLK',1,8],['PCLK',2,7],['VSYNC',42,5],['HREF',41,6]].forEach(([n,g,p])=>add('cam',n,E(g),`Pino ${p} das cinco câmeras`));
-add('cam','SDA',E(40),'Pino 4 das cinco câmeras e pino 13 do MCP23017');add('cam','SCL',E(39),'Pino 3 das cinco câmeras e pino 12 do MCP23017');
-add('cam','SDA','Fio SDA','3V3, por um resistor de 4,7 kΩ');add('cam','SCL','Fio SCL','3V3, por um resistor de 4,7 kΩ');
-add('cam','3V3','ESP 3V3','Pinos 1 e 17 (RESET) das cinco câmeras');add('cam','GND','ESP GND','Pino 2 das cinco câmeras');
-for(let i=1;i<6;i++)add('pw','PW'+i,`MCP23017 pino ${20+i}`,`Pino 18 da CAM ${i}, com 4,7 kΩ para 3V3`);
-add('tela','SCK',E(12),'SCK da tela e SD_SCK');add('tela','SDI',E(11),'SDA da tela e SD_MOSI','SDI da tela e SD_MOSI');add('tela','MISO',E(13),'SD_MISO');add('tela','CS',E(10),'CS da tela');add('tela','DC',E(14),'A0 da tela','DC da tela');add('tela','SDCS',E(9),'SD_CS');add('tela','RST','MCP23017 pino 1','RESET da tela');add('tela','3V3','ESP 3V3','VCC e LED da tela');add('tela','GND','ESP GND','GND da tela');
-add('ctl','CLK',E(47),'CLK do encoder');add('ctl','DT',E(21),'DT do encoder');add('ctl','SW','MCP23017 pino 3','SW do encoder');add('ctl','3V3','ESP 3V3','+ do encoder');add('ctl','GND','ESP GND','GND do encoder e uma perna do botão');add('ctl','FOTO','MCP23017 pino 2','Outra perna do botão de foto');
-add('en','3V3','ESP 3V3','MCP23017 pinos 9 e 18');add('en','GND','ESP GND','MCP23017 pinos 10, 15, 16 e 17');add('en','3V3','MCP23017 pino 9','Pino 10, por um capacitor de 100 nF');
-add('en','5V','Entrada USB 5 V','J1 pinos 1 e 2, com fio grosso');add('en','GND','Entrada USB GND','J1 pinos 3 e 4 e ESP GND');add('en','5V','Entrada USB 5 V','ESP 5V, pelo diodo 1N5817 (faixa no ESP)');add('en','5V','Entrada USB 5 V','GND, pelo capacitor de 1000 µF (faixa no GND)');
-add('prn','RXD',E(8),'J1 pino 5');add('prn','TXD','J1 pino 6',E(3)+', por 1 kΩ');
-add('prn','TXD','TXD da impressora','J1 pino 6');add('prn','RXD','J1 pino 5','RXD da impressora');add('prn','GND','J1 pinos 3 e 4','GND da impressora');add('prn','5V','J1 pinos 1 e 2','VH da impressora');
-
-add('flash','FLASH','MCP23017 pino 4','J3 pino 1 (S)');add('flash','FLASH','J3 pino 1 (S)','GND, por um resistor de 4,7 kΩ');add('flash','5V','Entrada USB 5 V','J3 pino 2, no meio');add('flash','GND','Entrada USB GND','J3 pino 3');
-add('flash','FLASH','J3 pino 1 (S)','S do módulo de LED');add('flash','5V','J3 pino 2, no meio','+ do módulo de LED');add('flash','GND','J3 pino 3','G do módulo de LED');
-
-/* ---------- estado e pintura ---------- */
-const st={g:'',step:0,net:'',part:'',msg:''};
-const done=new Set(store.get('fios',[])),have=new Set(store.get('tem',['tft'])),price=store.get('preco',{});
-const els=[...document.querySelectorAll('#sv .seg,#sv .pin,#sv .part')];
-function paint(){for(const e of els){const d=e.dataset,own=e.closest('.part'),n=d.net??'',s=+(d.step??own?.dataset.step??0);let c='';
-if(e.classList.contains('part')){if(st.step&&s>st.step)c='dim'}
-else if(e.classList.contains('pin')){if(st.net&&n===st.net)c='hit'}
-else{if(st.step)c=s>st.step?'dim':s<st.step?'half':'';if(st.g&&d.g!==st.g)c='dim';if(st.net)c=n===st.net&&!(st.step&&s>st.step)?'hit':'dim'}
-e.classList.remove('dim','half','hit');if(c)e.classList.add(c)}
-document.querySelectorAll('#bancada button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===(st.step?'passo':st.g)));panel()}
-function ends(n){const m=new Map;for(const p of PINS)if(p.net&&base(p.net)===n){const cam=/^CAM/.test(p.who)&&!/^PW/.test(n),k=cam?'As cinco câmeras':p.who;m.set(k,(m.get(k)||new Set).add(p.lab))}return[...m].map(([k,v])=>`<li><b>${k}</b>: ${[...v].join(' · ')}</li>`).join('')}
-function panel(){let h='';
-if(st.net){const rs=ROWS.filter(r=>r.net===st.net),dn=rs.filter(r=>done.has(r.id)).length;h=`<h3><span class="sw" style="background:${COL[st.net]}"></span>${nm(st.net)}</h3><p>${TXT[st.net]}</p><b>Liga estes pinos</b><ul>${ends(st.net)}</ul><p class="note">Feito: ${dn} de ${rs.length} na lista de fios.</p><div class="bar"><button data-do="solda">${dn===rs.length?'Desmarcar':'Marcar como soldado'}</button><button data-do="limpa">Fechar</button></div>`}
-else if(st.msg)h=st.msg+`<div class="bar"><button data-do="limpa">Fechar</button></div>`;
-else if(st.part){const p=ALL[st.part],q=p[2];h=`<h3>${p[0]}</h3><p>${p[1]}</p><p class="note">Quantidade: ${q}</p><div class="bar"><button data-do="zoom">Ver de perto</button><button data-do="limpa">Fechar</button></div>`}
-else if(st.step){const[t,l,ok,cod]=STEPS[st.step-1];h=`<p class="note">Passo ${st.step} de ${STEPS.length}</p><h3>${t}</h3><ol>${l.map(x=>`<li>${x}</li>`).join('')}</ol><h3>Teste antes de seguir</h3><p>${ok}</p><h3>Código deste passo</h3><ul>${cod.map(c=>`<li><a href="https://github.com/Evon09/DsCam-Wigglegrams-/blob/main/codigo/${c}/${c}.ino">${c}</a></li>`).join('')}</ul><p class="note"><a href="https://github.com/Evon09/DsCam-Wigglegrams-/blob/main/codigo/README${document.documentElement.lang.startsWith('en')?'':'.pt'}.md">Como gravar</a></p><div class="bar"><button data-do="ant" ${st.step<2?'disabled':''}>Anterior</button><button class="go" data-do="prox" ${st.step===STEPS.length?'disabled':''}>Próximo</button></div>`}
-else if(st.g){const s=[...new Set(ROWS.filter(r=>r.g===st.g).map(r=>r.net))];h=`<h3>${GR[st.g]}</h3><p>Toque em um sinal para destacar o fio.</p><div class="bar" style="margin:0;padding:0">${s.map(n=>`<button data-net="${n}"><span class="sw" style="background:${COL[n]};width:18px"></span>${nm(n)}</button>`).join('')}</div>`}
-else h=`<h3>Como funciona</h3><p>As cinco câmeras usam os mesmos fios de imagem. O MCP23017 acorda uma, o ESP lê a foto, e ela volta a dormir. Depois vem a próxima.</p><p>Teste aqui: o encoder troca de modo e o botão tira a foto.</p><h3>Por onde começar</h3><p>Uma câmera, a tela, o encoder e o botão já fazem uma câmera estilo DSi. As outras entram depois.</p><div class="bar"><button class="go" data-do="passo">Montar passo a passo</button></div>`;
-$('panel').innerHTML=h}
-const setStep=n=>{Object.assign(st,{step:Math.max(1,Math.min(STEPS.length,n)),g:'',net:'',part:'',msg:''});store.set('passo',st.step);paint()};
-$('bancada').innerHTML=[['','Tudo'],...Object.entries(GR),['passo','Montagem passo a passo']].map(([k,t])=>`<button data-k="${k}" aria-pressed="false">${t}</button>`).join('');
-$('bancada').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k==='passo')return setStep(store.get('passo',1));Object.assign(st,{g:b.dataset.k,step:0,net:'',part:'',msg:''});paint()};
-$('panel').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-if(d.net){st.net=d.net;return paint()}
-if(d.do==='passo')setStep(store.get('passo',1));if(d.do==='ant')setStep(st.step-1);if(d.do==='prox')setStep(st.step+1);
-if(d.do==='zoom')near(st.part);
-if(d.do==='limpa'){st.net=st.part=st.msg='';paint()}
-if(d.do==='solda'){const rs=ROWS.filter(r=>r.net===st.net),all=rs.every(r=>done.has(r.id));rs.forEach(r=>all?done.delete(r.id):done.add(r.id));store.set('fios',[...done]);rows();paint()}};
-
-/* ---------- zoom e arraste ---------- */
-let zoom=1;const stage=$('stage'),sv=$('sv');
-const fitW=()=>stage.clientWidth<560?780:stage.clientWidth;
-function setZ(z,px,py){const r=stage.getBoundingClientRect(),w0=sv.clientWidth||fitW();px??=stage.scrollLeft+r.width/2;py??=stage.scrollTop+r.height/2;zoom=Math.max(.5,Math.min(4,z));const w=fitW()*zoom,k=w/w0;sv.style.width=w+'px';sv.style.height=w*VB[3]/VB[2]+'px';stage.scrollLeft=px*k-r.width/2;stage.scrollTop=py*k-r.height/2}
-function near(id){const g=document.querySelector(`#sv .part[data-part="${id}"]:not(.dim)`)||document.querySelector(`#sv .part[data-part="${id}"]`);if(!g)return;const b=g.getBBox(),z=Math.max(1,Math.min(3.4,.7*Math.min(stage.clientWidth/(b.width*fitW()/VB[2]),stage.clientHeight/(b.height*fitW()/VB[2]))));setZ(z);const k=sv.clientWidth/VB[2];stage.scrollLeft=(b.x+b.width/2-VB[0])*k-stage.clientWidth/2;stage.scrollTop=(b.y+b.height/2-VB[1])*k-stage.clientHeight/2}
-$('zin').onclick=()=>setZ(zoom*1.4);$('zout').onclick=()=>setZ(zoom/1.4);
-$('zfit').onclick=()=>{const z=Math.min(1,stage.clientHeight/(fitW()*VB[3]/VB[2]));setZ(Math.max(z,.5));stage.scrollTop=0};
-stage.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();setZ(zoom*(e.deltaY<0?1.15:.87))},{passive:false});
-let dr=null,moved=0;
-stage.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button===0){dr=[e.clientX,e.clientY,stage.scrollLeft,stage.scrollTop];moved=0}});
-addEventListener('pointermove',e=>{if(!dr)return;const x=e.clientX-dr[0],y=e.clientY-dr[1];moved=Math.max(moved,Math.hypot(x,y));if(moved>4){stage.classList.add('drag');stage.scrollLeft=dr[2]-x;stage.scrollTop=dr[3]-y}});
-addEventListener('pointerup',()=>{dr=null;stage.classList.remove('drag')});
-stage.addEventListener('click',e=>{if(moved>4){moved=0;return}const t=e.target;if(t.closest('#shut'))return shoot();if(t.closest('#knob'))return turn();
-const p=t.closest('.pin'),s=t.closest('.seg'),a=t.closest('.part');st.net=st.part=st.msg='';
-if(p){if(p.dataset.net)st.net=p.dataset.net;else{const l=p.dataset.lab,g=/GPIO(\d+)/.exec(l);st.msg=`<h3>${p.dataset.who}</h3><p>${l}</p><p>${g&&PINFO[g[1]]||'Este pino fica sem ligação.'}</p>`}}
-else if(s)st.net=s.dataset.net;else if(a&&a.dataset.part)st.part=a.dataset.part;paint()});
-new ResizeObserver(()=>setZ(zoom)).observe(stage);
-
-/* ---------- câmera simulada ---------- */
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let rot=0,feito='';
-const eye=(i,fl)=>{$('flashluz').setAttribute('opacity',i>=0&&fl?1:0);return document.querySelectorAll('#sv .lens').forEach(l=>l.classList.toggle('on',+l.dataset.cam===i))};
-/* a tela é a mesma de interface.html, desenhada por tela.js; o papel sai da impressora da bancada */
-const papel=(p,pic)=>{if(!p||!pic||!pic.bw){$('paper').innerHTML='';return}$('paper').innerHTML=`<svg x="430" y="1487" width="174" height="${f(p*112)}" viewBox="0 ${f(72-p*72)} 100 ${f(p*72)}" preserveAspectRatio="none"><rect width="100" height="72" fill="#fff"/><image x="4" y="4" width="92" height="64" preserveAspectRatio="none" href="${pic.url||(pic.url=pic.bw.toDataURL())}" style="image-rendering:pixelated"/></svg>`};
-const lcd=document.createElement('canvas'),ui=Tela(lcd,{on:{luz:eye,papel},visivel:()=>!document.hidden,quadro(){const u=lcd.toDataURL();if(u!==feito){feito=u;$('lcdimg').setAttribute('href',u)}}});
-function turn(){rot+=36;$('knob').querySelector('rect').setAttribute('transform',`rotate(${rot} ${KX+92} ${KY+57})`);ui.gira(1)}
-const shoot=()=>ui.foto();
-$('foto').onclick=shoot;$('enc').onclick=turn;$('ebtn').onclick=()=>ui.volta();
-
-/* ---------- pecas ---------- */
+const have=new Set(store.get('tem',[])),price=store.get('preco',{});
 const eur=n=>{const s=n.toLocaleString(lingua==='en'?'en-US':'pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});return lingua==='en'?'€'+s:s+' €'};
 function prow([k,p]){const[s,v]=p[4]();const q=p[2]>1?p[2]+' × ':'';return `<div class="pt${have.has(k)?' ok':''}" data-k="${k}"><input type="checkbox" id="t-${k}" aria-label="Já tenho: ${p[0].replace('"','&quot;')}" ${have.has(k)?'checked':''}><svg viewBox="${v}" aria-hidden="true">${s}</svg><label for="t-${k}"><b>${q}${p[0]}</b><small>${p[1]}</small></label><span class="eur"><input type="number" id="p-${k}" min="0" step="0.05" inputmode="decimal" aria-label="Preço unitário de ${p[0].replace('"','&quot;')} em euros" value="${price[k]??p[3]}">€</span></div>`}
 $('plist').innerHTML=Object.entries(PARTS).map(prow).join('')+'<h3 class="full">À parte, não somado no total</h3>'+Object.entries(EXTRA).map(prow).join('');
-document.querySelectorAll('#plist svg [data-net]').forEach(e=>e.removeAttribute('data-net'));document.querySelectorAll('#plist svg [id]').forEach(e=>e.removeAttribute('id'));
+document.querySelectorAll('#plist svg .act').forEach(e=>e.removeAttribute('data-net'));document.querySelectorAll('#plist svg [id]').forEach(e=>e.removeAttribute('id'));
 function total(){let a=0,b=0;for(const k in PARTS){const v=(price[k]??PARTS[k][3])*PARTS[k][2];a+=v;if(!have.has(k))b+=v}$('tcam').textContent=eur(a);$('tfal').textContent=eur(b)}
 $('plist').oninput=e=>{const k=e.target.closest('.pt')?.dataset.k;if(!k)return;if(e.target.type==='checkbox'){e.target.checked?have.add(k):have.delete(k);e.target.closest('.pt').classList.toggle('ok',e.target.checked);store.set('tem',[...have])}else{price[k]=Math.max(0,parseFloat(e.target.value)||0);store.set('preco',price)}total()};
 
-/* ---------- tabela ---------- */
-function rows(){const q=$('busca').value.trim().toLowerCase();$('rows').innerHTML=ROWS.map((r,i)=>({r,i})).filter(({r})=>!q||[nm(r.net),r.net,r.de,r.para,GR[r.g]].map(tr).join(' ').toLowerCase().includes(q)).map(({r,i})=>`<tr class="${done.has(r.id)?'done':''}"><td data-l="Feito"><input type="checkbox" id="f-${i}" data-i="${i}" aria-label="Feito: ${nm(r.net)}" ${done.has(r.id)?'checked':''}></td><td data-l="Sinal"><span class="sw" style="background:${COL[r.net]};width:22px"></span><b>${nm(r.net)}</b></td><td data-l="De">${r.de}</td><td data-l="Para">${r.para}</td><td data-l="Ver"><button data-v="${i}" aria-label="Ver ${nm(r.net)} na bancada">Ver</button></td></tr>`).join('')||'<tr><td colspan="5">Nenhum fio com esse nome.</td></tr>';$('fprog').textContent=`${done.size} de ${ROWS.length} feitas.`}
-$('busca').oninput=rows;
-$('rows').onclick=e=>{const v=e.target.dataset.v,i=e.target.dataset.i;if(v!=null){const r=ROWS[v];Object.assign(st,{net:r.net,g:'',step:0,part:'',msg:''});paint();$('bancada').scrollIntoView({behavior:calm?'auto':'smooth'})}
-if(i!=null){const r=ROWS[i];e.target.checked?done.add(r.id):done.delete(r.id);store.set('fios',[...done]);rows();panel()}};
-rows();total();paint();setZ(1);if(stage.clientWidth>=560)$('zfit').onclick();stage.scrollTop=0;stage.scrollLeft=0;ui.vai('home');ui.liga();
-window.cam5={PINS,WIRES,ROWS,PARTS,STEPS};
+total();
+$('grande').href='https://github.com/Evon09/DsCam-Wigglegrams-/blob/main/docs/'+(window.lingua==='en'?'assembly.md':'montagem.md');
+
+/* ---------- guia 3D e tabela de fios ---------- */
+const feito=new Set(store.get('furos',[])),en=window.lingua==='en',calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function marca(k,b){b?feito.add(k):feito.delete(k);store.set('furos',[...feito]);tabela?.()}
+let tabela=null;
+guia3d($('palco'),$('painel'),{feito,marca,guarda:n=>store.set('passo3d',n),nome:t=>{const e=$('nome');e.textContent='';if(t){const s=document.createElement('span');s.textContent=t;e.append(s)}}}).then(g=>{
+const linhas=g.fios.map((w,i)=>({w,i,k:g.chave(w),t:[g.rede(w.rede),w.rede,g.furo(w.a.c,w.a.r),g.furo(w.b.c,w.b.r),g.pino(w.a),g.pino(w.b)].join(' ').toLowerCase()}));
+const solda=new Set(PLACA.pontes);
+tabela=()=>{const q=$('busca').value.trim().toLowerCase();$('rows').innerHTML=linhas.filter(r=>!q||r.t.includes(q)).map(({w,i,k})=>`<tr class="${feito.has(k)?'done':''}"><td data-l="${tr('Feito')}"><input type="checkbox" data-i="${i}" aria-label="${g.rede(w.rede)} ${k}" ${feito.has(k)?'checked':''}></td><td data-l="${tr('Passo')}">${g.passoDo.get(w)+1}</td><td data-l="${tr('Sinal')}"><i style="background:${g.cor(w)}"></i> <b>${g.rede(w.rede)}</b></td><td data-l="${tr('De')}"><b>${g.furo(w.a.c,w.a.r)}</b> ${g.pino(w.a)}</td><td data-l="${tr('Para')}"><b>${g.furo(w.b.c,w.b.r)}</b> ${g.pino(w.b)}${solda.has(w)?(en?' (solder only)':' (só estanho)'):''}</td><td data-l="${tr('Ver')}"><button data-v="${i}" aria-label="${en?'Show in 3D':'Ver em 3D'}: ${g.rede(w.rede)} ${k}">${tr('Ver')}</button></td></tr>`).join('')||`<tr><td colspan="6">${tr('Nenhum fio com esse nome.')}</td></tr>`;$('fprog').textContent=en?`${linhas.filter(r=>feito.has(r.k)).length} of ${linhas.length} done.`:`${linhas.filter(r=>feito.has(r.k)).length} de ${linhas.length} feitas.`};
+$('busca').oninput=tabela;
+$('rows').onclick=e=>{const v=e.target.dataset.v,i=e.target.dataset.i;if(v!=null){const w=linhas[v].w;g.vai(g.passoDo.get(w),w);$('passos').scrollIntoView({behavior:calmo?'auto':'smooth'})}if(i!=null){marca(linhas[i].k,e.target.checked);g.vai(g.qual())}};
+document.querySelector('.vistas').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset.d;if(d==='num'){const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);g.numeros(on)}else if(d==='passo')g.solta();else g.lado(d==='frente'?[-.05,-1,.3]:[.05,1,.35])};
+const q=+new URL(location.href).searchParams.get('passo');g.vai(q?q-1:store.get('passo3d',0));tabela();window.guia=g;
+}).catch(e=>{console.error(e);$('palco').innerHTML='<p class="semgl">Este navegador não conseguiu abrir o 3D. A lista de fios abaixo tem os mesmos passos.</p>'});
 }
 </script>
 </body>

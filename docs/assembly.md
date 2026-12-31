@@ -5,7 +5,10 @@
 > [!WARNING]
 > This project has not been built or tested yet. Take it slowly, check every measurement and ask someone who knows electronics to look at the circuit before powering it.
 
-The same connections are shown wire by wire in the [interactive circuit](https://evon09.github.io/DsCam-Wigglegrams-/docs/camera.html?lang=en). To see where each part goes, use the [3D model](https://evon09.github.io/DsCam-Wigglegrams-/docs/modelo.html?lang=en).
+> [!NOTE]
+> This guide is for case 12, with the 18.2 × 6.2 cm board. Case 13, the one with the bigger screen, and the 13 classic-body skins take a much smaller board, 17.5 × 3.8 cm, with everything on connectors: follow the [3D step-by-step](https://evon09.github.io/DsCam-Wigglegrams-/docs/camera.html?lang=en). The pins are the same on both.
+
+To see this board wire by wire, open the [old bench](https://evon09.github.io/DsCam-Wigglegrams-/docs/antigo/bancada.html?lang=en). To see where each part goes, use the [3D model](https://evon09.github.io/DsCam-Wigglegrams-/docs/modelo.html?lang=en).
 
 ## What to buy
 

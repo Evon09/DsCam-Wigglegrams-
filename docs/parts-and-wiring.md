@@ -6,7 +6,7 @@ One ESP32-S3, five VGA cameras (640 × 480, like the DSi), a screen, an encoder,
 
 It has not been built or tested yet.
 
-**Interactive page:** open the [circuit](https://evon09.github.io/DsCam-Wigglegrams-/docs/camera.html?lang=en). It has the boards to scale, every wire clickable, the parts list and the step-by-step build.
+**Interactive page:** open the [circuit](https://evon09.github.io/DsCam-Wigglegrams-/docs/camera.html?lang=en). It shows the compact board and the camera being built in 3D, step by step, with every wire and hole and the parts list.
 
 **Camera screen:** [try it here](https://evon09.github.io/DsCam-Wigglegrams-/docs/interface.html?lang=en): menu, camera, album and printing. The drawing code is in [tela.js](tela.js), at 160 × 128 pixels, using only simple shapes. There is a [test sketch](../codigo) for each build step. The final firmware, with these menus, is not written yet.
 
@@ -126,10 +126,23 @@ Pin 1 is on the screen side.
 
 ## Watch out for
 
-- Put the ESP in the middle, behind CAM3. That way no camera wire goes much over 10 cm, even with all five side by side. Start with XCLK at 10 MHz.
+- Put the ESP near the middle. On the compact board it sits behind cameras 2 and 3. That way no camera wire goes much over 10 cm, even with all five side by side. Start with XCLK at 10 MHz.
 - The encoder goes on 3.3 V, not 5 V.
 - The 4.7 kΩ resistor on each PWDN makes the cameras start switched off. Without it, all five turn on together and fight over the wires.
 - Buy all the cameras from the same seller, so their colors match.
+
+## Compact board
+
+For case 13, the one with the bigger screen, and the 13 classic-body skins. It measures 17.5 × 3.8 cm (69 × 15 holes), against 18.2 × 6.2 cm for the other one. The ESP32, the cameras and all the modules plug into connectors. The pins are the same, so the program is too.
+
+Changes from the circuit review, which also apply to the larger board:
+
+- **One A09-472J network** instead of eight loose 4.7 kΩ resistors: PWDN of the five cameras, SDA, SCL and SD_CS. SD_CS had no resistor before.
+- **47 Ω on XCLK**, near the ESP, so the signal reaches the cameras clean.
+- **100 µF between 3V3 and GND**, near CAM 1, away from the MCP23017.
+- If your cameras already have resistors on SDA and SCL, all five together load the signal. If the MCP23017 doesn't answer, remove them from four cameras.
+
+The step-by-step is in [camera.html](https://evon09.github.io/DsCam-Wigglegrams-/docs/camera.html?lang=en). It has not been built or powered yet.
 
 ## Build order
 

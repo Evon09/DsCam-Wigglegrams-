@@ -1,15 +1,15 @@
 {
  "title": "Ganchos do módulo",
- "format": "5.161",
+ "format": "5.163",
  "target": 2,
  "body": "modulo.tampa",
  "inputs": [],
  "partMaterial": "PLA",
  "madeFor": {
-  "loads": "source=duvf6ye2166136261;axis=z;parts=01cp6,1,1 0wxgb,1,0 44g02,5,0 4elfe,1,0 51qw0,1,0 5spd7,1,0 65kg9,1,1 66m3b,1,0 68v5c,1,0 6gzzz,1,0 6himj,10,0 7cpjq,1,0 991gl,1,0 9n6hj,5,2 abdxh,8,0 c9zxe,1,0 cbcwa,1,0 chh9t,1,1 ddp48,1,0 dtnci,1,0 e1awd,5,0 gt478,1,0 hcizz,1,0 hnn9l,1,1 isle4,1,0 ixyjz,1,0 j54vp,1,0 jbwy5,1,0 k22pa,1,0 l4yzy,1,1 l51km,1,0 mtboz,2,0 n2rwg,1,0 nxl3s,4,0 oi4hr,1,1 ougym,1,0 pk2gu,1,0 qvlsr,1,0 rxbrb,1,0 sxxx9,1,0 syafi,1,0 trcmv,1,1 trp07,1,0 vdu8m,5,0 y568m,1,0 yth2o,1,1;01cp6:contact=-104,104,-27,27 32.5,50,37.4,50 -82,-0.2,-47.3,-0.2;65kg9:contact=-104,104,-104,104 32.5,50,32.5,44 -82,-0.2,-82,-0.2;9n6hj:contact=-104,104,-98.4,92.6,-92.6,98.4 32.5,50,34,34,49.9,49.9 -82,-0.2,-19.9,-19.9,-14.1,-14.1;chh9t:contact=-104,104,-13.5,13.5 32.5,50,32.5,36.9 -82,-0.2,-4.8,-0.2;hnn9l:contact=-104,104,-55.5,55.5 32.5,50,32.5,36 -82,-0.2,-75,-10;l4yzy:contact=-104,104,-7.8,7.8 32.5,50,32.5,34.3 -82,-0.2,-0.2,-0.2;oi4hr:contact=-104,104,-104,104 32.5,50,32.5,46 -82,-0.2,-6.2,-0.2;trcmv:contact=-104,104,-7.6,7.6 32.5,50,32.5,34.3 -82,-0.2,-6,-0.2;yth2o:contact=-104,104,-12.1,12.1 32.5,50,32.5,38.5 -82,-0.2,-0.2,-0.2;01cp6:material=PLA;65kg9:layout=17000,0,0,14,-41.1,208,17.5,81.8;#=i6c8he",
+  "loads": "source=debqau52166136261;axis=z;parts=01cp6,1,1 0wxgb,1,0 44g02,5,0 4elfe,1,0 51qw0,1,0 5spd7,1,0 65kg9,1,1 66m3b,1,0 68v5c,1,0 6gzzz,1,0 6himj,10,0 7cpjq,1,0 991gl,1,0 9n6hj,5,2 abdxh,8,0 aym77,1,0 c9zxe,1,0 cbcwa,1,0 chh9t,1,1 ddp48,1,0 dtnci,1,0 e1awd,5,0 gt478,1,0 hcizz,1,0 hnn9l,1,1 isle4,1,0 ixyjz,1,0 j54vp,1,0 jbwy5,1,0 k22pa,1,0 l4yzy,1,1 l51km,1,0 mtboz,2,0 n2rwg,1,0 nxl3s,4,0 oi4hr,1,1 ougym,1,0 pk2gu,1,0 qvlsr,1,0 rxbrb,1,0 sxxx9,1,0 syafi,1,0 trcmv,1,1 trp07,1,0 vdu8m,5,0 y568m,1,0 yth2o,1,1;01cp6:contact=-104,104,-27,27 32.5,50,37.4,50 -82,-0.2,-47.3,-0.2;65kg9:contact=-104,104,-104,104 32.5,50,32.5,44 -82,-0.2,-82,-0.2;9n6hj:contact=-104,104,-98.4,92.6,-92.6,98.4 32.5,50,34,34,49.9,49.9 -82,-0.2,-19.9,-19.9,-14.1,-14.1;chh9t:contact=-104,104,-13.5,13.5 32.5,50,32.5,36.9 -82,-0.2,-4.8,-0.2;hnn9l:contact=-104,104,-55.5,55.5 32.5,50,32.5,36 -82,-0.2,-75,-10;l4yzy:contact=-104,104,-7.8,7.8 32.5,50,32.5,34.3 -82,-0.2,-0.2,-0.2;oi4hr:contact=-104,104,-104,104 32.5,50,32.5,46 -82,-0.2,-6.3,-0.2;trcmv:contact=-104,104,-7.6,7.6 32.5,50,32.5,34.3 -82,-0.2,-6,-0.2;yth2o:contact=-104,104,-12.1,12.1 32.5,50,32.5,38.5 -82,-0.2,-0.2,-0.2;01cp6:material=PLA;65kg9:layout=17000,0,0,14,-41.1,208,17.5,81.8;#=7h5w7r",
   "touches": "0=0;1=1;1:65kg9=1;2=1;2:65kg9=1",
   "strength": "formed=",
-  "answer": "source=duvf6ye2166136261;axis=z;solid=3311723373;strength=2204507718;up=[0,0,1];asked=1983253200;seconds=21",
+  "answer": "source=debqau52166136261;axis=z;solid=3311723373;strength=2204507718;up=[0,0,1];asked=1983253200;seconds=31",
   "edges": "1vyf0ch=z -60~-30 -79.6~-2.6 median min0:-20.2 min:-79.6|close_holes concave [0,1,0] from [-98.7,48.5,-20.2] to [-92.3,50,-13.8] 0t7z-m3x4-79-xx5y-@n2hy"
  },
  "partBox": [

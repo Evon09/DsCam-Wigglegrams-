@@ -147,11 +147,12 @@ window.ver3d = function (el, op = {}) {
   new ResizeObserver(() => {
     const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return;
     r.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix();
-    if (raiz && Math.abs(w - largo) > 40) enquadra(); largo = w; pede();
+    if (raiz && Math.abs(w - largo) > 40) (op.enquadra ?? enquadra)(); largo = w; pede();
   }).observe(el);
 
   return {
-    abre, vista: enquadra, piscaTela() { if (visor && cam.position.y > mov.target.y) { visor.needsUpdate = true; pede(); } }, /* de frente a tela não aparece, então nem redesenha */
+    abre, mundo: () => ({ r, cena, cam, mov, raiz, pede, tela }), /* para guia3d.js, que põe a placa detalhada na mesma cena */
+    vista: enquadra, piscaTela() { if (visor && cam.position.y > mov.target.y) { visor.needsUpdate = true; pede(); } }, /* de frente a tela não aparece, então nem redesenha */
     quadroTela(t) { if (visor && op.quadro) { op.quadro(t); visor.needsUpdate = true; } }, /* no óculos a página não tem quadros próprios */
     muda(o) { const junto = 'flash' in o || 'impressora' in o; Object.assign(est, o); aplica(); if (junto || 'separar' in o) enquadra(); },
     esconde() { if (escolhido) { est.some.add(escolhido.id); escolhe(null); } },

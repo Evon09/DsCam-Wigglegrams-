@@ -1,16 +1,16 @@
 {
  "title": "Molas",
- "format": "5.161",
+ "format": "5.163",
  "target": 1.5,
  "maxDeflection": "4 mm",
  "body": "modulo.trava",
  "inputs": [],
  "partMaterial": "PLA",
  "madeFor": {
-  "loads": "source=duvf6ye2166136261;axis=z;parts=0wxgb,1,0 44g02,5,0 4elfe,1,0 51qw0,1,0 5spd7,1,0 65kg9,1,1 66m3b,1,0 68v5c,1,0 6gzzz,1,0 6himj,10,0 7cpjq,1,0 991gl,1,0 9n6hj,5,0 abdxh,8,0 c9zxe,1,0 cbcwa,1,0 chh9t,1,1 ddp48,1,0 dtnci,1,0 e1awd,5,0 gt478,1,0 hcizz,1,0 hnn9l,1,0 isle4,1,0 ixyjz,1,0 j54vp,1,0 jbwy5,1,0 k22pa,1,0 l4yzy,1,0 l51km,1,0 mtboz,2,0 n2rwg,1,0 nxl3s,4,0 oi4hr,1,1 ougym,1,0 pk2gu,1,0 qvlsr,1,0 rbbp3,1,1 rxbrb,1,0 sxxx9,1,0 syafi,1,0 trcmv,1,0 trp07,1,0 vdu8m,5,0 y568m,1,0 yth2o,1,1;65kg9:contact=-27,27,-27,27 37.4,51.8,37.4,44 -47.3,6.8,-47.3,-0.2;chh9t:contact=-27,27,-13.5,13.5 37.4,51.8,37.4,37.4 -47.3,6.8,-4.8,6.2;oi4hr:contact=-27,27,-27,27 37.4,51.8,37.4,46 -47.3,6.8,-6.2,6.8;rbbp3:contact=-27,27,-27,27 37.4,51.8,37.4,50 -47.3,6.8,-47.3,-0.2;yth2o:contact=-27,27,-12.1,12.1 37.4,51.8,37.4,38.5 -47.3,6.8,0.3,6.8;oi4hr:material=PLA;65kg9:material=PLA;rbbp3:material=PLA;65kg9:layout=17000,0,0,14,-41.1,54,14.4,54.1;rbbp3:layout=17000,0,0,41.3,-41.1,54,14.4,54.1;#=1068z9q",
+  "loads": "source=debqau52166136261;axis=z;parts=0wxgb,1,0 44g02,5,0 4elfe,1,0 51qw0,1,0 5spd7,1,0 65kg9,1,1 66m3b,1,0 68v5c,1,0 6gzzz,1,0 6himj,10,0 7cpjq,1,0 991gl,1,0 9n6hj,5,0 abdxh,8,0 aym77,1,0 c9zxe,1,0 cbcwa,1,0 chh9t,1,1 ddp48,1,0 dtnci,1,0 e1awd,5,0 gt478,1,0 hcizz,1,0 hnn9l,1,0 isle4,1,0 ixyjz,1,0 j54vp,1,0 jbwy5,1,0 k22pa,1,0 l4yzy,1,0 l51km,1,0 mtboz,2,0 n2rwg,1,0 nxl3s,4,0 oi4hr,1,1 ougym,1,0 pk2gu,1,0 qvlsr,1,0 rbbp3,1,1 rxbrb,1,0 sxxx9,1,0 syafi,1,0 trcmv,1,0 trp07,1,0 vdu8m,5,0 y568m,1,0 yth2o,1,1;65kg9:contact=-27,27,-27,27 37.4,51.8,37.4,44 -47.3,6.8,-47.3,-0.2;chh9t:contact=-27,27,-13.5,13.5 37.4,51.8,37.4,37.4 -47.3,6.8,-4.8,6.2;oi4hr:contact=-27,27,-27,27 37.4,51.8,37.4,46 -47.3,6.8,-6.3,6.8;rbbp3:contact=-27,27,-27,27 37.4,51.8,37.4,50 -47.3,6.8,-47.3,-0.2;yth2o:contact=-27,27,-12.1,12.1 37.4,51.8,37.4,38.5 -47.3,6.8,0.3,6.8;oi4hr:material=PLA;65kg9:material=PLA;rbbp3:material=PLA;65kg9:layout=17000,0,0,14,-41.1,54,14.4,54.1;rbbp3:layout=17000,0,0,41.3,-41.1,54,14.4,54.1;#=h8q2g3",
   "touches": "0=1;0:oi4hr=1;0:65kg9=1;0:rbbp3=1;1=1;1:65kg9=1;1:rbbp3=1;2=1;2:65kg9=1;2:rbbp3=1",
   "strength": "formed=",
-  "answer": "source=duvf6ye2166136261;axis=z;solid=307389611;strength=1476611304;up=[0,0,1];asked=3642950023;seconds=9"
+  "answer": "source=debqau52166136261;axis=z;solid=307389611;strength=1476611304;up=[0,0,1];asked=3642950023;seconds=14"
  },
  "partBox": [
   [-27,37.4,-47.25],

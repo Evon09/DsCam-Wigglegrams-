@@ -6,7 +6,7 @@ Um ESP32-S3, cinco câmeras VGA (640×480, como o DSi), tela, encoder, botão de
 
 Ainda não foi montado nem testado.
 
-**Página interativa:** abra [camera.html](camera.html) no navegador. Tem as placas em escala, cada fio clicável, a lista de peças e a montagem passo a passo.
+**Página interativa:** abra [camera.html](camera.html) no navegador. Mostra a placa compacta e a câmera sendo montadas em 3D, passo a passo, com cada fio e furo e a lista de peças.
 
 **Tela da câmera:** abra [interface.html](interface.html) para testar o menu, a câmera, o álbum e a impressão. O desenho está em [tela.js](tela.js), em 160 × 128 pontos, só com formas simples. Os [códigos de teste](../codigo/README.pt.md) de cada etapa já existem. O programa final, com esses menus, ainda não.
 
@@ -126,10 +126,23 @@ O pino 1 fica do lado da tela.
 
 ## Cuidados
 
-- Ponha o ESP no meio, atrás da CAM3. Assim nenhum fio de câmera passa muito de 10 cm, mesmo com as cinco lado a lado. Comece com o XCLK em 10 MHz.
+- Ponha o ESP perto do meio. Na placa compacta ele fica atrás das câmeras 2 e 3. Assim nenhum fio de câmera passa muito de 10 cm, mesmo com as cinco lado a lado. Comece com o XCLK em 10 MHz.
 - O encoder vai em 3,3 V, não em 5 V.
 - O resistor de 4,7 kΩ em cada PWDN faz as câmeras começarem desligadas. Sem ele, as cinco ligam juntas e brigam pelos fios.
 - Compre as câmeras todas do mesmo vendedor, para a cor sair parecida.
+
+## Placa compacta
+
+Para a caixa 13, da tela maior, e as 13 skins de corpo clássico. Mede 17,5 × 3,8 cm (69 × 15 furos), contra 18,2 × 6,2 cm da outra. O ESP32, as câmeras e todos os módulos entram em conectores. Os pinos não mudaram, então o programa é o mesmo.
+
+Mudanças da revisão do circuito, que também valem para a placa maior:
+
+- **Uma rede A09-472J** no lugar de oito resistores de 4,7 kΩ soltos: PWDN das cinco câmeras, SDA, SCL e SD_CS. O SD_CS não tinha resistor antes.
+- **47 Ω no XCLK**, perto do ESP, para o sinal chegar limpo às câmeras.
+- **100 µF entre 3V3 e GND**, perto da CAM 1, que fica longe do MCP23017.
+- Se as suas câmeras já trazem resistores em SDA e SCL, as cinco juntas pesam no sinal. Se o MCP23017 não responder, tire os de quatro delas.
+
+O passo a passo está em [camera.html](https://evon09.github.io/DsCam-Wigglegrams-/docs/camera.html). Ela não foi montada nem ligada ainda.
 
 ## Ordem de montagem
 

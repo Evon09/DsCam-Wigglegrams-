@@ -5,7 +5,10 @@
 > [!WARNING]
 > Este projeto ainda não foi montado nem testado. Siga com calma, confira cada medida e peça para alguém que entende de eletrônica olhar o circuito antes de ligar.
 
-As mesmas ligações aparecem fio a fio [no circuito interativo](https://evon09.github.io/DsCam-Wigglegrams-/docs/camera.html). Para ver onde cada peça fica, use o [modelo 3D](https://evon09.github.io/DsCam-Wigglegrams-/docs/modelo.html).
+> [!NOTE]
+> Este guia é da caixa 12, com a placa de 18,2 × 6,2 cm. A caixa 13, da tela maior, e as 13 skins de corpo clássico aceitam uma placa bem menor, de 17,5 × 3,8 cm, com tudo em conectores: siga o [passo a passo em 3D](https://evon09.github.io/DsCam-Wigglegrams-/docs/camera.html). Os pinos são os mesmos nas duas.
+
+Para ver esta placa fio a fio, abra a [bancada antiga](https://evon09.github.io/DsCam-Wigglegrams-/docs/antigo/bancada.html). Para ver onde cada peça fica, use o [modelo 3D](https://evon09.github.io/DsCam-Wigglegrams-/docs/modelo.html).
 
 ## O que comprar
 

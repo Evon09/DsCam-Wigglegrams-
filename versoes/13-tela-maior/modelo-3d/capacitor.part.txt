@@ -5,8 +5,8 @@ part "Capacitor 1000 uF" {
   // rough: massa estimada
   mass 2 g
   designation "Capacitor eletrolítico 1000 uF 10 V, 10 x 16 mm"
-  // Deitado na placa, perto da saída da impressora
-  sketch plan on yz(14.6 mm) { can = circle(d: 10 mm, center: [31.4 mm, 20 mm]) }
+  // Deitado na placa, perto do borne da impressora
+  sketch plan on yz(42.64 mm) { can = circle(d: 10 mm, center: [31.4 mm, 10.18 mm]) }
   can = extrude(plan, 16 mm)
   soft = fillet(edges(can.left + can.right, can.sides), 0.8 mm)
   color can.left "#c9ccd1"

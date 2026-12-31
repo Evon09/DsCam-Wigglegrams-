@@ -7,7 +7,7 @@
 <p align="center">
   <a href="https://evon09.github.io/DsCam-Wigglegrams-/?lang=en"><b>Website</b></a> ·
   <a href="https://evon09.github.io/DsCam-Wigglegrams-/docs/modelo.html?lang=en"><b>3D model and VR</b></a> ·
-  <a href="https://evon09.github.io/DsCam-Wigglegrams-/docs/camera.html?lang=en"><b>Interactive circuit</b></a> ·
+  <a href="https://evon09.github.io/DsCam-Wigglegrams-/docs/camera.html?lang=en"><b>Build it in 3D</b></a> ·
   <a href="https://evon09.github.io/DsCam-Wigglegrams-/docs/skins.html?lang=en"><b>Pick a skin</b></a> ·
   <a href="https://evon09.github.io/DsCam-Wigglegrams-/docs/interface.html?lang=en"><b>Try the screen</b></a>
 </p>
@@ -106,7 +106,7 @@ Before connecting anything:
 | Test each part as you connect it | [Test sketches](codigo) for the Arduino IDE |
 | Print the case | [3d](3d) for ready-made `.3mf` plates, [3d/stl](3d/stl) for single parts |
 | Give the camera another look | [Skins](skins): 26 looks with ready-made plates and a guide |
-| Click through every wire | [Interactive circuit](https://evon09.github.io/DsCam-Wigglegrams-/docs/camera.html?lang=en) |
+| Build the board and camera step by step in 3D | [Circuit and assembly](https://evon09.github.io/DsCam-Wigglegrams-/docs/camera.html?lang=en) |
 | Browse the older designs | [Gallery](https://evon09.github.io/DsCam-Wigglegrams-/versoes/?lang=en), or the [versoes](versoes) folder |
 
 Folder and file names are in Portuguese: `versoes` means versions, `mesa` means print plate, `codigo` means code.

@@ -5,10 +5,10 @@ part "MCP23017 com soquete" {
   // rough: massa estimada
   mass 5 g
   designation "MCP23017-E/SP DIP-28 com soquete de 28 pinos estreito"
-  // Soquete e chip, embaixo do ESP32
-  sketch base_plan on xz(-26.2 mm) { base = rect(35.6 mm, 10.2 mm, center: [-34.29 mm, 20.9 mm]) }
+  // Soquete e chip, ao lado do ESP32
+  sketch base_plan on xz(-26.2 mm) { base = rect(35.6 mm, 10.2 mm, center: [31.75 mm, 26.69 mm]) }
   base = extrude(base_plan, 4.4 mm, down: true)
-  sketch chip_plan on xz(-30.6 mm) { chip = rect(35 mm, 7.2 mm, center: [-34.29 mm, 20.9 mm]) }
+  sketch chip_plan on xz(-30.6 mm) { chip = rect(35 mm, 7.2 mm, center: [31.75 mm, 26.69 mm]) }
   chip = extrude(chip_plan, 4 mm, down: true)
   frame here = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }
