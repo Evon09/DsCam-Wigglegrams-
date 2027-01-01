@@ -14,7 +14,7 @@ const PARES = [
 ['Monte a placa e a câmera passo a passo, em 3D, com cada fio e furo.', 'Build the board and the camera step by step in 3D, every wire and hole.'],
 ['Gire o dial e aperte o botão, como na câmera de verdade.', 'Turn the dial and press the button, just like on the real camera.'],
 ['Todos os desenhos, do primeiro ao atual, também em 3D.', 'Every design, from the first to the current one, also in 3D.'],
-['Teaser da dsiCam', 'dsiCam teaser'], ['Veja em 48 segundos', 'See it in 48 seconds'],
+['Teaser da dsiCam', 'dsiCam teaser'], ['Veja em 56 segundos', 'See it in 56 seconds'],
 ['Por que ela tem cinco lentes, como a foto balança, e o que fazem o flash, a impressora e as skins.', 'Why it has five lenses, how the photo wobbles, and what the flash, the printer and the skins do.'],
 ['Tudo no vídeo é em 3D. A câmera de verdade ainda não foi montada.', 'Everything in the video is 3D. The real camera has not been built yet.'], ['Gire você também', 'Spin it yourself'],
 ['O que é um wigglegram?', 'What is a wigglegram?'],
