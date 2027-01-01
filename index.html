@@ -37,6 +37,7 @@ main{padding-block:clamp(36px,5vw,64px)}
 .g img.px{image-rendering:pixelated}.g img.sv{object-fit:contain;padding:10px;background:#fff}
 .g p,.mais p{color:var(--soft);margin:0}
 .wig{border-bottom:1px solid var(--line);margin-bottom:48px;padding-bottom:36px}.wig h2{margin-bottom:10px}.wig .g{margin-top:24px}figure{margin:0}.wig figure a{display:inline;text-decoration:underline}.wig .av{margin:24px 0 0}
+.teaser{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:40px;align-items:center;border-bottom:1px solid var(--line);margin-bottom:48px;padding-bottom:48px}.teaser h2{margin-bottom:10px}.teaser video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:24px;background:#d9edf4}@media(max-width:700px){.teaser{grid-template-columns:minmax(0,1fr);gap:20px}.teaser video{max-width:340px;margin:auto}}
 .skins{border-bottom:1px solid var(--line);margin-bottom:48px;padding-bottom:36px}.skins h2{margin-bottom:10px}.skins .f{display:block;margin-top:24px;padding:16px;border-radius:24px;background:#eef4f6;overflow-x:auto}.skins .f img{display:block;width:100%;height:auto}@media(max-width:620px){.skins .f img{width:760px;max-width:none}}
 .mais{border-top:1px solid var(--line);margin-top:48px;padding-top:36px}
 .mais ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 28px}
@@ -54,6 +55,13 @@ main{padding-block:clamp(36px,5vw,64px)}
 <div id="m"></div>
 </div></header>
 <main class="in">
+<section class="teaser">
+<video src="docs/video/teaser-en.mp4" data-pt="docs/video/teaser-pt.mp4" poster="docs/video/teaser-en.jpg" data-pt-poster="docs/video/teaser-pt.jpg" controls playsinline preload="none" width="720" height="1280" aria-label="dsiCam teaser"></video>
+<div><h2>See it in 48 seconds</h2>
+<p>Why it has five lenses, how the photo wobbles, and what the flash, the printer and the skins do.</p>
+<p>Everything in the video is 3D. The real camera has not been built yet.</p>
+<div class="bt"><a class="v" href="docs/modelo.html">Spin it yourself</a></div></div>
+</section>
 <section class="wig"><h2>What is a wigglegram?</h2>
 <p>A few photos of the same moment, taken from slightly different angles and played in a loop. Near things move more than far ones, so you see depth without any glasses.</p>
 <div class="g">
