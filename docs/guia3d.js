@@ -7,7 +7,8 @@ const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PC = { ESP: ['ESP', 'ESP'], MCP: ['MCP', 'MCP'], RN1: ['Rede', 'Network'], R1: ['47 Ω', '47 Ω'], R2: ['1 kΩ', '1 kΩ'], R3: ['4,7 kΩ', '4.7 kΩ'], D1: ['Diodo', 'Diode'], C1: ['1000 µF', '1000 µF'], C2: ['100 nF', '100 nF'], C3: ['100 µF', '100 µF'], J5V: ['Borne USB', 'USB terminal'], JIMP: ['Borne impressora', 'Printer terminal'], JBOT: ['Barra botão', 'Button header'], JENC: ['Barra encoder', 'Encoder header'], JFLA: ['Barra flash', 'Flash header'], JSD: ['Barra cartão', 'Card header'], JTELA: ['Barra tela', 'Screen header'], JDAD: ['Barra dados', 'Data header'] };
 const pino = p => { const n = String(p.nome).replace("'", ''); if (/^CAM/.test(p.peca)) return `CAM ${p.peca[3]} ${Q.OV[n - 1]}`; const a = L(PC[p.peca]); return p.peca === 'ESP' ? `ESP ${n === 'G' ? 'GND' : n}` : /^(MCP|RN1)$/.test(p.peca) ? `${a} ${en ? 'pin' : 'pino'} ${n}` : /^(R\d|C2)$/.test(p.peca) ? a : p.peca === 'D1' ? `${a} ${n === 'K' ? (en ? 'stripe' : 'faixa') : (en ? 'plain end' : 'sem faixa')}` : `${a} ${n}`; };
 const REDE = { XCLKB: 'XCLK', '5VE': en ? '5V to the ESP' : '5V do ESP', TXDE: 'TXD', SDCS: 'SD_CS', FOTO: en ? 'Photo button' : 'Botão de foto', FLASH: 'Flash', PW1: 'PWDN 1', PW2: 'PWDN 2', PW3: 'PWDN 3', PW4: 'PWDN 4', PW5: 'PWDN 5', CLK: 'Encoder CLK', DT: 'Encoder DT', SW: 'Encoder SW', RST: en ? 'Screen RESET' : 'RESET da tela' }, rede = r => REDE[r] || r;
-const cam = f => /^CAM/.test(f.a.peca) || /^CAM/.test(f.b.peca), das = (...n) => f => cam(f) && n.includes(f.rede), resto = (...n) => f => !cam(f) && !f.grosso && n.includes(f.rede);
+const cam = f => /^CAM/.test(f.a.peca) || /^CAM/.test(f.b.peca), das = (...n) => f => cam(f) && !f.trilha && n.includes(f.rede), resto = (...n) => f => !cam(f) && !f.grosso && !f.trilha && n.includes(f.rede);
+const corte = f => Math.ceil((f.mm + 15) / 5) / 2, num = v => en ? String(v) : String(v).replace('.', ','), tipo = f => f.trilha ? L(['trilha', 'track']) : Q.pontes.includes(f) ? L(['solda', 'solder']) : `jumper ${num(corte(f))} cm`;
 /* os fios de imagem das CAM 1, 4 e 5 só entram depois do teste com duas câmeras */
 const IMAGEM = ['D0', 'D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7', 'XCLKB', 'PCLK', 'VSYNC', 'HREF'], longe145 = f => [f.a, f.b].some(p => /^CAM[145]/.test(p.peca)), duas = (...n) => f => das(...n)(f) && !longe145(f);
 /* ---------- passos ---------- */
@@ -28,7 +29,7 @@ const PASSOS = [
   ['Solde por trás, juntando a ponta com o pino da câmera.', 'Solder from behind, joining the wire end to the camera pin.'],
   ['Pontas que vão a uma peça que ainda não existe ficam soltas. Elas são soldadas no passo 11.', 'Ends that go to a part that is not there yet stay loose. They are soldered in step 11.']] },
 { f: 0, t: ['Imagem, linha de baixo', 'Image, bottom row'], w: duas('D0', 'D2', 'D4', 'D6'), v: FRENTE, l: [
-  ['D0, D2, D4 e D6, nos furos da linha K.', 'D0, D2, D4 and D6, in the row K holes.'], ['Por enquanto, <b>só as CAM 2 e 3</b>. Os fios das outras entram no passo 18, depois do teste com duas câmeras.', 'For now, <b>only CAM 2 and 3</b>. The wires for the others come in step 18, after the two-camera test.'], ['Uma cor para cada sinal ajuda muito.', 'One colour per signal helps a lot.']] },
+  ['D0, D2, D4 e D6, nos furos da linha K.', 'D0, D2, D4 and D6, in the row K holes.'], ['Por enquanto, <b>só as CAM 2 e 3</b>. Os fios das outras entram no passo 19, depois do teste com duas câmeras.', 'For now, <b>only CAM 2 and 3</b>. The wires for the others come in step 19, after the two-camera test.'], ['Uma cor para cada sinal ajuda muito.', 'One colour per signal helps a lot.']] },
 { f: 0, t: ['Imagem, linha de cima', 'Image, top row'], w: duas('D1', 'D3', 'D5', 'D7'), v: FRENTE, l: [
   ['D1, D3, D5 e D7, nos furos da linha N.', 'D1, D3, D5 and D7, in the row N holes.'], ['Passe os fios entre as barras, nunca por cima delas: a câmera encaixa ali.', 'Run the wires between the headers, never over them: the camera plugs in there.']] },
 { f: 0, t: ['Relógios da imagem', 'Image clocks'], w: duas('XCLKB', 'PCLK', 'VSYNC', 'HREF'), v: FRENTE, l: [
@@ -51,11 +52,16 @@ const PASSOS = [
   ['Dados da impressora: B26 e C26, com os pinos para o lado da coluna 1.', 'Printer data: B26 and C26, pins facing column 1.'],
   ['Dois bornes de 2 vias na linha D: 40 e 42 para a entrada USB, 44 e 46 para a impressora.', 'Two 2-way screw terminals on row D: 40 and 42 for the USB input, 44 and 46 for the printer.'],
   ['1000 µF deitado: + em C51 e a <b>faixa clara em A51</b>.', '1000 µF lying down: + at C51 and the <b>light stripe at A51</b>.']] },
+{ f: 0, t: ['Trilhas', 'Tracks'], w: f => !!f.trilha, pontes: true, v: FRENTE, l: [
+  ['Trilha é um fio rígido fino, <b>sem capa</b>, deitado em cima dos furos. Serve fio descascado ou perna cortada de resistor.', 'A track is a thin solid wire with <b>no insulation</b>, laid over the holes. Stripped wire or a cut resistor leg works.'],
+  ['Siga o <b>mapa da placa</b> furo por furo. Solde nas pontas, em cada curva e a cada 4 furos.', 'Follow the <b>board map</b> hole by hole. Solder at the ends, at every bend and every 4 holes.'],
+  ['Ela só passa por furo vazio e não encosta em nenhuma outra. Empurre os fios com capa para o lado: a trilha fica embaixo.', 'It only goes over empty holes and never touches another track. Push the insulated wires aside: the track goes underneath.'],
+  ['Solde também as pontas que ficaram soltas nos passos 3 a 7, cada uma no pino da sua peça.', 'Also solder the ends left loose in steps 3 to 7, each one to the pin of its part.'],
+  ['Pinos vizinhos só precisam de um pingo de estanho. Cuidado entre <b>O16 e O17</b>: o estanho não pode encostar em O18, que é o reset do ESP.', 'Neighbouring pins only need a drop of solder. Careful between <b>O16 and O17</b>: the solder must not touch O18, which is the ESP reset.']] },
 { f: 0, t: ['Fios da tela, do encoder e do botão', 'Screen, encoder and button wires'], w: resto('CS', 'DC', 'MOSI', 'SCK', 'MISO', 'SDCS', 'RST', 'CLK', 'DT', 'SW', 'FOTO'), v: FRENTE, l: [
-  ['Primeiro solde as pontas que ficaram soltas nos passos 3 a 7, cada uma no pino da sua peça.', 'First solder the ends left loose in steps 3 to 7, each one to the pin of its part.'], ['Depois faça estes fios, também do lado das câmeras.', 'Then do these wires, also on the camera side.']] },
-{ f: 0, t: ['Fios finos que faltam', 'Remaining thin wires'], w: resto('3V3', 'GND', '5V', '5VE', 'XCLK', 'SDA', 'SCL', 'RXD', 'TXD', 'TXDE', 'FLASH', 'PW1', 'PW2', 'PW3', 'PW4', 'PW5'), pontes: true, v: FRENTE, l: [
-  ['Alguns pinos são vizinhos: basta um pingo de estanho entre os dois, sem fio. Eles estão no fim da lista.', 'Some pins are neighbours: a drop of solder between them is enough, no wire. They are at the end of the list.'],
-  ['Cuidado no pingo entre <b>O16 e O17</b>: o estanho não pode encostar em O18, que é o reset do ESP.', 'Careful with the drop between <b>O16 and O17</b>: the solder must not touch O18, which is the ESP reset.']] },
+  ['Daqui em diante é tudo jumper: fio <b>com capa</b>, que pode passar por cima das trilhas.', 'From here on it is all jumpers: <b>insulated</b> wire, which can cross over the tracks.'], ['Também ficam do lado das câmeras. A lista diz quanto cortar de cada um.', 'They also go on the camera side. The list says how long to cut each one.']] },
+{ f: 0, t: ['Fios finos que faltam', 'Remaining thin wires'], w: resto('3V3', 'GND', '5V', '5VE', 'XCLK', 'SDA', 'SCL', 'RXD', 'TXD', 'TXDE', 'FLASH', 'PW1', 'PW2', 'PW3', 'PW4', 'PW5'), v: FRENTE, l: [
+  ['Os últimos jumpers finos. Use o mapa para ver por onde cada um passa.', 'The last thin jumpers. Use the map to see where each one goes.']] },
 { f: 0, t: ['Fios grossos dos 5 V', 'Thick 5 V wires'], w: f => f.grosso, v: [0.35, -1, 0.12], foco: ['J5V', 'JIMP', 'C1', 'D1'], l: [
   ['Fio AWG 22. É por aqui que passa a corrente da impressora.', 'AWG 22 wire. This is where the printer current flows.'], ['O fio é grosso para o furo: solde por cima do pino, com bastante estanho.', 'The wire is thick for the hole: solder it onto the pin, with plenty of solder.']] },
 { f: 0, t: ['Procure curtos', 'Look for shorts'], v: FRENTE, l: [
@@ -78,7 +84,7 @@ const PASSOS = [
   ['Só siga se o teste com duas câmeras passou.', 'Only go on if the two-camera test passed.'],
   ['Desligue tudo e tire as câmeras, o ESP e o chip. Solde os fios de imagem das CAM 1, 4 e 5.', 'Unplug everything and take out the cameras, the ESP and the chip. Solder the image wires for CAM 1, 4 and 5.'],
   ['Passe os fios entre as barras, nunca por cima delas.', 'Run the wires between the headers, never over them.'],
-  ['Procure curtos de novo, como no passo 14. Depois ponha tudo de volta.', 'Look for shorts again, as in step 14. Then put everything back.']] },
+  ['Procure curtos de novo, como no passo 15. Depois ponha tudo de volta.', 'Look for shorts again, as in step 15. Then put everything back.']] },
 { f: 1, t: ['As cinco câmeras', 'All five cameras'], c: ['cam1', 'lente1', 'cam4', 'lente4', 'cam5', 'lente5'], v: FRENTE, l: [
   ['Encaixe as outras três e tire uma sequência.', 'Plug in the other three and take a sequence.'], ['<b>Acerte o foco agora.</b> Aperte o encoder para ampliar e gire cada lente até um texto a 2 metros ficar nítido. Trave com um pingo de cola quente. Com a caixa fechada não dá mais.', '<b>Set the focus now.</b> Press the encoder to zoom in and turn each lens until text 2 metres away is sharp. Lock it with a dot of hot glue. You cannot do it once the case is closed.'], ['Tire o cabo do computador. Ligue a entrada USB-C no primeiro borne: 5 V em D40 e GND em D42. Teste 10 minutos no power bank.', 'Unplug the computer cable. Connect the USB-C input to the first terminal: 5 V at D40 and GND at D42. Test for 10 minutes on the power bank.']], ok: ['Cinco fotos em sequência, sem o ESP reiniciar.', 'Five photos in a row, without the ESP restarting.'], cod: ['08-cinco-cameras', '09-energia'] },
 { f: 2, t: ['Aro e painel das lentes', 'Lens ring and panel'], m: 'frente', c: ['frente', 'visor', 'painel', 'anel_meio', 'm3_visor1', 'm3_visor2'], v: [-0.45, -1, 0.35], l: [
@@ -112,7 +118,7 @@ const PASSOS = [
 ];
 PASSOS.forEach(s => { s.fios = s.w ? Q.fios.filter(s.w).sort((a, b) => Q.redes.indexOf(a.rede) - Q.redes.indexOf(b.rede) || Math.min(a.a.c, a.b.c) - Math.min(b.a.c, b.b.c)) : []; s.pt = s.pontes ? Q.pontes : []; });
 const passoDo = new Map(); PASSOS.forEach((s, i) => { for (const f of [...s.fios, ...s.pt]) passoDo.set(f, i); });
-const chave = f => `${furo(f.a.c, f.a.r)}-${furo(f.b.c, f.b.r)}`;
+const chave = Q.chave;
 
 window.guia3d = async function (palco, painel, op) {
   const v = window.ver3d(palco, { enquadra: () => olha(false) }); await v.abre(13);
@@ -156,12 +162,38 @@ window.guia3d = async function (palco, painel, op) {
   function cores() {
     const s = PASSOS[n], temFio = s.fios.length > 0; let k = 0;
     for (const o of [...P3.fios, ...P3.pontes]) { const f = o.userData.fio, i = passoDo.get(f), on = i <= n, ex = vivo === f, a = vivo ? (ex ? 1 : 0.13) : temFio && i < n ? 0.22 : 1; o.visible = on; o.userData.pontas?.forEach(q => { q.visible = on; }); if (o.material.emissive && o.geometry.type === 'TubeGeometry') { o.material.opacity = a; o.material.depthWrite = a === 1; o.material.emissive.set(ex ? P3.COR[f.rede] : 0); o.material.emissiveIntensity = 0.5; o.scale.set(1, 1, 1); } if (on && i === n) k++; }
-    pede();
+    mapa(); pede();
   }
+  /* ---------- mapa plano da placa, visto pelo lado das câmeras ---------- */
+  const U = 16, mx = c => 26 + (c - 1) * U, mz = r => 22 + (14 - r) * U, nomeFuro = ([c, r]) => furo(c, r);
+  const FUNDO = (() => {
+    let s = `<rect x="${mx(1) - 11}" y="${mz(14) - 11}" width="${68 * U + 22}" height="${14 * U + 22}" rx="6" fill="#17613f"/>`;
+    for (const [n, c0, c1, r0, r1] of [['ESP32', 16, 37, 4, 14], [L(['Chip', 'Chip']), 41, 54, 6, 9]]) s += `<rect x="${mx(c0) - 8}" y="${mz(r1) - 8}" width="${(c1 - c0) * U + 16}" height="${(r1 - r0) * U + 16}" rx="5" fill="none" stroke="#fff" stroke-opacity=".45" stroke-dasharray="5 4"/><text x="${mx((c0 + c1) / 2)}" y="${mz(r0) + (n === 'ESP32' ? -18 : -20)}" text-anchor="middle" font-size="12" fill="#fff" fill-opacity=".6">${n} (${L(['atrás', 'behind'])})</text>`;
+    const tem = new Map(Q.pads.map(p => [p.c + ',' + p.r, p])); for (let c = 1; c <= Q.COLS; c++) for (let r = 0; r < Q.LINS; r++) s += `<circle cx="${mx(c)}" cy="${mz(r)}" r="${tem.has(c + ',' + r) ? 4 : 2.6}" fill="${tem.has(c + ',' + r) ? '#c9d3d6' : '#0a2f1f'}"/>`;
+    for (let i = 0; i < 5; i++) s += `<rect x="${mx(3 + 14 * i) - 8}" y="${mz(12) - 8}" width="${8 * U + 16}" height="${U + 16}" rx="4" fill="#15181b"/><text x="${mx(7 + 14 * i)}" y="${mz(11.5) + 5}" text-anchor="middle" font-size="14" fill="#fff">CAM ${i + 1}</text>`;
+    for (const c of [1, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 69]) s += `<text x="${mx(c)}" y="${mz(0) + 27}" text-anchor="middle" font-size="12" fill="currentColor">${c}</text>`;
+    for (let r = 0; r < Q.LINS; r++) for (const x of [7, mx(Q.COLS) + 19]) s += `<text x="${x}" y="${mz(r) + 4}" text-anchor="middle" font-size="11" fill="currentColor">${'ABCDEFGHIJKLMNO'[r]}</text>`;
+    return s;
+  })();
+  function mapa() {
+    const s = PASSOS[n], el = op.mapa, todos = [...s.fios, ...s.pt]; if (!el) return; el.hidden = !todos.length; if (el.hidden) return;
+    const risco = (f, i) => {
+      const ex = vivo === f, pts = f.caminho || [], d = pts.map(([c, r], k) => `${k ? 'L' : 'M'}${mx(c)} ${mz(r)}`).join(''), ps = `<circle cx="${mx(f.a.c)}" cy="${mz(f.a.r)}" r="5"/><circle cx="${mx(f.b.c)}" cy="${mz(f.b.r)}" r="5"/>`, chata = f.trilha, w = (chata ? 7 : f.grosso ? 6 : 3) + (ex ? 2 : 0);
+      return `<g data-v="${i}" opacity="${!vivo || ex ? 1 : 0.16}" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="${d}" stroke="transparent" stroke-width="14"/><path d="${d}" stroke="${chata ? '#08251a' : '#fff'}" stroke-width="${w + 2.4}"/><path d="${d}" stroke="${cor(f)}" stroke-width="${w}"/>${chata ? f.trilha.map(([c, r]) => `<circle cx="${mx(c)}" cy="${mz(r)}" r="2" fill="#08251a"/>`).join('') : ''}<g fill="${cor(f)}" stroke="#fff" stroke-width="1.6">${ps}</g></g>`;
+    };
+    const etiq = f => [f.a, f.b].map((q, k) => { const o = k ? f.a : f.b, lado = q.c === o.c ? 0 : q.c < o.c ? -1 : 1, x = Math.min(mx(69) - 12, Math.max(mx(1) + 12, mx(q.c) + lado * 24)), y = lado ? mz(q.r) : mz(q.r) + (q.r < o.r ? 20 : -20); return `<g><rect x="${x - 17}" y="${y - 10}" width="34" height="20" rx="6" fill="#fff" stroke="#173540"/><text x="${x}" y="${y + 5}" text-anchor="middle" font-size="14" fill="#173540">${furo(q.c, q.r)}</text></g>`; }).join('');
+    const ordem = todos.map((f, i) => [f, i]).sort((a, b) => (a[0] === vivo) - (b[0] === vivo) || !!b[0].trilha - !!a[0].trilha);
+    let t = L(['<b>Mapa da placa, pelo lado das câmeras.</b> Linha grossa com pontinhos: trilha sem capa. Linha com borda branca: jumper. Toque em uma para ver só ela.', '<b>Board map, from the camera side.</b> Thick line with dots: bare track. Line with a white edge: jumper. Tap one to see only that one.']);
+    if (vivo) t = `<b>${rede(vivo.rede)}: ${tipo(vivo)}.</b> ` + (vivo.trilha ? L(['Passe por ', 'Go through ']) + vivo.caminho.map(nomeFuro).join(' → ') + '.' : s.pt.includes(vivo) ? L(['Um pingo de estanho entre ', 'A drop of solder between ']) + `${furo(vivo.a.c, vivo.a.r)} ${L(['e', 'and'])} ${furo(vivo.b.c, vivo.b.r)}.` : L(['Solde só nas pontas, ', 'Solder only the ends, ']) + `${furo(vivo.a.c, vivo.a.r)} ${L(['e', 'and'])} ${furo(vivo.b.c, vivo.b.r)}.` + L([' No meio ele só passa, sem solda.', ' In between it just passes, with no solder.']));
+    const rola = el.querySelector('div')?.scrollLeft || 0;
+    el.innerHTML = `<p aria-live="polite">${t}</p><div tabindex="0" role="group" aria-label="${L(['Mapa da placa', 'Board map'])}"><svg viewBox="0 0 ${mx(69) + 28} ${mz(0) + 32}" role="img" aria-label="${L(['Mapa da placa com as ligações deste passo', 'Board map with the connections of this step'])}">${FUNDO}${ordem.map(([f, i]) => risco(f, i)).join('')}${vivo ? etiq(vivo) : ''}</svg></div>`;
+    const cx = el.querySelector('div'); cx.scrollLeft = vivo ? mx((vivo.a.c + vivo.b.c) / 2) / (mx(69) + 28) * cx.scrollWidth - cx.clientWidth / 2 : rola;
+  }
+  op.mapa?.addEventListener('click', e => { const g = e.target.closest('[data-v]'); if (g) painel.querySelector(`button[data-v="${g.dataset.v}"]`)?.click(); else if (vivo && e.target.closest('svg')) { vivo = null; foco = dir = null; cores(); olha(); painel.querySelectorAll('[data-v]').forEach(q => q.setAttribute('aria-pressed', 'false')); } });
   function cresce() { if (calmo) return; const s = PASSOS[n], l = P3.fios.filter(o => passoDo.get(o.userData.fio) === n), ini = performance.now(), meu = n, q = t => { const k = n === meu ? Math.min(1, (t - ini) / 1100) : 1; l.forEach((o, i) => { const e = Math.min(1, Math.max(0, k * 1.6 - i / l.length * 0.6)); o.geometry.setDrawRange(0, e >= 1 ? Infinity : Math.floor(o.geometry.index.count * e / 3) * 3); }); pede(); if (k < 1) requestAnimationFrame(q); }; if (s.fios.length) requestAnimationFrame(q); }
   /* ---------- painel ---------- */
   const cor = f => '#' + P3.COR[f.rede].toString(16).padStart(6, '0');
-  const linha = (f, i, solda) => `<li class="${feito.has(chave(f)) ? 'ok' : ''}"><input type="checkbox" data-f="${i}" aria-label="${rede(f.rede)} ${furo(f.a.c, f.a.r)} ${furo(f.b.c, f.b.r)}" ${feito.has(chave(f)) ? 'checked' : ''}><button data-v="${i}" aria-pressed="${vivo === f}"><i style="background:${cor(f)}"></i><b>${furo(f.a.c, f.a.r)} ${solda ? '+' : '→'} ${furo(f.b.c, f.b.r)}</b><span>${pino(f.a)}, ${pino(f.b)}</span></button></li>`;
+  const linha = (f, i, solda) => `<li class="${feito.has(chave(f)) ? 'ok' : ''}"><input type="checkbox" data-f="${i}" aria-label="${rede(f.rede)} ${furo(f.a.c, f.a.r)} ${furo(f.b.c, f.b.r)}" ${feito.has(chave(f)) ? 'checked' : ''}><button data-v="${i}" aria-pressed="${vivo === f}"><i style="background:${cor(f)}"></i><b>${furo(f.a.c, f.a.r)} ${solda ? '+' : '→'} ${furo(f.b.c, f.b.r)}</b><em>${tipo(f)}</em><span>${pino(f.a)}, ${pino(f.b)}</span></button></li>`;
   function escreve() {
     const s = PASSOS[n], todos = [...s.fios, ...s.pt], grupos = [...new Set(s.fios.map(f => f.rede))], ok = todos.filter(f => feito.has(chave(f))).length;
     painel.innerHTML = `<label class="qual"><span class="note">${L(['Passo', 'Step'])} ${n + 1} ${L(['de', 'of'])} ${PASSOS.length}</span><select>${FASES.map((f, j) => `<optgroup label="${L(f)}">${PASSOS.map((q, i) => q.f === j ? `<option value="${i}" ${i === n ? 'selected' : ''}>${i + 1}. ${L(q.t)}</option>` : '').join('')}</optgroup>`).join('')}</select></label><div class="corpo"><h3>${L(s.t)}</h3><ol>${s.l.map(q => `<li>${L(q)}</li>`).join('')}</ol>`
@@ -184,6 +216,6 @@ window.guia3d = async function (palco, painel, op) {
     else if (d) { t = window.tr(d.nome); if (P3.raiz.visible && a.point.y > 24 && a.point.y < 27) { const c = Math.round(a.point.x / Q.P + 35), l = Math.round((a.point.z - 7.64) / Q.P), p = Q.pads.find(q => q.c === c && q.r === l); if (c > 0 && c <= Q.COLS && l >= 0 && l < Q.LINS) t += ` · ${furo(c, l)}` + (p ? ` · ${pino(p)}` : ''); } }
     op.nome(t);
   });
-  return { vai, passos: PASSOS, fios: PASSOS.flatMap(s => [...s.fios, ...s.pt]), passoDo, chave, pino, rede, cor, furo, lado(d) { dir = d; foco = null; olha(); }, numeros(b) { dados = b; pinta(); }, qual: () => n, solta() { vivo = null; foco = null; dir = null; cores(); olha(); }, nomePasso: i => L(PASSOS[i].t), P3, v, olha };
+  return { vai, passos: PASSOS, fios: PASSOS.flatMap(s => [...s.fios, ...s.pt]), passoDo, chave, pino, rede, cor, furo, tipo, lado(d) { dir = d; foco = null; olha(); }, numeros(b) { dados = b; pinta(); }, qual: () => n, solta() { vivo = null; foco = null; dir = null; cores(); olha(); }, nomePasso: i => L(PASSOS[i].t), P3, v, olha };
 };
 })();

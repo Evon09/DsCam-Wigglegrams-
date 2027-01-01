@@ -150,10 +150,12 @@ const cores = {};
 for (const f of Q.fios) {
   const p = Q.rota(f).map(q => V(...q)), l = []; for (let i = 1; i < p.length; i++) if (p[i].distanceTo(p[i - 1]) < 0.05) p.splice(i--, 1);
   /* cantos arredondados */
-  l.push(p[0]); for (let i = 1; i < p.length - 1; i++) { const a = p[i - 1], b = p[i], c = p[i + 1], r = Math.min(1.5, a.distanceTo(b) / 2, b.distanceTo(c) / 2), u = b.clone().add(a.clone().sub(b).setLength(r)), w = b.clone().add(c.clone().sub(b).setLength(r)); for (let t = 0; t <= 1.001; t += 0.25) l.push(u.clone().lerp(b, t).lerp(b.clone().lerp(w, t), t)); } l.push(p[p.length - 1]);
+  l.push(p[0]); for (let i = 1; i < p.length - 1; i++) { const a = p[i - 1], b = p[i], c = p[i + 1], r = Math.min(f.trilha ? 0.5 : 1.5, a.distanceTo(b) / 2, b.distanceTo(c) / 2), u = b.clone().add(a.clone().sub(b).setLength(r)), w = b.clone().add(c.clone().sub(b).setLength(r)); for (let t = 0; t <= 1.001; t += 0.25) l.push(u.clone().lerp(b, t).lerp(b.clone().lerp(w, t), t)); } l.push(p[p.length - 1]);
   const k = new T.CurvePath(); for (let i = 1; i < l.length; i++) if (l[i].distanceTo(l[i - 1]) > 1e-4) k.add(new T.LineCurve3(l[i - 1], l[i]));
-  const m = mt(CORFIO[f.rede], { roughness: 0.38, transparent: true }), o = tubo(k, f.grosso ? 0.95 : 0.42, m, Math.min(160, 24 + Math.round(k.getLength() * 1.1))); o.userData.fio = f; raiz.add(o); fios.push(o);
+  const m = f.trilha ? mt(0xe6ebee, { roughness: 0.3, metalness: 0.55, transparent: true }) : mt(CORFIO[f.rede], { roughness: 0.38, transparent: true }), o = tubo(k, f.grosso ? 0.95 : f.trilha ? 0.6 : 0.42, m, Math.min(160, 24 + Math.round(k.getLength() * 1.1))); o.userData.fio = f; raiz.add(o); fios.push(o);
   o.userData.pontas = [f.a, f.b].map(q => { const s = new T.Mesh(cone, M.solda); s.position.set(q.x, YF, q.z); s.rotation.x = Math.PI; s.scale.setScalar(0.95); raiz.add(s); return s; });
+  /* trilha: um pingo de solda em cada furo da curva */
+  if (f.trilha) for (const [c, r] of f.caminho.slice(1, -1)) { const s = new T.Mesh(new T.SphereGeometry(1, 14, 10), M.solda); s.scale.set(0.95, 0.7, 0.95); s.position.set(X(c), YF - 0.1, Z(r)); raiz.add(s); o.userData.pontas.push(s); }
   /* do lado de trás, o fio da câmera é soldado junto com o pino vizinho */
   for (const q of [f.a, f.b]) if (String(q.nome).endsWith("'")) { const v = Q.pads.find(w => w.peca === q.peca && w.nome + "'" === String(q.nome)), s = new T.Mesh(new T.SphereGeometry(1, 14, 10), M.solda); s.scale.set(0.95, 0.7, 2.1); s.position.set(q.x, YV + 0.05, (q.z + v.z) / 2); raiz.add(s); o.userData.pontas.push(s); }
 }

@@ -67,25 +67,18 @@ for (const rede of redes) {
     (perto ? pontes : fios).push({ rede, a, b, grosso: GROSSO.has(a.peca) && GROSSO.has(b.peca) });
   }
 }
-/* caminho de cada fio pela face das câmeras: sai do furo, corre numa faixa só dele e desce no outro furo.
-   As barras das câmeras ficam nas linhas L e M, então quem muda de lado passa pelos vãos entre elas */
-const VAOS = [1.3, 14, 28, 42, 56, 68.7], FAIXA = {}; { let a = 0, b = 0; for (const n of ['3V3', 'SCL', 'VSYNC', 'PCLK', 'D7', 'D5', 'D3', 'D1']) FAIXA[n] = a++; for (const n of ['GND', 'SDA', 'HREF', 'XCLKB', 'D6', 'D4', 'D2', 'D0']) FAIXA[n] = b++; }
-fios.forEach((f, i) => { f.i = i; });
+/* caminho de cada ligação pela face das câmeras, de trilhas.js. Trilha: sem capa, encostada na placa. Jumper: com capa, por cima */
+const chave = f => `${furo(f.a.c, f.a.r)}-${furo(f.b.c, f.b.r)}`, { trilhas, jumpers } = globalThis.TRILHAS;
+const reta = l => l.filter((q, i) => !i || i === l.length - 1 || q[0] - l[i - 1][0] !== l[i + 1][0] - q[0] || q[1] - l[i - 1][1] !== l[i + 1][1] - q[1]);
+fios.concat(pontes).forEach((f, i) => {
+  const k = chave(f); f.i = i;
+  if (trilhas[k]) { f.trilha = trilhas[k].split(' ').map(s => [+s.slice(1), s.charCodeAt(0) - 65]); f.caminho = reta(f.trilha); } else f.caminho = jumpers[k].split(' ').map(s => s.split(',').map(Number));
+  f.mm = f.caminho.reduce((s, q, n, l) => n ? s + (Math.abs(q[0] - l[n - 1][0]) + Math.abs(q[1] - l[n - 1][1])) * P : 0, 0);
+});
 function rota(f) {
-  const { a, b } = f, n = FAIXA[f.rede], i = f.i, alto = 24.6 - (f.grosso ? 1.5 : 0.9 + (i % 6) * 0.62), cima = p => p.r >= 12, p = [];
-  const zc = Z(13.45) + (n ?? i % 8) * 0.42, zb = f.grosso ? Math.max(a.z, b.z) + (f.rede === 'GND' ? -0.6 : 1.4) : Z(9.45) - (n ?? 1 + i % 7) * 0.85;
-  const chega = q => [[q.x, 24.7, q.z], [q.x, alto + 0.35, q.z]], sai = q => chega(q).reverse();
-  p.push(...chega(a));
-  if (cima(a) && cima(b)) p.push([a.x, alto, zc], [b.x, alto, zc]);
-  else if (!cima(a) && !cima(b)) {
-    if (Math.abs(a.c - b.c) > 1) { const z = f.grosso ? zb : Math.abs(a.r - b.r) > 3 ? (a.z + b.z) / 2 + ((i % 5) - 2) * 0.5 : Math.min(Math.max(a.z, b.z), Z(10)) - 1.3 - (n ?? i % 5) * 0.8; p.push([a.x, alto, z], [b.x, alto, z]); }
-  } else {
-    const u = cima(a) ? a : b, d = cima(a) ? b : a, v = VAOS.reduce((m, c) => Math.abs(c - u.c) + Math.abs(c - d.c) < Math.abs(m - u.c) + Math.abs(m - d.c) ? c : m), x = X(v) + ((i * 7) % 11 - 5) * 0.62, q = [[u.x, alto, zc], [x, alto, zc], [x, alto, zb], [d.x, alto, zb]];
-    p.push(...(u === a ? q : q.reverse()));
-  }
-  p.push(...sai(b));
-  return p;
+  const { a, b } = f, alto = f.trilha ? 24.1 : 24.6 - (f.grosso ? 1.5 : 0.9 + (f.i % 6) * 0.62);
+  return [[a.x, 24.7, a.z], ...f.caminho.map(([c, r]) => [X(c), alto, Z(r)]), [b.x, 24.7, b.z]];
 }
-const PLACA = { rota, P, COLS, LINS, X, Z, furo, pads, pecas, fios, pontes, redes, OV, E1, E3, GPIO, MC, frente: 24.6, verso: 26.2, x0: X(1) - P / 2, x1: X(COLS) + P / 2, z0: Z(0) - P / 2, z1: Z(LINS - 1) + P / 2, prende: [[-84, 9.5], [84, 9.5]], apoia: [[-84, 9.5], [-28, 9.5], [28, 9.5], [84, 9.5]] };
+const PLACA = { rota, chave, P, COLS, LINS, X, Z, furo, pads, pecas, fios, pontes, redes, OV, E1, E3, GPIO, MC, frente: 24.6, verso: 26.2, x0: X(1) - P / 2, x1: X(COLS) + P / 2, z0: Z(0) - P / 2, z1: Z(LINS - 1) + P / 2, prende: [[-84, 9.5], [84, 9.5]], apoia: [[-84, 9.5], [-28, 9.5], [28, 9.5], [84, 9.5]] };
 globalThis.PLACA = PLACA;
 })();

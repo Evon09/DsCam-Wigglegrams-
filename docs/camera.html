@@ -72,6 +72,8 @@ td button{min-height:40px;padding:2px 12px;font-size:15px}
 .fl button{flex:1;display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;text-align:left;border:0;border-radius:8px;background:none;padding:6px;font-weight:500}.fl button b{white-space:nowrap}.fl button span{color:var(--soft);font-size:14px}
 .fl button[aria-pressed=true]{background:var(--hot);color:var(--hotink)}.fl button[aria-pressed=true] span{color:inherit}.fl .ok b{opacity:.55}
 .semgl{padding:24px}
+.mapa{margin-top:16px;padding:14px 16px;border-radius:16px;background:var(--bg)}.mapa p{margin:0 0 10px;max-width:none}.mapa div{overflow-x:auto;border-radius:8px}.mapa svg{display:block;width:100%;min-width:1000px;height:auto}.mapa [data-v]{cursor:pointer}
+.fl em,td em{font-style:normal;font-size:13px;font-weight:700;white-space:nowrap;padding:1px 8px;border-radius:9px;border:1px solid currentColor}
 .links{display:flex;gap:18px;overflow-x:auto;font-weight:700}.links a{flex:none;padding:8px 0}
 @media(max-width:1000px){.guia{grid-template-columns:minmax(0,1fr)}.palco{height:44vh;min-height:290px}#painel{height:auto;min-height:0}#painel .corpo{max-height:none}.parts,.care{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.pt{grid-template-columns:40px 56px minmax(0,1fr) 82px;gap:8px}.pt svg{width:56px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 6em}.stack td::before{content:attr(data-l);float:left;width:5.5em;margin-left:-6em;color:var(--soft)}}
@@ -91,6 +93,7 @@ td button{min-height:40px;padding:2px 12px;font-size:15px}
 <div class="palco" id="palco"><div class="vistas" role="group" aria-label="Ver a placa por outro lado"><button data-d="frente">Lado das câmeras</button><button data-d="verso">Lado do ESP</button><button data-d="passo">Vista do passo</button><button data-d="num" aria-pressed="true">Números dos furos</button></div><p class="nome" id="nome" aria-live="polite"></p></div>
 <div id="painel"></div>
 </div>
+<div class="mapa" id="mapa" hidden></div>
 </div></header>
 
 <section class="band" id="pecas"><div class="in">
@@ -329,13 +332,14 @@ td button{min-height:40px;padding:2px 12px;font-size:15px}
 <div><h3>Força da impressora</h3><p>Sai direto da entrada USB, com fio grosso, e nunca do pino 5V do ESP. No J1, os 5 V e o GND usam dois pinos cada, para aguentar a corrente. Polaridade trocada queima a impressora.</p></div>
 <div><h3>Fios de imagem curtos</h3><p>O ESP fica atrás das câmeras 2 e 3 para os fios serem curtos. Corte cada um no tamanho, sem sobra.</p></div>
 <div><h3>Flash: só durante a foto</h3><p>O LED de 3 W esquenta. No programa, apague depois da foto e nunca passe de 5 segundos, porque o plástico amolece. Também não acenda enquanto imprime: os dois juntos podem derrubar o power bank.</p></div>
-<div><h3>Ainda não foi testado</h3><p>O circuito não foi montado. O ponto incerto é se VSYNC e HREF também se soltam quando a câmera desliga. O passo 17 da montagem existe para descobrir isso.</p></div>
+<div><h3>Ainda não foi testado</h3><p>O circuito não foi montado. O ponto incerto é se VSYNC e HREF também se soltam quando a câmera desliga. O passo 18 da montagem existe para descobrir isso.</p></div>
 <div><h3>Tempo entre as fotos</h3><p>As cinco devem levar de 0,7 a 1,5 segundo. É uma estimativa: quem posa precisa ficar parado.</p></div>
 </div>
 </div></section>
 
 <script src="lib/three.min.js"></script>
 <script src="ver3d.js"></script>
+<script src="trilhas.js"></script>
 <script src="placa.js"></script>
 <script src="placa3d.js"></script>
 <script src="guia3d.js"></script>
@@ -468,10 +472,9 @@ $('grande').href='https://github.com/Evon09/DsCam-Wigglegrams-/blob/main/docs/'+
 const feito=new Set(store.get('furos',[])),en=window.lingua==='en',calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function marca(k,b){b?feito.add(k):feito.delete(k);store.set('furos',[...feito]);tabela?.()}
 let tabela=null;
-guia3d($('palco'),$('painel'),{feito,marca,guarda:n=>store.set('passo3d',n),nome:t=>{const e=$('nome');e.textContent='';if(t){const s=document.createElement('span');s.textContent=t;e.append(s)}}}).then(g=>{
-const linhas=g.fios.map((w,i)=>({w,i,k:g.chave(w),t:[g.rede(w.rede),w.rede,g.furo(w.a.c,w.a.r),g.furo(w.b.c,w.b.r),g.pino(w.a),g.pino(w.b)].join(' ').toLowerCase()}));
-const solda=new Set(PLACA.pontes);
-tabela=()=>{const q=$('busca').value.trim().toLowerCase();$('rows').innerHTML=linhas.filter(r=>!q||r.t.includes(q)).map(({w,i,k})=>`<tr class="${feito.has(k)?'done':''}"><td data-l="${tr('Feito')}"><input type="checkbox" data-i="${i}" aria-label="${g.rede(w.rede)} ${k}" ${feito.has(k)?'checked':''}></td><td data-l="${tr('Passo')}">${g.passoDo.get(w)+1}</td><td data-l="${tr('Sinal')}"><i style="background:${g.cor(w)}"></i> <b>${g.rede(w.rede)}</b></td><td data-l="${tr('De')}"><b>${g.furo(w.a.c,w.a.r)}</b> ${g.pino(w.a)}</td><td data-l="${tr('Para')}"><b>${g.furo(w.b.c,w.b.r)}</b> ${g.pino(w.b)}${solda.has(w)?(en?' (solder only)':' (só estanho)'):''}</td><td data-l="${tr('Ver')}"><button data-v="${i}" aria-label="${en?'Show in 3D':'Ver em 3D'}: ${g.rede(w.rede)} ${k}">${tr('Ver')}</button></td></tr>`).join('')||`<tr><td colspan="6">${tr('Nenhum fio com esse nome.')}</td></tr>`;$('fprog').textContent=en?`${linhas.filter(r=>feito.has(r.k)).length} of ${linhas.length} done.`:`${linhas.filter(r=>feito.has(r.k)).length} de ${linhas.length} feitas.`};
+guia3d($('palco'),$('painel'),{mapa:$('mapa'),feito,marca,guarda:n=>store.set('passo3d',n),nome:t=>{const e=$('nome');e.textContent='';if(t){const s=document.createElement('span');s.textContent=t;e.append(s)}}}).then(g=>{
+const linhas=g.fios.map((w,i)=>({w,i,k:g.chave(w),t:[g.rede(w.rede),w.rede,g.furo(w.a.c,w.a.r),g.furo(w.b.c,w.b.r),g.pino(w.a),g.pino(w.b),g.tipo(w)].join(' ').toLowerCase()}));
+tabela=()=>{const q=$('busca').value.trim().toLowerCase();$('rows').innerHTML=linhas.filter(r=>!q||r.t.includes(q)).map(({w,i,k})=>`<tr class="${feito.has(k)?'done':''}"><td data-l="${tr('Feito')}"><input type="checkbox" data-i="${i}" aria-label="${g.rede(w.rede)} ${k}" ${feito.has(k)?'checked':''}></td><td data-l="${tr('Passo')}">${g.passoDo.get(w)+1}</td><td data-l="${tr('Sinal')}"><i style="background:${g.cor(w)}"></i> <b>${g.rede(w.rede)}</b> <em>${g.tipo(w)}</em></td><td data-l="${tr('De')}"><b>${g.furo(w.a.c,w.a.r)}</b> ${g.pino(w.a)}</td><td data-l="${tr('Para')}"><b>${g.furo(w.b.c,w.b.r)}</b> ${g.pino(w.b)}</td><td data-l="${tr('Ver')}"><button data-v="${i}" aria-label="${en?'Show in 3D':'Ver em 3D'}: ${g.rede(w.rede)} ${k}">${tr('Ver')}</button></td></tr>`).join('')||`<tr><td colspan="6">${tr('Nenhum fio com esse nome.')}</td></tr>`;$('fprog').textContent=en?`${linhas.filter(r=>feito.has(r.k)).length} of ${linhas.length} done.`:`${linhas.filter(r=>feito.has(r.k)).length} de ${linhas.length} feitas.`};
 $('busca').oninput=tabela;
 $('rows').onclick=e=>{const v=e.target.dataset.v,i=e.target.dataset.i;if(v!=null){const w=linhas[v].w;g.vai(g.passoDo.get(w),w);$('passos').scrollIntoView({behavior:calmo?'auto':'smooth'})}if(i!=null){marca(linhas[i].k,e.target.checked);g.vai(g.qual())}};
 document.querySelector('.vistas').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset.d;if(d==='num'){const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);g.numeros(on)}else if(d==='passo')g.solta();else g.lado(d==='frente'?[-.05,-1,.3]:[.05,1,.35])};
