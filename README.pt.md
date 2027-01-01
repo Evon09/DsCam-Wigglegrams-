@@ -103,6 +103,7 @@ Antes de ligar qualquer coisa:
 | Ver as peças, os pinos e os cuidados | [Peças e ligações](docs/projeto.md) |
 | Comprar as peças | [Lista de compras](docs/compras-dsicam.xlsx) em Excel, com lojas em Portugal, links e avisos |
 | Testar cada peça ao ligar | [Códigos de teste](codigo/README.pt.md) para o Arduino IDE |
+| Ver se tudo encaixa antes de imprimir a caixa | [Teste de encaixe](3d/teste-de-encaixe/README.pt.md): uma mesa só, uns 70 g |
 | Imprimir a caixa | [3d](3d): mesas prontas em `.3mf` e peças soltas em [3d/stl](3d/stl) |
 | Escolher outra cara para a câmera | [Skins](skins/README.pt.md): 26 visuais com mesas prontas e guia |
 | Montar a placa e a câmera passo a passo, em 3D | [Circuito e montagem](https://evon09.github.io/DsCam-Wigglegrams-/docs/camera.html?lang=pt) |

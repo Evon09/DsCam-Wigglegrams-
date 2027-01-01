@@ -48,6 +48,8 @@ The openings have their own trims:
 
 Each part uses a single color, for printers without multicolor. None needs supports.
 
+Before the whole case, print the [fit test](../3d/teste-de-encaixe/README.md): a single plate, about 70 g.
+
 | Plate | Filament | Parts |
 |---|---|---|
 | 1 | glossy white | camera front, printer module, USB-C trim, connector foot and clips |

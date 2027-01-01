@@ -48,6 +48,8 @@ As entradas têm acabamento próprio:
 
 Cada peça usa uma cor só, para impressora sem multicor. Nenhuma precisa de suporte.
 
+Antes da caixa inteira, imprima o [teste de encaixe](../3d/teste-de-encaixe/README.pt.md): uma mesa só, uns 70 g.
+
 | Mesa | Filamento | Peças |
 |---|---|---|
 | 1 | branco brilhante | frente da câmera, módulo da impressora, moldura do USB-C, pé do conector e presilhas |

@@ -103,6 +103,7 @@ Before connecting anything:
 | See the parts, pins and warnings | [Parts and wiring](docs/parts-and-wiring.md) |
 | Buy the parts | [Shopping list](docs/compras-dsicam.xlsx), an Excel file in Portuguese with shops in Portugal, links and warnings |
 | Test each part as you connect it | [Test sketches](codigo) for the Arduino IDE |
+| Check that everything fits before printing the case | [Fit test](3d/teste-de-encaixe/README.md): a single plate, about 70 g |
 | Print the case | [3d](3d) for ready-made `.3mf` plates, [3d/stl](3d/stl) for single parts |
 | Give the camera another look | [Skins](skins): 26 looks with ready-made plates and a guide |
 | Build the board and camera step by step in 3D | [Circuit and assembly](https://evon09.github.io/DsCam-Wigglegrams-/docs/camera.html?lang=en) |
