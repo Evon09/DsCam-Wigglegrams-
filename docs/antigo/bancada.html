@@ -295,15 +295,13 @@ td button{min-height:40px;padding:2px 12px;font-size:15px}
 <polyline points="588,794 602,794" fill="none" stroke="#1a1a1a" stroke-width="2"/>
 <polyline points="592,798 598,798" fill="none" stroke="#1a1a1a" stroke-width="2"/>
 <!--J3-->
-<text xml:space="preserve" x="102" y="818" font-size="12" fill="#1f4e8c" text-anchor="start" font-weight="400" font-family="Consolas,monospace">4 GPB3</text>
-<text xml:space="preserve" x="230" y="818" font-size="12" fill="#1f4e8c" text-anchor="start" font-weight="400">sinal do flash</text>
 <rect x="900" y="862" width="250" height="100" rx="4" fill="#fff8e6" stroke="#1a1a1a" stroke-width="1.8"/>
 <text xml:space="preserve" x="1025" y="884" font-size="14" fill="#1a1a1a" text-anchor="middle" font-weight="700">J3 · flash (opcional)</text>
 <text xml:space="preserve" x="908" y="910" font-size="12" fill="#1f4e8c" text-anchor="start" font-weight="400" font-family="Consolas,monospace">1 S (sinal)</text>
 <text xml:space="preserve" x="908" y="930" font-size="12" fill="#b3261e" text-anchor="start" font-weight="400" font-family="Consolas,monospace">2 5 V</text>
 <text xml:space="preserve" x="908" y="950" font-size="12" fill="#1a1a1a" text-anchor="start" font-weight="400" font-family="Consolas,monospace">3 GND</text>
 <polyline points="620,906 900,906" fill="none" stroke="#1f4e8c" stroke-width="1.8"/>
-<text xml:space="preserve" x="612" y="910" font-size="12" fill="#1f4e8c" text-anchor="end" font-weight="400">U1 pino 4</text>
+<text xml:space="preserve" x="612" y="910" font-size="12" fill="#1f4e8c" text-anchor="end" font-weight="400">ESP GPIO38</text>
 <circle cx="690" cy="906" r="3.6" fill="#1f4e8c"/>
 <polyline points="690,906 690,916" fill="none" stroke="#1a1a1a" stroke-width="1.8"/>
 <rect x="684" y="916" width="12" height="28" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/>
@@ -375,7 +373,7 @@ s+=`<text transform="translate(${f(X+2.6)} ${f(y+YA-CY-11)}) rotate(-90)" font-s
 return s}
 
 const J1=['3V3','3V3','RST','4','5','6','7','15','16','17','18','8','3','46','9','10','11','12','13','14','5V','G'],J3=['G','TX','RX','1','2','42','41','40','39','38','37','36','35','0','45','48','47','21','20','19','G','G'];
-const EN={4:'D0',5:'D1',6:'D2',7:'D3',15:'D4',16:'D5',17:'D6',18:'D7',1:'XCLK',2:'PCLK',42:'VSYNC',41:'HREF',40:'SDA',39:'SCL',12:'SCK',11:'SDI',13:'MISO',10:'CS',14:'DC',9:'SDCS',47:'CLK',21:'DT',8:'RXD',3:'TXD:esp','3V3':'3V3','5V':'5V:esp',G:'GND'};
+const EN={4:'D0',5:'D1',6:'D2',7:'D3',15:'D4',16:'D5',17:'D6',18:'D7',1:'XCLK',2:'PCLK',42:'VSYNC',41:'HREF',40:'SDA',39:'SCL',12:'SCK',11:'SDI',13:'MISO',10:'CS',14:'DC',9:'SDCS',47:'CLK',21:'DT',8:'RXD',3:'TXD:esp',38:'FLASH','3V3':'3V3','5V':'5V:esp',G:'GND'};
 const EX=648,EY=720,ey=r=>749+r*P,EL=656,ER=808;
 function esp(x,y){let s=sh(x,y,168,378,8)+rect(x,y,168,378,'#16171a',7,'stroke="#000" stroke-width="2"')+rect(x+2,y+2,164,3,'#ffffff22');
 s+=rect(x+30,y-26,108,153,'#0f1012',3)+rect(x+30,y-26,108,36,'#26282c',3)+`<path d="M${x+40} ${y+2}v-18h13v14h13v-14h13v14h13v-14h13v14h13v-14h9" fill="none" stroke="#c9a24a" stroke-width="3"/>`+rect(x+40,y+14,88,106,'url(#mt)',3,'stroke="#7d868a"')+tx(x+84,y+52,'ESP32-S3',14,'#4b5357','middle')+tx(x+84,y+69,'WROOM-1',12,'#4b5357','middle')+tx(x+84,y+92,'N16R8',14,'#4b5357','middle');
@@ -398,7 +396,7 @@ SH.forEach((n,r)=>{const Y=y+79.1+r*P;s+=pin(x+12,Y,SN[r],'Tela (cartão)',n)+tx
 return s+tx(x+7,y+66,'SD',9)}
 
 const MX=1080,MY=760,mL=['GPB0','GPB1','GPB2','GPB3','GPB4','GPB5','GPB6','GPB7','VDD','VSS','NC','SCL','SDA','NC'],mR=['GPA7','GPA6','GPA5','GPA4','GPA3','GPA2','GPA1','GPA0','INTA','INTB','RESET','A2','A1','A0'];
-const mLN=['RST','FOTO','SW','FLASH','','','','','3V3','GND','','SCL','SDA',''],mRN=['','','','PW5','PW4','PW3','PW2','PW1','','','3V3','GND','GND','GND'],my=r=>MY+r*P;
+const mLN=['RST','FOTO','SW','','','','','','3V3','GND','','SCL','SDA',''],mRN=['','','','PW5','PW4','PW3','PW2','PW1','','','3V3','GND','GND','GND'],my=r=>MY+r*P;
 function mcp(x,y){let s=sh(x-2,y-14,50,226,3);for(let r=0;r<14;r++)s+=rect(x-6,y+r*P-4,14,8,'#c7cdd0',1)+rect(x+38,y+r*P-4,14,8,'#c7cdd0',1);
 s+=rect(x+4,y-14,37.7,226,'#202226',3)+rect(x+4,y-14,37.7,4,'#4a4e54',2)+`<path d="M${x+16} ${y-14}a7 7 0 0 0 14 0" fill="#0d0e10"/><circle cx="${x+12}" cy="${y+3}" r="3" fill="#5b6066"/><text transform="translate(${x+27} ${y+170}) rotate(-90)" font-size="15" fill="#d6dadd">MCP23017-E/SP</text>`;
 for(let r=0;r<14;r++){s+=pin(x,y+r*P,mLN[r],'MCP23017',`pino ${r+1} (${mL[r]})`)+pin(x+45.7,y+r*P,mRN[r],'MCP23017',`pino ${28-r} (${mR[r]})`)}return s}
@@ -477,7 +475,7 @@ wire('RXD','prn',8,[[EL,ey(11)],[558,ey(11)],[558,1216],[PJ+P,1216],[PJ+P,PYC]])
 wire('TXD:esp','prn',8,[[EL,ey(12)],[546,ey(12)],[546,1230],[516,1230]]);wire('TXD:prn','prn',8,[[464,1230],[452,1230],[452,1246],[PJ,1246],[PJ,PYC]]);
 PJ1.forEach((q,i)=>{const d=PIM.find(k=>k[0]===q[0]),X=PJ+d[2];wire(q[0],'prn',8,[[PJ+i*P,PYC],[PJ+i*P,1298],[X,1298],[X,PRY+16]],i>1)});
 /* flash */
-wire('FLASH','flash',9,[[MX,my(3)],[1070,my(3)],[1070,738],[1270,738],[1270,FJY],[FJX,FJY]]);wire('FLASH','flash',9,[[1270,FJY],[1270,940]]);wire('GND','flash',9,[[1270,988],[1270,1002],[1296,1002]]);
+wire('FLASH','flash',9,[[ER,ey(10)],[1024,ey(10)],[1024,702],[1270,702],[1270,738],[1270,FJY],[FJX,FJY]]);wire('FLASH','flash',9,[[1270,FJY],[1270,940]]);wire('GND','flash',9,[[1270,988],[1270,1002],[1296,1002]]);
 wire('5V','flash',9,[[958,1220],[1284,1220],[1284,FJY+P],[FJX,FJY+P]]);wire('GND','flash',9,[[940,1250],[940,1232],[1296,1232],[1296,FJY+2*P],[FJX,FJY+2*P]]);
 dot('FLASH','flash',9,1270,FJY);dot('GND','flash',9,1296,1002);dot('5V','flash',9,958,1220);dot('GND','flash',9,940,1250);
 PJ3.forEach((q,i)=>wire(q[0],'flash',9,[[FJX,FJY+i*P],[1359,FJY+i*P]]));
@@ -507,14 +505,14 @@ const STEPS=[
 ['As outras três',['CAM 1 no pino 21, CAM 4 no pino 24, CAM 5 no pino 25.','Um resistor de 4,7 kΩ para 3V3 em cada PWDN.'],'As cinco fotos saem em sequência e balançam na tela.',['08-cinco-cameras']],
 ['Energia',['Entrada USB de 5 V com fio grosso até o J1: 5 V nos furos 1 e 2, GND nos furos 3 e 4.','Capacitor de 1000 µF entre 5 V e GND, com a faixa clara no GND.','Diodo 1N5817 com a faixa virada para o ESP.'],'O pino 5V do ESP mede cerca de 4,7 V, e a câmera funciona no power bank.',['09-energia']],
 ['Impressora',['Veja na etiqueta ou no manual a ordem dos 5 fios. Na QR701 costumam ser GND, RX, TX, DTR e VH.','Ligue-a sozinha nos 5 V e meça o TXD parado contra o GND. Tem de dar perto de 3,3 V. Se der 5 V ou negativo, não ligue no ESP.','Emende o cabo nos fios do pé do conector: VH nos pinos 1 e 2, GND nos pinos 3 e 4, RX no 5 e TX no 6. O DTR fica solto, com a ponta isolada.','Confira a polaridade com o multímetro. Com a câmera desligada, encoste o módulo por baixo e empurre até dar clique.'],'A foto sai impressa sem o ESP reiniciar.',['10-impressora']],
-['Flash (opcional)',['Ligue o pino 4 do MCP23017 no pino 1 do J3, com 4,7 kΩ dali para o GND.','Os 5 V vão no pino do meio e o GND no pino 3. Assim, encaixado ao contrário, ele só não acende.','Confira com o multímetro: 5 V no meio e 0 V no pino 1 com a câmera parada.','Encaixe o flash e acenda por meio segundo.'],'O LED acende forte com o sinal de 3,3 V do MCP23017, apaga sozinho e o ESP não reinicia. Se ficar fraco, seu módulo quer 5 V no S: use um transistor.',['11-flash','12-camera-completa']]
+['Flash (opcional)',['Ligue o GPIO 38 do ESP no pino 1 do J3, com 4,7 kΩ dali para o GND.','Os 5 V vão no pino do meio e o GND no pino 3. Assim, encaixado ao contrário, ele só não acende.','Confira com o multímetro: 5 V no meio e 0 V no pino 1 com a câmera parada.','Encaixe o flash e acenda por meio segundo.'],'O LED acende forte com o sinal de 3,3 V do ESP, apaga sozinho e o ESP não reinicia. Se ficar fraco, seu módulo quer 5 V no S: use um transistor.',['11-flash','12-camera-completa']]
 ];
-const PINFO={'46':'Pino de configuração na partida. Deixe livre.','0':'É o botão BOOT. Deixe livre.','45':'Define a tensão da memória na partida. Deixe livre.','38':'LED RGB em algumas versões da placa. Deixe livre.','48':'LED RGB em algumas versões da placa. Deixe livre.','35':'Usado pela PSRAM. Não ligue nada.','36':'Usado pela PSRAM. Não ligue nada.','37':'Usado pela PSRAM. Não ligue nada.','19':'USB do ESP. Deixe livre.','20':'USB do ESP. Deixe livre.'};
+const PINFO={'46':'Pino de configuração na partida. Deixe livre.','0':'É o botão BOOT. Deixe livre.','45':'Define a tensão da memória na partida. Deixe livre.','48':'LED RGB em algumas versões da placa. Deixe livre.','35':'Usado pela PSRAM. Não ligue nada.','36':'Usado pela PSRAM. Não ligue nada.','37':'Usado pela PSRAM. Não ligue nada.','19':'USB do ESP. Deixe livre.','20':'USB do ESP. Deixe livre.'};
 const PARTS={
 ov:['OV7670 sem FIFO','18 pinos, 640 × 480. Cinco na câmera e uma de reserva, do mesmo vendedor.',6,2,()=>[ov(0,0,9),'-6 -6 232 232']],
-esp:['ESP32-S3 N16R8','Placa de 44 pinos. O N16R8 traz os 8 MB de PSRAM que guardam as fotos.',1,12,()=>[esp(0,0),'-20 -34 220 440']],
+esp:['ESP32-S3 N16R8','Placa de 44 pinos. O N16R8 traz os 8 MB de PSRAM que guardam as fotos. As duas fileiras de pinos têm de estar a 25,4 mm: há placas com 22,9 mm, que não encaixam.',1,12,()=>[esp(0,0),'-20 -34 220 440']],
 mcp:['MCP23017 (DIP-28)','Com soquete. Liga e desliga as câmeras e lê os botões.',1,2,()=>[mcp(10,20),'-10 0 90 240']],
-ky:['Encoder KY-040','Gira para trocar de modo, aperta para confirmar.',1,2,()=>[ky040(0,0),'-6 -6 176 134']],
+ky:['Encoder KY-040','Gire para escolher. Apertar o meio volta.',1,2,()=>[ky040(0,0),'-6 -6 176 134']],
 btn:['Botão 12 × 12 mm','Só para tirar a foto.',1,.3,()=>[btn(16,6),'0 0 106 92']],
 r47:['Resistor 4,7 kΩ','Cinco nos PWDN, dois em SDA e SCL e um no flash.',8,.05,()=>[res(40,34,0,R47),'4 10 72 48']],
 r1k:['Resistor 1 kΩ','No TXD da impressora.',1,.15,()=>[res(40,34,0,R1K),'4 10 72 48']],
@@ -523,11 +521,11 @@ cap:['Capacitor 1000 µF, 10 V','Segura os picos da impressora. A faixa clara é
 c104:['Capacitor 100 nF','Cerâmico (104), colado no MCP23017.',1,.1,()=>[cer(20,20),'0 2 40 36']],
 jmp:['Cabos jumper macho-fêmea, 20 cm','Tira de 40: 8 para a tela, 3 para o flash (J3) e sobra. Junto, uma barra reta de 3 pinos, no flash.',1,1.5,()=>[barra(18,24,PJ1.slice(0,3),''),'0 6 68 36']],
 doca:['Encaixe da impressora (J1)','Barra fêmea de 6 pinos na câmera, barra macho de 6 pinos no módulo e 4 ímãs de 10 × 3 mm. Fio AWG 22 nos 5 V e no GND.',1,1.5,()=>[doca(26,24,''),'0 0 128 50']],
-usbc:['Entrada USB-C de 5 V','Plaquinha com os pinos VBUS e GND.',1,.5,()=>[usbc(0,0),'-4 -4 106 100']],
+usbc:['Entrada USB-C de 5 V','Plaquinha de uns 14 × 14 mm com VBUS, GND e dois resistores de 5,1 kΩ. Sem os resistores, um cabo USB-C dos dois lados pode não dar energia.',1,.5,()=>[usbc(0,0),'-4 -4 106 100']],
 perf:['Placa perfurada 10 × 22 cm','Para as cinco câmeras lado a lado.',1,2,()=>[rect(0,0,122,76,'#c08f4e',4)+rect(0,0,122,76,'url(#pf)'),'-4 -4 130 84']],
 bar:['Barras fêmea','Cinco de 2 × 9 e duas de 1 × 22, para encaixar câmeras e ESP.',1,1,()=>[rect(4,20,8*P+16,P+16,'#1c1d20',2)+[...Array(18)].map((_,i)=>`<circle cx="${12+i%9*P}" cy="${28+(i>8)*P}" r="4" fill="#e9c25a"/>`).join(''),'0 4 148 62']],
 fio:['Fio e estanho','Fio fino para sinais e um mais grosso para os 5 V.',1,.5,()=>['<path d="M10 40C40 0 60 80 90 30" fill="none" stroke="#e0142d" stroke-width="7"/><path d="M10 54C40 14 60 94 90 44" fill="none" stroke="#3b7de0" stroke-width="5"/>','0 0 100 80']],
-led:['Módulo LED branco 3 W, 5 V','Para o flash, opcional. Com 3 pinos (S, + e G) e placa de uns 30 × 23 mm.',1,2,()=>[led(0,0),'-6 -6 192 150']],
+led:['Módulo LED branco 3 W, 5 V','Para o flash, opcional. Com 3 pinos (S, + e G) e placa de uns 30 × 23 mm. Precisa também de uma barra macho reta de 3 pinos.',1,2,()=>[led(0,0),'-6 -6 192 150']],
 ima:['Ímã de neodímio 10 × 3 mm','Dois na câmera e dois no flash. Opcional, junto com o flash.',4,.3,()=>['<ellipse cx="44" cy="46" rx="32" ry="13" fill="#7f8b90"/><rect x="12" y="34" width="64" height="12" fill="#9aa6ab"/><ellipse cx="44" cy="34" rx="32" ry="13" fill="url(#mt)" stroke="#8b979b"/>','4 12 80 52']]};
 const EXTRA={
 tft:['Tela TFT 1,8" ST7735','Você já tem. 128 × 160, vermelha, com leitor de cartão no verso.',1,0,()=>[tft(0,0),'-6 -8 368 226']],
@@ -552,7 +550,7 @@ add('en','5V','Entrada USB 5 V','J1 pinos 1 e 2, com fio grosso');add('en','GND'
 add('prn','RXD',E(8),'J1 pino 5');add('prn','TXD','J1 pino 6',E(3)+', por 1 kΩ');
 add('prn','TXD','TXD da impressora','J1 pino 6');add('prn','RXD','J1 pino 5','RXD da impressora');add('prn','GND','J1 pinos 3 e 4','GND da impressora');add('prn','5V','J1 pinos 1 e 2','VH da impressora');
 
-add('flash','FLASH','MCP23017 pino 4','J3 pino 1 (S)');add('flash','FLASH','J3 pino 1 (S)','GND, por um resistor de 4,7 kΩ');add('flash','5V','Entrada USB 5 V','J3 pino 2, no meio');add('flash','GND','Entrada USB GND','J3 pino 3');
+add('flash','FLASH',E(38),'J3 pino 1 (S)');add('flash','FLASH','J3 pino 1 (S)','GND, por um resistor de 4,7 kΩ');add('flash','5V','Entrada USB 5 V','J3 pino 2, no meio');add('flash','GND','Entrada USB GND','J3 pino 3');
 add('flash','FLASH','J3 pino 1 (S)','S do módulo de LED');add('flash','5V','J3 pino 2, no meio','+ do módulo de LED');add('flash','GND','J3 pino 3','G do módulo de LED');
 
 /* ---------- estado e pintura ---------- */

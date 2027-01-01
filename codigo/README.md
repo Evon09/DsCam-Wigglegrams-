@@ -40,11 +40,11 @@ Open the test from **File > Sketchbook**, click **Upload** and open the **Serial
 | [04-expansor](04-expansor/04-expansor.ino) | The MCP23017. The screen's RESET moves to its pin 1 | "Respondeu no 0x20" (answered at 0x20) | SDA and SCL swapped, 4.7 kΩ resistors, A0 A1 A2 to GND |
 | [05-encoder-e-botao](05-encoder-e-botao/05-encoder-e-botao.ino) | Encoder and button | Each click changes 1, each press counts 1 | `ENC_PASSOS` and `ENC_INVERTE` |
 | [06-uma-camera](06-uma-camera/06-uma-camera.ino) | CAM 3 | Live image. The button saves, and the encoder shows color bars | The screen says which wire is stuck. Blurry: turn the lens |
-| [07-duas-cameras](07-duas-cameras/07-duas-cameras.ino) | CAM 2 | 100 switches without a failure and two clean images | Stop here: a sleeping camera is disturbing the other one |
-| [08-cinco-cameras](08-cinco-cameras/08-cinco-cameras.ino) | CAM 1, 4 and 5 | The button takes five photos, and they wiggle on the screen | The PWDN of the camera shown in red |
+| [07-duas-cameras](07-duas-cameras/07-duas-cameras.ino) | CAM 2 | 100 switches without a failure, two clean images and clean color bars | Stop here: a sleeping camera is disturbing the other one, or the signal is weak. Try `CAM_FORCA` at 3 |
+| [08-cinco-cameras](08-cinco-cameras/08-cinco-cameras.ino) | CAM 1, 4 and 5 | The button takes five photos, and they wiggle on the screen. Pressing the encoder zooms into the center: **set the focus here**, at about 2 meters | The PWDN of the camera shown in red |
 | [09-energia](09-energia/09-energia.ino) | USB-C input, capacitor and diode, on the power bank | 10 minutes without restarting | Weak cable or power bank, thin wire, capacitor |
 | [10-impressora](10-impressora/10-impressora.ino) | Printer, on the power bank | The encoder prints text, the button prints the photo | Garbage on paper: `IMP_BAUD`. Restarts: weak power bank |
-| [11-flash](11-flash/11-flash.ino) | Flash, on the power bank | Half a second of light per press | Dim: the module wants 5 V on S, use a transistor |
+| [11-flash](11-flash/11-flash.ino) | Flash, on the power bank. The signal goes to GPIO 38 | Half a second of light per press | Dim: the module wants 5 V on S, use a transistor |
 | [12-camera-completa](12-camera-completa/12-camera-completa.ino) | Everything | You can already shoot, save and print | Go back to the test of the part that failed |
 
 Before docking the printer and the flash, take these multimeter readings:
@@ -52,13 +52,21 @@ Before docking the printer and the flash, take these multimeter readings:
 - **Printer, powered by itself from 5 V:** its idle TX must read about 3.3 V against GND. 5 V or a negative voltage destroys the ESP32.
 - **Camera on, nothing docked:** 5 V in J1 holes 1 and 2 against holes 3 and 4. On the flash connector, 5 V in the middle and 0 V on pin 1.
 
-Test 7 answers the project's biggest question: whether the OV7670 releases VSYNC and HREF when it sleeps. Run it before connecting the other three.
+Test 7 answers the project's biggest question: whether the OV7670 releases the image wires when it sleeps. The maker's guide says so, but yours still have to prove it. Run it before connecting the other three.
 
 ## Settings
 
 Everything that can vary from one part to another is in [ajustes.h](libraries/dsiCam/src/ajustes.h): screen colors, theme, encoder step, camera and printer speed. Change it once and every test uses it.
 
-The cameras start slow, about 6 frames per second, so the five photos take a few seconds. Once test 7 passes, set `CAM_RAPIDA` to 1 and run it again. If it stays clean, keep it.
+The cameras start slow, up to 6 frames per second, so the five photos take a few seconds. Once test 7 passes, set `CAM_RAPIDA` to 1 and run it again. If it stays clean, keep it.
+
+## Alignment and 3 lenses
+
+The cameras are never perfectly parallel. So tests 8 and 12 slide each photo until its center matches the middle camera's: **keep the subject in the center of the picture**. The leftover edges are cropped. Aligned photos are saved as `W0001-1.BMP` and so on, and the originals as `O0001-1.BMP`. A blank wall or a dark photo can't be aligned.
+
+In test 12, turning the encoder picks 5 lenses (subject 2 meters away or more), 3 lenses (closer, and faster) or a single photo. To turn alignment off, set `ALINHA` to 0.
+
+Alignment was only tested on a computer, with simulated images and one real wigglegram. It still has to be tried on the board.
 
 ## What is missing
 

@@ -47,7 +47,7 @@ Sem o flash ou sem a impressora, apague as peças deles no fatiador antes de imp
 
 ## Ferragens
 
-- 9 parafusos M3 × 8 mm, cabeça panela
+- 10 parafusos M3 × 8 mm, cabeça panela
 - 2 parafusos M3 × 30 mm, cabeça chata, para fechar a câmera
 - 3 parafusos M3 × 16 mm, cabeça chata: 2 na impressora e 1 no flash
 - 8 ímãs de 10 × 3 mm
@@ -62,7 +62,7 @@ O resto da eletrônica é igual para todas: veja as [peças e ligações](../../
 2. Cole a janela branca na frente do flash.
 3. Teste o lado de cada ímã antes de colar: os pares precisam se puxar.
 4. Prenda a tela e o encoder com as quatro presilhas.
-5. Siga o [passo a passo](../../docs/montagem.md) para a placa, os fios e a ordem de fechar.
+5. Siga o [passo a passo em 3D](https://evon09.github.io/DsCam-Wigglegrams-/docs/camera.html?lang=pt) para a placa, os fios e a ordem de fechar.
 6. No código, mude `TELA_GRANDE` para `1` em [ajustes.h](../../codigo/libraries/dsiCam/src/ajustes.h).
 
 ## Cartão de memória

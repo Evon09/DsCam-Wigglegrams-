@@ -1,5 +1,5 @@
 // Teste 11: o flash.
-// Ligue o pino 4 do MCP23017 no pino 1 do J3, com 4,7 kΩ dali para o GND. 5 V no meio, GND no 3.
+// Ligue o GPIO 38 do ESP no pino 1 do J3, com 4,7 kΩ dali para o GND. 5 V no meio, GND no 3.
 // Antes de encaixar, confira com o multímetro: 5 V no meio e 0 V no pino 1.
 // Grave com o power bank DESLIGADO. Depois tire o cabo do computador e ligue o power bank.
 // Não olhe direto para o LED.
@@ -29,7 +29,7 @@ void loop() {
     linha(6, "Apagado. Vezes: " + String(++n), VERDE);
     linha(8, "Fraco? O S quer 5 V");
     delay(2000);  // descanso para o LED não esquentar
-    fotoApertada();
+    esqueceBotoes();
   }
   delay(10);
 }

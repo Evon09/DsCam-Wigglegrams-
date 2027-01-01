@@ -95,7 +95,7 @@ td button{min-height:40px;padding:2px 12px;font-size:15px}
 
 <section class="band" id="pecas"><div class="in">
 <h2>Lista de peças</h2>
-<p>Marque o que já tem e troque os preços pelos que encontrar. Só o da OV7670 (2 €) é real. Os outros são estimativa.</p>
+<p>Marque o que já tem e troque os preços pelos que encontrar. Eles são de dezembro de 2026, por peça e sem envio. Com envio, taxas e pacotes mínimos, a câmera sai por uns 110 €, sem flash, impressora, cartão, power bank e filamento.</p>
 <div class="tot"><div><strong id="tcam"></strong>a câmera completa</div><div><strong id="tfal"></strong>ainda falta comprar para a câmera</div></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
 <div class="parts" id="plist"></div>
@@ -299,15 +299,13 @@ td button{min-height:40px;padding:2px 12px;font-size:15px}
 <polyline points="588,794 602,794" fill="none" stroke="#1a1a1a" stroke-width="2"/>
 <polyline points="592,798 598,798" fill="none" stroke="#1a1a1a" stroke-width="2"/>
 <!--J3-->
-<text xml:space="preserve" x="102" y="818" font-size="12" fill="#1f4e8c" text-anchor="start" font-weight="400" font-family="Consolas,monospace">4 GPB3</text>
-<text xml:space="preserve" x="230" y="818" font-size="12" fill="#1f4e8c" text-anchor="start" font-weight="400">sinal do flash</text>
 <rect x="900" y="862" width="250" height="100" rx="4" fill="#fff8e6" stroke="#1a1a1a" stroke-width="1.8"/>
 <text xml:space="preserve" x="1025" y="884" font-size="14" fill="#1a1a1a" text-anchor="middle" font-weight="700">J3 · flash (opcional)</text>
 <text xml:space="preserve" x="908" y="910" font-size="12" fill="#1f4e8c" text-anchor="start" font-weight="400" font-family="Consolas,monospace">1 S (sinal)</text>
 <text xml:space="preserve" x="908" y="930" font-size="12" fill="#b3261e" text-anchor="start" font-weight="400" font-family="Consolas,monospace">2 5 V</text>
 <text xml:space="preserve" x="908" y="950" font-size="12" fill="#1a1a1a" text-anchor="start" font-weight="400" font-family="Consolas,monospace">3 GND</text>
 <polyline points="620,906 900,906" fill="none" stroke="#1f4e8c" stroke-width="1.8"/>
-<text xml:space="preserve" x="612" y="910" font-size="12" fill="#1f4e8c" text-anchor="end" font-weight="400">U1 pino 4</text>
+<text xml:space="preserve" x="612" y="910" font-size="12" fill="#1f4e8c" text-anchor="end" font-weight="400">ESP GPIO38</text>
 <circle cx="690" cy="906" r="3.6" fill="#1f4e8c"/>
 <polyline points="690,906 690,916" fill="none" stroke="#1a1a1a" stroke-width="1.8"/>
 <rect x="684" y="916" width="12" height="28" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/>
@@ -425,41 +423,43 @@ $('defs').innerHTML=`<linearGradient id="mt" x2="1" y2="1"><stop offset="0" stop
 /* ---------- pecas ---------- */
 const PARTS={
 tft:['Tela TFT 2,8" ILI9341, 240 × 320','Módulo MSP2807 de 86 × 50 mm, com leitor SD. Confira essa medida: algumas telas de 2,8" têm 81 × 51 mm e não cabem.',1,10,()=>[tft(0,0),'-6 -8 368 226'],['https://eckstein-shop.de/28inch-TFT-Touchscreen-Display-Modul-ILI9341-240x320-mit-SPI-Schnittstelle-EN','Comprar na Eckstein']],
-ov:['OV7670 sem FIFO','18 pinos, 640 × 480. Cinco na câmera e uma de reserva, do mesmo vendedor.',6,2,()=>[ov(0,0,9),'-6 -6 232 232']],
-esp:['ESP32-S3 N16R8','Placa de 44 pinos. O N16R8 traz os 8 MB de PSRAM que guardam as fotos.',1,12,()=>[esp(0,0),'-20 -34 220 440']],
+ov:['OV7670 sem FIFO','18 pinos, 640 × 480. Cinco na câmera e uma de reserva, do mesmo vendedor.',6,2.63,()=>[ov(0,0,9),'-6 -6 232 232']],
+esp:['ESP32-S3 N16R8','Placa de 44 pinos. O N16R8 traz os 8 MB de PSRAM que guardam as fotos. As duas fileiras de pinos têm de estar a 25,4 mm: há placas com 22,9 mm, que não encaixam.',1,13.9,()=>[esp(0,0),'-20 -34 220 440']],
 mcp:['MCP23017 (DIP-28)','Com soquete. Liga e desliga as câmeras e lê os botões.',1,2,()=>[mcp(10,20),'-10 0 90 240']],
-ky:['Encoder KY-040','Gira para trocar de modo, aperta para confirmar.',1,2,()=>[ky040(0,0),'-6 -6 176 134']],
+ky:['Encoder KY-040','Gire para escolher. Apertar o meio volta.',1,2.4,()=>[ky040(0,0),'-6 -6 176 134']],
 btn:['Botão 12 × 12 mm','Só para tirar a foto.',1,.3,()=>[btn(16,6),'0 0 106 92']],
-rede:['Rede de 8 resistores de 4,7 kΩ (A09-472J)','Uma peça de 9 pinos que troca oito resistores soltos: PWDN das cinco câmeras, SDA, SCL e SD_CS.',1,.3,()=>[rect(6,14,136,34,'#1b1c20',3)+`<circle cx="16" cy="31" r="4" fill="#fff"/>`+tx(82,37,'A09-472J',17,'#e9ebed','middle')+[...Array(9)].map((_,i)=>rect(12+i*P,48,4,22,'#c7cdd0')).join(''),'0 4 148 72']],
-r47:['Resistor 4,7 kΩ','Deixa o flash apagado quando a câmera liga.',1,.05,()=>[res(40,34,0,R47),'4 10 72 48']],
+rede:['Rede de 8 resistores de 4,7 kΩ (A09-472J)','Uma peça de 9 pinos que troca oito resistores soltos: PWDN das cinco câmeras, SDA, SCL e SD_CS. Se não achar, use oito resistores de 4,7 kΩ em pé.',1,.7,()=>[rect(6,14,136,34,'#1b1c20',3)+`<circle cx="16" cy="31" r="4" fill="#fff"/>`+tx(82,37,'A09-472J',17,'#e9ebed','middle')+[...Array(9)].map((_,i)=>rect(12+i*P,48,4,22,'#c7cdd0')).join(''),'0 4 148 72']],
+r47:['Resistor 4,7 kΩ','Deixa o flash apagado quando a câmera liga ou o ESP reinicia.',1,.05,()=>[res(40,34,0,R47),'4 10 72 48']],
 r47o:['Resistor 47 Ω','No XCLK, para o sinal chegar limpo às câmeras.',1,.05,()=>[res(40,34,0,['#f5d327','#8a4bc0','#111','#c9a24a']),'4 10 72 48']],
 r1k:['Resistor 1 kΩ','No TXD da impressora.',1,.15,()=>[res(40,34,0,R1K),'4 10 72 48']],
 dio:['Diodo 1N5817','Entre os 5 V e o ESP. A faixa fica do lado do ESP.',1,.2,()=>[dio(40,30),'2 6 76 48']],
 cap:['Capacitor 1000 µF, 10 V','Segura os picos da impressora. A faixa clara é o GND.',1,.3,()=>[cap(36,36),'0 0 80 80']],
 c104:['Capacitor 100 nF','Cerâmico (104), colado no MCP23017.',1,.1,()=>[cer(20,20),'0 2 40 36']],
 c100:['Capacitor 100 µF, 10 V','Entre 3V3 e GND, perto da CAM 1, longe do outro capacitor.',1,.15,()=>[cap(36,36),'0 0 80 80']],
-jmp:['Cabos jumper fêmea-fêmea, 20 cm','Tira de 40: tela 8, encoder 5, cartão 4, flash 3, botão 2 e dados da impressora 2. Corte uma ponta quando o módulo não tiver pinos.',1,1.5,()=>[barra(18,24,PJ1.slice(0,3),''),'0 6 68 36']],
+jmp:['Cabos jumper fêmea-fêmea, 20 cm','Tira de 40: tela 8, encoder 5, cartão 4, flash 3, botão 2 e dados da impressora 2. Corte uma ponta quando o módulo não tiver pinos.',1,3.5,()=>[barra(18,24,PJ1.slice(0,3),''),'0 6 68 36']],
 doca:['Encaixe da impressora (J1)','Barra fêmea de 6 pinos na câmera, barra macho de 6 pinos no módulo e 4 ímãs de 10 × 3 mm. Fio AWG 22 nos 5 V e no GND.',1,1.5,()=>[doca(26,24,''),'0 0 128 50']],
-usbc:['Entrada USB-C de 5 V','Plaquinha com os pinos VBUS e GND.',1,.5,()=>[usbc(0,0),'-4 -4 106 100']],
-perf:['Placa perfurada 10 × 22 cm','Dupla face, com furos metalizados. A placa pronta usa só 17,5 × 3,8 cm: de uma saem duas.',1,2,()=>[rect(0,0,122,76,'#1b7a4c',4)+rect(0,0,122,76,'url(#pf)'),'-4 -4 130 84']],
-bar:['Barras fêmea','Cinco de 2 × 9 e duas de 1 × 22, para encaixar câmeras e ESP.',1,1,()=>[rect(4,20,8*P+16,P+16,'#1c1d20',2)+[...Array(18)].map((_,i)=>`<circle cx="${12+i%9*P}" cy="${28+(i>8)*P}" r="4" fill="#e9c25a"/>`).join(''),'0 4 148 62']],
-mac:['Barra macho deitada (90°), 40 pinos','Corte em pedaços de 8, 5, 4, 3, 2 e 2 para os módulos.',1,.5,()=>[rect(4,30,8*P+4,P,'#1c1d20',2)+[...Array(8)].map((_,i)=>rect(10+i*P,6,4,24,'#e9c25a')+rect(10+i*P,45,4,12,'#e9c25a')).join(''),'0 2 134 58']],
+usbc:['Entrada USB-C de 5 V','Plaquinha de uns 14 × 14 mm com VBUS, GND e dois resistores de 5,1 kΩ. Sem os resistores, um cabo USB-C dos dois lados pode não dar energia.',1,1,()=>[usbc(0,0),'-4 -4 106 100']],
+perf:['Placa perfurada 10 × 22 cm','Dupla face, com furos metalizados. A placa pronta usa só 17,5 × 3,8 cm: de uma saem duas.',1,9.2,()=>[rect(0,0,122,76,'#1b7a4c',4)+rect(0,0,122,76,'url(#pf)'),'-4 -4 130 84']],
+bar:['Barras fêmea','Cinco de 2 × 9 e duas de 1 × 22, para encaixar câmeras e ESP.',1,3.45,()=>[rect(4,20,8*P+16,P+16,'#1c1d20',2)+[...Array(18)].map((_,i)=>`<circle cx="${12+i%9*P}" cy="${28+(i>8)*P}" r="4" fill="#e9c25a"/>`).join(''),'0 4 148 62']],
+mac:['Barra macho deitada (90°), 40 pinos','Corte em pedaços de 8, 5, 4, 3, 2 e 2 para os módulos.',1,.3,()=>[rect(4,30,8*P+4,P,'#1c1d20',2)+[...Array(8)].map((_,i)=>rect(10+i*P,6,4,24,'#e9c25a')+rect(10+i*P,45,4,12,'#e9c25a')).join(''),'0 2 134 58']],
 borne:['Borne de parafuso, 2 vias, 5,08 mm','Um para a entrada de 5 V e outro para a força da impressora.',2,.3,()=>[rect(6,8,72,56,'#2f9a57',3)+[24,60].map(x=>`<circle cx="${x}" cy="32" r="12" fill="#c9ced3" stroke="#7d868a" stroke-width="2"/><path d="M${x-7} 37L${x+7} 27" stroke="#2b2e31" stroke-width="3"/>`).join('')+rect(14,50,20,10,'#0c2a18')+rect(50,50,20,10,'#0c2a18'),'0 2 84 68']],
-fio:['Fio e estanho','Fio fino para sinais e um mais grosso para os 5 V.',1,.5,()=>['<path d="M10 40C40 0 60 80 90 30" fill="none" stroke="#e0142d" stroke-width="7"/><path d="M10 54C40 14 60 94 90 44" fill="none" stroke="#3b7de0" stroke-width="5"/>','0 0 100 80']],
-led:['Módulo LED branco 3 W, 5 V','Para o flash, opcional. Com 3 pinos (S, + e G) e placa de uns 30 × 23 mm.',1,2,()=>[led(0,0),'-6 -6 192 150']],
-ima:['Ímã de neodímio 10 × 3 mm','Dois na câmera e dois no flash. Opcional, junto com o flash.',4,.3,()=>['<ellipse cx="44" cy="46" rx="32" ry="13" fill="#7f8b90"/><rect x="12" y="34" width="64" height="12" fill="#9aa6ab"/><ellipse cx="44" cy="34" rx="32" ry="13" fill="url(#mt)" stroke="#8b979b"/>','4 12 80 52']]};
+fio:['Fio e estanho','Fio fino para sinais e um mais grosso para os 5 V.',1,4.75,()=>['<path d="M10 40C40 0 60 80 90 30" fill="none" stroke="#e0142d" stroke-width="7"/><path d="M10 54C40 14 60 94 90 44" fill="none" stroke="#3b7de0" stroke-width="5"/>','0 0 100 80']],
+par:['Parafusos M3 e porca de 1/4"','10 de 8 mm, 2 de 30 mm e, para os módulos, 3 de 16 mm. Os de 30 e 16 mm têm cabeça chata. A porca é a rosca do tripé.',1,4,()=>['<g fill="#aab4b8" stroke="#6f7b80" stroke-width="2"><rect x="8" y="10" width="14" height="20" rx="4"/><rect x="22" y="15" width="30" height="10"/><path d="M8 44L20 50V60L8 66Z"/><rect x="20" y="50" width="54" height="10"/><path d="M84 8L98 16V32L84 40L70 32V16Z"/></g><circle cx="84" cy="24" r="8" fill="#3b4246"/>','2 2 102 70']],
+led:['Módulo LED branco 3 W, 5 V','Para o flash, opcional. Com 3 pinos (S, + e G) e placa de uns 30 × 23 mm. Precisa também de uma barra macho reta de 3 pinos.',1,2,()=>[led(0,0),'-6 -6 192 150']],
+ima:['Ímã de neodímio 10 × 3 mm','Dois na câmera e dois no flash. Opcional, junto com o flash.',4,.5,()=>['<ellipse cx="44" cy="46" rx="32" ry="13" fill="#7f8b90"/><rect x="12" y="34" width="64" height="12" fill="#9aa6ab"/><ellipse cx="44" cy="34" rx="32" ry="13" fill="url(#mt)" stroke="#8b979b"/>','4 12 80 52']]};
 const EXTRA={
+cola:['Cola instantânea e cola quente','A instantânea prende as molduras, e a quente prende conectores e fios.',1,6.3,()=>['<rect x="10" y="22" width="26" height="44" rx="5" fill="#f1f3f3" stroke="#8b979b" stroke-width="2"/><path d="M18 22L23 4L28 22Z" fill="#e6004f"/><rect x="50" y="10" width="12" height="56" rx="6" fill="#e9dfc4" stroke="#b9ab82" stroke-width="2"/>','2 0 70 72']],
 sd:['Cartão SD','Tamanho grande, ou microSD com adaptador. Até 32 GB, em FAT32.',1,5,()=>['<path d="M6 4h34l10 12v46a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z" fill="#1b1c1f"/>'+[0,1,2,3,4,5].map(i=>rect(11+i*6,8,4,12,'#e9c25a')).join('')+tx(28,48,'32 GB',12,'#fff','middle'),'0 0 56 70']],
 pb:['Power bank 5 V / 3 A','Alimenta a câmera e a impressora.',1,15,()=>[rect(4,10,100,50,'#f1f3f3',10,'stroke="#8b979b" stroke-width="2"')+tx(54,41,'5 V / 3 A',16,'#2b3a3f','middle'),'0 0 108 70']],
 prn:['Impressora QR701 TTL, 58 mm','GOOJPRT QR701 TTL ou JP-QR701-TTL, 5 a 9 V. Não compre a RS232.',1,24,()=>[printer(0,0),'-6 -6 352 216']],
 papel:['Papel térmico 57 × 30 mm','O 57 × 35 também serve pela ficha. O 57 × 40 não: o limite é 39 mm.',1,4,()=>['<circle cx="40" cy="36" r="30" fill="#f7f6f1" stroke="#b9b5a6" stroke-width="2"/><circle cx="40" cy="36" r="21" fill="none" stroke="#d9d5c6" stroke-width="2"/><circle cx="40" cy="36" r="10" fill="#5b6066"/><path d="M10 36V66H34" fill="none" stroke="#b9b5a6" stroke-width="2"/>','4 2 72 68']]};
-const have=new Set(store.get('tem',[])),price=store.get('preco',{});
+const have=new Set(store.get('tem13',[])),price=store.get('preco13',{});
 const eur=n=>{const s=n.toLocaleString(lingua==='en'?'en-US':'pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});return lingua==='en'?'€'+s:s+' €'};
 function prow([k,p]){const[s,v]=p[4]();const q=p[2]>1?p[2]+' × ':'';return `<div class="pt${have.has(k)?' ok':''}" data-k="${k}"><input type="checkbox" id="t-${k}" aria-label="Já tenho: ${p[0].replace('"','&quot;')}" ${have.has(k)?'checked':''}><svg viewBox="${v}" aria-hidden="true">${s}</svg><label for="t-${k}"><b>${q}${p[0]}</b><small>${p[1]}</small></label>${p[5]?`<a class="cp" href="${p[5][0]}" target="_blank" rel="noopener">${p[5][1]}</a>`:''}<span class="eur"><input type="number" id="p-${k}" min="0" step="0.05" inputmode="decimal" aria-label="Preço unitário de ${p[0].replace('"','&quot;')} em euros" value="${price[k]??p[3]}">€</span></div>`}
 $('plist').innerHTML=Object.entries(PARTS).map(prow).join('')+'<h3 class="full">À parte, não somado no total</h3>'+Object.entries(EXTRA).map(prow).join('');
 document.querySelectorAll('#plist svg .act').forEach(e=>e.removeAttribute('data-net'));document.querySelectorAll('#plist svg [id]').forEach(e=>e.removeAttribute('id'));
 function total(){let a=0,b=0;for(const k in PARTS){const v=(price[k]??PARTS[k][3])*PARTS[k][2];a+=v;if(!have.has(k))b+=v}$('tcam').textContent=eur(a);$('tfal').textContent=eur(b)}
-$('plist').oninput=e=>{const k=e.target.closest('.pt')?.dataset.k;if(!k)return;if(e.target.type==='checkbox'){e.target.checked?have.add(k):have.delete(k);e.target.closest('.pt').classList.toggle('ok',e.target.checked);store.set('tem',[...have])}else{price[k]=Math.max(0,parseFloat(e.target.value)||0);store.set('preco',price)}total()};
+$('plist').oninput=e=>{const k=e.target.closest('.pt')?.dataset.k;if(!k)return;if(e.target.type==='checkbox'){e.target.checked?have.add(k):have.delete(k);e.target.closest('.pt').classList.toggle('ok',e.target.checked);store.set('tem13',[...have])}else{price[k]=Math.max(0,parseFloat(e.target.value)||0);store.set('preco13',price)}total()};
 
 total();
 $('grande').href='https://github.com/Evon09/DsCam-Wigglegrams-/blob/main/docs/'+(window.lingua==='en'?'assembly.md':'montagem.md');
@@ -476,7 +476,7 @@ $('busca').oninput=tabela;
 $('rows').onclick=e=>{const v=e.target.dataset.v,i=e.target.dataset.i;if(v!=null){const w=linhas[v].w;g.vai(g.passoDo.get(w),w);$('passos').scrollIntoView({behavior:calmo?'auto':'smooth'})}if(i!=null){marca(linhas[i].k,e.target.checked);g.vai(g.qual())}};
 document.querySelector('.vistas').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset.d;if(d==='num'){const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);g.numeros(on)}else if(d==='passo')g.solta();else g.lado(d==='frente'?[-.05,-1,.3]:[.05,1,.35])};
 const q=+new URL(location.href).searchParams.get('passo');g.vai(q?q-1:store.get('passo3d',0));tabela();window.guia=g;
-}).catch(e=>{console.error(e);$('palco').innerHTML='<p class="semgl">Este navegador não conseguiu abrir o 3D. A lista de fios abaixo tem os mesmos passos.</p>'});
+}).catch(e=>{console.error(e);$('palco').innerHTML='<p class="semgl">Este navegador não conseguiu abrir o 3D. Tente outro, como Chrome, Edge ou Firefox.</p>'});
 }
 </script>
 </body>

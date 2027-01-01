@@ -1,7 +1,7 @@
 // Teste 7: duas câmeras nos mesmos fios. É o teste mais importante do projeto.
 // Ligue a CAM 2 nos mesmos fios da CAM 3, com o PWDN dela no pino 22 do MCP23017
 // e 4,7 kΩ para 3V3.
-// Certo: 100 trocas sem nenhuma falha e as duas imagens limpas.
+// Certo: 100 trocas sem nenhuma falha, as barras limpas e as duas imagens limpas.
 // Com falhas, pare aqui: uma câmera desligada está atrapalhando a outra.
 #include <dsiCam.h>
 
@@ -36,14 +36,33 @@ void setup() {
     camSolta(q);
     if (i % 10 == 9) Serial.printf("%d trocas\n", i + 1);
   }
-  const int falhas = muda + semQuadro + fios, boas = 100 - muda - semQuadro;
+  // Mais 40 trocas com as barras coloridas que a própria câmera desenha: se uma atrapalhar a outra, as barras saem riscadas.
+  int base[2] = {0, 0}, pioresBarras = 0;
+  for (int i = -2; i < 40; i++) {
+    const int k = i & 1;
+    if (!camAcorda(k ? A : B)) { muda++; continue; }
+    if (i < 0) { sensor_t *s = esp_camera_sensor_get(); s->set_colorbar(s, 1); }
+    camera_fb_t *q = camFoto(i < 0 ? CAM_DESCARTA + 2 : CAM_DESCARTA);
+    if (!q) { semQuadro++; continue; }
+    const int suja = barrasSujas(q->buf);
+    if (i < 0) base[k] = suja; else pioresBarras = max(pioresBarras, suja);
+    if (i < 0 || i % 10 < 2) mostra(q->buf);
+    camSolta(q);
+  }
+  for (int c : {A, B}) if (camAcorda(c)) { sensor_t *s = esp_camera_sensor_get(); s->set_colorbar(s, 0); }
+  Serial.printf("Barras, pontos errados em mil: CAM 3 %d, CAM 2 %d, pior nas trocas %d\n", base[0], base[1], pioresBarras);
+  const bool semBarras = max(base[0], base[1]) > 50;  // já saíram ruins sem trocar: o número não serve, decida no olho
+  const bool sujas = !semBarras && pioresBarras > 50;
+  const int falhas = muda + semQuadro + fios + sujas, boas = 100 - min(100, muda + semQuadro);
   titulo("TESTE 7: RESULTADO");
   linha(2, "Nao respondeu: " + String(muda), muda ? VERMELHO : VERDE);
   linha(3, "Sem quadro:    " + String(semQuadro), semQuadro ? VERMELHO : VERDE);
   linha(4, "Fio parado:    " + String(fios), fios ? VERMELHO : VERDE);
+  linha(6, semBarras ? String("Barras: veja no olho") : "Barras: " + String(sujas ? "riscadas" : "limpas"), semBarras ? AMARELO : sujas ? VERMELHO : VERDE);
   if (boas) linha(5, "Troca: " + String(total / boas) + " ms, pior " + String(pior));
-  linha(7, falhas ? "TEM FALHA: pare aqui" : "TUDO CERTO", falhas ? VERMELHO : VERDE);
+  linha(7, falhas ? "TEM FALHA: pare aqui" : semBarras ? "Falta voce olhar" : "TUDO CERTO", falhas ? VERMELHO : semBarras ? AMARELO : VERDE);
   linha(8, "Botao: ver as duas");
+  esqueceBotoes();
   while (!fotoApertada()) delay(10);
   tela.fillScreen(PRETO);
 }

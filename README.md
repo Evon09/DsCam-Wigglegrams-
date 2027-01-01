@@ -41,7 +41,7 @@ These were made by other people, to show the idea. The dsiCam has not taken its 
 - **3D-printed case** for an Ender 3, with no supports and one color per part
 - **USB-C power** from an external power bank
 
-The camera parts add up to **about €61**, or **€78 with shipping and import fees** to mainland Portugal (December 2026). The 2.8" screen is about €10 more, plus shipping from about €8, at [Eckstein](https://eckstein-shop.de/28inch-TFT-Touchscreen-Display-Modul-ILI9341-240x320-mit-SPI-Schnittstelle-EN). The total also leaves out the parts that only the compact board uses, the shutter button, capacitors, power bank, filament, the USB-C input and the tripod nut. The printer is about €24 more. Parts, shops, prices and what still needs checking are in the [shopping list](docs/compras-dsicam.xlsx).
+The current camera costs **about €110 with shipping and import fees** to mainland Portugal (December 2026), including the 2.8" screen, from [Eckstein](https://eckstein-shop.de/28inch-TFT-Touchscreen-Display-Modul-ILI9341-240x320-mit-SPI-Schnittstelle-EN). That leaves out the flash, the printer (about €24), the memory card, the power bank and filament. You can buy it in two rounds: about €70 to test two cameras, and the rest only if that works. Parts, shops, prices and what still needs checking are in the [shopping list](docs/compras-dsicam.xlsx).
 
 | Complete | Camera only | Inside | Back |
 |---|---|---|---|

@@ -38,22 +38,30 @@ Abra o teste em **File > Sketchbook**, clique em **Upload** e abra o **Serial Mo
 | [04-expansor](04-expansor/04-expansor.ino) | O MCP23017. O RESET da tela passa para o pino 1 dele | "Respondeu no 0x20" | SDA e SCL trocados, resistores de 4,7 kΩ, A0 A1 A2 no GND |
 | [05-encoder-e-botao](05-encoder-e-botao/05-encoder-e-botao.ino) | Encoder e botão | Cada clique muda 1, cada aperto conta 1 | `ENC_PASSOS` e `ENC_INVERTE` |
 | [06-uma-camera](06-uma-camera/06-uma-camera.ino) | CAM 3 | Imagem ao vivo. O botão salva, e o encoder mostra barras coloridas | A tela diz qual fio está parado. Desfocada: gire a lente |
-| [07-duas-cameras](07-duas-cameras/07-duas-cameras.ino) | CAM 2 | 100 trocas sem falha e as duas imagens limpas | Pare aqui: uma câmera dormindo está atrapalhando a outra |
-| [08-cinco-cameras](08-cinco-cameras/08-cinco-cameras.ino) | CAM 1, 4 e 5 | O botão tira cinco fotos, e elas balançam na tela | O PWDN da câmera que ficou vermelha |
+| [07-duas-cameras](07-duas-cameras/07-duas-cameras.ino) | CAM 2 | 100 trocas sem falha, as duas imagens limpas e as barras coloridas sem sujeira | Pare aqui: uma câmera dormindo está atrapalhando a outra, ou o sinal está fraco. Tente `CAM_FORCA` em 3 |
+| [08-cinco-cameras](08-cinco-cameras/08-cinco-cameras.ino) | CAM 1, 4 e 5 | O botão tira cinco fotos, e elas balançam na tela. Apertar o encoder amplia o meio: **acerte o foco aqui**, a uns 2 metros | O PWDN da câmera que ficou vermelha |
 | [09-energia](09-energia/09-energia.ino) | Entrada USB-C, capacitor e diodo, no power bank | 10 minutos sem reiniciar | Cabo ou power bank fraco, fio fino, capacitor |
 | [10-impressora](10-impressora/10-impressora.ino) | Impressora, no power bank | O encoder imprime texto, o botão imprime a foto | Lixo no papel: `IMP_BAUD`. Reinicia: power bank fraco |
-| [11-flash](11-flash/11-flash.ino) | Flash, no power bank | Meio segundo de luz a cada aperto | Fraco: o módulo quer 5 V no S, use um transistor |
+| [11-flash](11-flash/11-flash.ino) | Flash, no power bank. O sinal vai no GPIO 38 | Meio segundo de luz a cada aperto | Fraco: o módulo quer 5 V no S, use um transistor |
 | [12-camera-completa](12-camera-completa/12-camera-completa.ino) | Tudo | Já dá para fotografar, salvar e imprimir | Volte ao teste da parte que falhou |
 
 Antes de encaixar a impressora e o flash, faça as medidas com o multímetro que estão no começo do código. Impressora com sinal de 5 V ou negativo queima o ESP32.
 
-O teste 7 responde à maior dúvida do projeto: se a OV7670 solta VSYNC e HREF quando dorme. Faça antes de ligar as outras três.
+O teste 7 responde à maior dúvida do projeto: se a OV7670 solta os fios de imagem quando dorme. O guia do fabricante diz que sim, falta ver nas suas. Faça antes de ligar as outras três.
 
 ## Ajustes
 
 Tudo que pode mudar de uma peça para outra está em [ajustes.h](libraries/dsiCam/src/ajustes.h): cores da tela, tema, passo do encoder, velocidade da câmera e da impressora. Mude uma vez e vale para todos os testes.
 
-As câmeras começam devagar, uns 6 quadros por segundo, e as cinco fotos levam alguns segundos. Quando o teste 7 passar, ponha `CAM_RAPIDA` em 1 e repita. Se continuar limpo, fique assim.
+As câmeras começam devagar, até 6 quadros por segundo, e as cinco fotos levam alguns segundos. Quando o teste 7 passar, ponha `CAM_RAPIDA` em 1 e repita. Se continuar limpo, fique assim.
+
+## Alinhamento e 3 lentes
+
+As câmeras nunca ficam perfeitamente paralelas. Por isso os testes 8 e 12 deslizam cada foto até o meio dela bater com o da câmera do meio: **deixe o assunto no centro da imagem**. As bordas que sobram são cortadas. As fotos alinhadas ficam em `W0001-1.BMP` e seguintes, e as originais em `O0001-1.BMP`. Parede lisa ou foto escura não dá para alinhar.
+
+No teste 12, girar o encoder escolhe 5 lentes (assunto a 2 metros ou mais), 3 lentes (mais perto, e mais rápido) ou foto. Para desligar o alinhamento, ponha `ALINHA` em 0.
+
+O alinhamento foi testado só no computador, com imagens simuladas e um wigglegram real. Falta testar na placa.
 
 ## O que falta
 

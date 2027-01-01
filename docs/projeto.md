@@ -6,13 +6,13 @@ Um ESP32-S3, cinco câmeras VGA (640×480, como o DSi), tela, encoder, botão de
 
 Ainda não foi montado nem testado.
 
-**Página interativa:** abra [camera.html](camera.html) no navegador. Mostra a placa compacta e a câmera sendo montadas em 3D, passo a passo, com cada fio e furo e a lista de peças.
+**Página interativa:** abra o [circuito](https://evon09.github.io/DsCam-Wigglegrams-/docs/camera.html?lang=pt). Mostra a placa compacta e a câmera sendo montadas em 3D, passo a passo, com cada fio e furo e a lista de peças.
 
-**Tela da câmera:** abra [interface.html](interface.html) para testar o menu, a câmera, o álbum e a impressão. O desenho está em [tela.js](tela.js), em 160 × 128 pontos, só com formas simples. Os [códigos de teste](../codigo/README.pt.md) de cada etapa já existem. O programa final, com esses menus, ainda não.
+**Tela da câmera:** [experimente aqui](https://evon09.github.io/DsCam-Wigglegrams-/docs/interface.html?lang=pt). Dá para testar o menu, a câmera, o álbum e a impressão. O desenho está em [tela.js](tela.js), em 160 × 128 pontos, só com formas simples. Os [códigos de teste](../codigo/README.pt.md) de cada etapa já existem. O programa final, com esses menus, ainda não.
 
 ## Peças
 
-Os preços abaixo são estimativas do começo. Os preços mais novos (os da TME ainda por confirmar), os pacotes mínimos e os links estão na [lista de compras](compras-dsicam.xlsx).
+**Conte com uns 110 € para a câmera atual**, com envio e taxas, sem impressora, flash, cartão, power bank e filamento. A tabela abaixo é só uma estimativa do começo, peça por peça e sem envio. Os preços mais novos (os da TME ainda por confirmar), os pacotes mínimos e os links estão na [lista de compras](compras-dsicam.xlsx).
 
 | Peça | Qtd | € aprox. |
 |---|---|---|
@@ -26,7 +26,7 @@ Os preços abaixo são estimativas do começo. Os preços mais novos (os da TME 
 | Tela TFT 2,8" ILI9341 (240 × 320), módulo MSP2807 de 86 × 50 mm com leitor de cartão SD: [Eckstein](https://eckstein-shop.de/28inch-TFT-Touchscreen-Display-Modul-ILI9341-240x320-mit-SPI-Schnittstelle-EN) | 1 | 10 |
 | **Total** | | **50** |
 
-À parte: impressora térmica QR701 TTL de 58 mm (cerca de 24 €), papel térmico de 57 × 30 mm e power bank de 5 V / 3 A. Só os preços da câmera (2 €) e da tela são reais, os outros são estimativa. O envio da tela para Portugal começa em uns 8 €. Confira a medida antes de comprar outra: algumas de 2,8" têm 81 × 51 mm e não cabem.
+À parte: impressora térmica QR701 TTL de 58 mm (cerca de 24 €), papel térmico de 57 × 30 mm e power bank de 5 V / 3 A. Nesta tabela, só os preços da câmera (2 €) e da tela são reais, os outros são estimativa. O envio da tela para Portugal começa em uns 8 €. Confira a medida antes de comprar outra: algumas de 2,8" têm 81 × 51 mm e não cabem.
 
 ## Caixa em 3D
 
@@ -56,9 +56,9 @@ Cada peça usa uma cor só, para impressora sem multicor. Nenhuma precisa de sup
 | 4 | azul-água transparente | aro das lentes, moldura e tampa do flash |
 | 5 | verde-lima | botão de foto, trava da impressora e anel da lente do meio |
 
-Sem o flash ou sem a impressora, imprima só as peças que quiser, uma a uma, em `3d/stl`.
+Sem a impressora, apague as peças do módulo na mesa antes de imprimir. Ou imprima só as peças que quiser, uma a uma, em `3d/stl`.
 
-- Peças transparentes: 100% de preenchimento (obrigatório nas duas tampas, por causa dos ganchos), camada de 0,28 mm, devagar e uns 10 °C mais quente. Ficam translúcidas, não como vidro. Teste antes com um quadradinho de 2,4 mm.
+- Peças transparentes: 100% de preenchimento (obrigatório nas duas tampas, por causa dos ganchos), camada de 0,2 mm, devagar e uns 10 °C mais quente. Ficam translúcidas, não como vidro. Teste antes com um quadradinho de 2,4 mm.
 - Se entrar luz de lado nas fotos, imprima o aro das lentes em branco.
 - Imprimir a frente sobre vidro limpo deixa o branco mais brilhante.
 
@@ -74,12 +74,12 @@ Os arquivos para a Ender 3 estão em [../3d](../3d). Para girar a câmera e ver 
 | D4, D5, D6, D7 | 15, 16, 17, 18 | SDA e SD_MOSI | 11 | Encoder DT | 21 |
 | XCLK | 1 | SD_MISO | 13 | Impressora RXD | 8 |
 | PCLK | 2 | CS | 10 | Impressora TXD | 3 |
-| VSYNC, HREF | 42, 41 | A0 (é o DC) | 14 | | |
+| VSYNC, HREF | 42, 41 | A0 (é o DC) | 14 | Flash, sinal | 38 |
 | SDA, SCL | 40, 39 | SD_CS | 9 | | |
 
 Na tela, VCC e LED vão em 3V3, e RESET vai no pino 1 do MCP23017. **O pino SDA da tela é dado do SPI (GPIO11), não o SDA das câmeras (GPIO40).**
 
-O MCP23017 cuida do que é lento: liga e desliga cada câmera (pinos 21 a 25, da CAM1 à CAM5), lê o botão de foto e o apertar do encoder, reinicia a tela e acende o flash (pino 4). Usa os mesmos fios SDA e SCL das câmeras.
+O MCP23017 cuida do que é lento: liga e desliga cada câmera (pinos 21 a 25, da CAM1 à CAM5), lê o botão de foto e o apertar do encoder, e reinicia a tela. Usa os mesmos fios SDA e SCL das câmeras.
 
 ## Encaixe da impressora
 
@@ -112,15 +112,15 @@ O pino 1 fica do lado da tela.
 
 | J3, no teto da câmera (3 pinos, cabo jumper) | Vem de |
 |---|---|
-| 1: S, sinal | MCP23017 pino 4, com 4,7 kΩ para o GND |
+| 1: S, sinal | GPIO 38, com 4,7 kΩ para o GND |
 | 2: 5 V, no meio | entrada USB |
 | 3: GND | entrada USB |
 
-- **Peça:** módulo LED branco de 3 W e 5 V, com 3 pinos (S, + e G) e placa de uns 30 × 23 mm. Meça antes de imprimir, porque o tamanho varia de 27 a 35 mm.
-- O resistor de 4,7 kΩ deixa o flash apagado enquanto a câmera liga.
+- **Peça:** módulo LED branco de 3 W e 5 V, com 3 pinos (S, + e G) e placa de uns 30 × 23 mm. Meça antes de comprar: o suporte tem 30,6 mm entre os batentes, e há módulos de 35 e de 40 mm, como o Keyestudio KS0010, que não cabem.
+- O resistor de 4,7 kΩ deixa o flash apagado enquanto a câmera liga, ou se o ESP reiniciar no meio da foto.
 - **Acenda só durante a foto, no máximo 5 segundos.** O LED esquenta e o PLA amolece.
 - **Não acenda enquanto imprime.** Os dois juntos podem derrubar o power bank.
-- É luz para perto, por volta de 1 metro. É uma estimativa: ainda não foi testado.
+- É luz para perto, por volta de 1 metro. Só que o wigglegram deve ficar melhor de 2 a 5 metros, então comece pela luz do dia. As duas distâncias são estimativas: nada foi testado.
 - Ímãs: em cada parte, um com o norte para cima e outro com o sul, para o flash só encaixar do lado certo. Confira a posição antes de colar.
 - Flash de xenônio não serve: a OV7670 lê a imagem linha por linha, e ele usa alta tensão.
 
@@ -129,7 +129,10 @@ O pino 1 fica do lado da tela.
 - Ponha o ESP perto do meio. Na placa compacta ele fica atrás das câmeras 2 e 3. Assim nenhum fio de câmera passa muito de 10 cm, mesmo com as cinco lado a lado. Comece com o XCLK em 10 MHz.
 - O encoder vai em 3,3 V, não em 5 V.
 - O resistor de 4,7 kΩ em cada PWDN faz as câmeras começarem desligadas. Sem ele, as cinco ligam juntas e brigam pelos fios.
-- Compre as câmeras todas do mesmo vendedor, para a cor sair parecida.
+- Compre as câmeras todas do mesmo vendedor, para a cor sair parecida. O código também copia o brilho e as cores da câmera do meio para as outras.
+- **Distância:** as lentes ficam a 3,6 cm uma da outra, o dobro das câmeras de wigglegram antigas. De perto, o balanço fica forte demais. Comece com pessoas a uns 2 metros ou mais.
+- **Tela de 2,8":** una com um pingo de estanho os dois pontos marcados J1, atrás dela. Ela é ligada em 3,3 V, e sem isso a tela e o cartão ficam com tensão baixa. Depois disso, nunca ligue 5 V nela.
+- **Meça o ESP32:** as duas fileiras de pinos têm de estar a 25,4 mm uma da outra. Há placas parecidas com 22,9 mm, que não servem nesta placa perfurada.
 
 ## Placa compacta
 
@@ -140,6 +143,7 @@ Mudanças da revisão do circuito, que também valem para a placa maior:
 - **Uma rede A09-472J** no lugar de oito resistores de 4,7 kΩ soltos: PWDN das cinco câmeras, SDA, SCL e SD_CS. O SD_CS não tinha resistor antes.
 - **47 Ω no XCLK**, perto do ESP, para o sinal chegar limpo às câmeras.
 - **100 µF entre 3V3 e GND**, perto da CAM 1, que fica longe do MCP23017.
+- **O sinal do flash sai do GPIO 38**, e não mais do MCP23017. Se o ESP reiniciar, o flash apaga sozinho.
 - Se as suas câmeras já trazem resistores em SDA e SCL, as cinco juntas pesam no sinal. Se o MCP23017 não responder, tire os de quatro delas.
 
 O passo a passo está em [camera.html](https://evon09.github.io/DsCam-Wigglegrams-/docs/camera.html). Ela não foi montada nem ligada ainda.
@@ -147,7 +151,7 @@ O passo a passo está em [camera.html](https://evon09.github.io/DsCam-Wigglegram
 ## Ordem de montagem
 
 1. **Uma câmera, tela, encoder e botão.** Já tira foto, salva no cartão e faz sobreposição.
-2. **Segunda câmera.** Testa a troca. O datasheet garante que dados e clock se soltam com a câmera desligada, mas não é claro sobre VSYNC e HREF. Aqui se mede também o tempo entre fotos (espero de 0,7 a 1,5 s com as cinco).
+2. **Segunda câmera.** Testa a troca. O [guia da OmniVision](https://www.fdi.ucm.es/profesor/mendias/das/docs/OV7670app.pdf) diz que a câmera solta todos os fios de imagem quando dorme, e o teste 7 confirma isso nas suas. Aqui se mede também o tempo entre fotos (espero de 0,7 a 1,5 s com as cinco, no modo rápido).
 3. **As outras três câmeras e o GIF.**
 4. **Impressora.**
 5. **Flash**, se quiser.
@@ -159,6 +163,6 @@ O passo a passo está em [camera.html](https://evon09.github.io/DsCam-Wigglegram
 - [Medidas do módulo](https://botland.com.pl/en/camera-to-arduino-and-raspberry-pi/4935-camera-module-ov7670-b-03mpx-640x480px-30fps-waveshare-9828.html)
 - [Ficha da JP-QR701-TTL](https://rdiot.tistory.com/147)
 - [Manual da CSN-A2](https://cdn-shop.adafruit.com/datasheets/CSN-A2%20User%20Manual.pdf)
-- [Módulo LED de 3 W, medidas e corrente](https://wiltronics.com.au/product/9245/arduino-compatible-high-power-white-led-module)
+- [Módulo LED de 3 W, só para ver a corrente: esse tem 35 mm e não cabe](https://wiltronics.com.au/product/9245/arduino-compatible-high-power-white-led-module)
 - [Outro módulo LED de 3 W, com o sinal explicado](https://www.bitsandparts.nl/en/led-board-high-power-white-5v-3w-p1091600)
 - A primeira versão, maior e mais cara, está em [antigo/hardware.md](antigo/hardware.md)

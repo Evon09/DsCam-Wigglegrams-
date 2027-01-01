@@ -22,11 +22,11 @@ for (let i = 0; i < 5; i++) {
 }
 /* ESP32-S3: antena para a coluna 1, USB para a coluna 69 */
 const E1 = ['3V3', '3V3', 'RST', 4, 5, 6, 7, 15, 16, 17, 18, 8, 3, 46, 9, 10, 11, 12, 13, 14, '5V', 'G'], E3 = ['G', 'TX', 'RX', 1, 2, 42, 41, 40, 39, 38, 37, 36, 35, 0, 45, 48, 47, 21, 20, 19, 'G', 'G'];
-const GPIO = { 4: 'D0', 5: 'D1', 6: 'D2', 7: 'D3', 15: 'D4', 16: 'D5', 17: 'D6', 18: 'D7', 1: 'XCLK', 2: 'PCLK', 42: 'VSYNC', 41: 'HREF', 40: 'SDA', 39: 'SCL', 12: 'SCK', 11: 'MOSI', 13: 'MISO', 10: 'CS', 14: 'DC', 9: 'SDCS', 47: 'CLK', 21: 'DT', 8: 'RXD', 3: 'TXDE', '3V3': '3V3', '5V': '5VE', G: 'GND' };
+const GPIO = { 4: 'D0', 5: 'D1', 6: 'D2', 7: 'D3', 15: 'D4', 16: 'D5', 17: 'D6', 18: 'D7', 1: 'XCLK', 2: 'PCLK', 42: 'VSYNC', 41: 'HREF', 40: 'SDA', 39: 'SCL', 12: 'SCK', 11: 'MOSI', 13: 'MISO', 10: 'CS', 14: 'DC', 9: 'SDCS', 47: 'CLK', 21: 'DT', 8: 'RXD', 3: 'TXDE', 38: 'FLASH', '3V3': '3V3', '5V': '5VE', G: 'GND' };
 peca('ESP', 'esp', { c: 16, r: 14, r2: 4 });
 E1.forEach((n, i) => pino('ESP', n, 16 + i, 14, GPIO[n])); E3.forEach((n, i) => pino('ESP', n, 16 + i, 4, GPIO[n]));
 /* MCP23017: meia-lua para a coluna 1, pino 1 em cima */
-const MC = { 1: 'RST', 2: 'FOTO', 3: 'SW', 4: 'FLASH', 9: '3V3', 10: 'GND', 12: 'SCL', 13: 'SDA', 15: 'GND', 16: 'GND', 17: 'GND', 18: '3V3', 21: 'PW1', 22: 'PW2', 23: 'PW3', 24: 'PW4', 25: 'PW5' };
+const MC = { 1: 'RST', 2: 'FOTO', 3: 'SW', 9: '3V3', 10: 'GND', 12: 'SCL', 13: 'SDA', 15: 'GND', 16: 'GND', 17: 'GND', 18: '3V3', 21: 'PW1', 22: 'PW2', 23: 'PW3', 24: 'PW4', 25: 'PW5' };
 peca('MCP', 'mcp', { c: 41, r: 9, r2: 6 });
 for (let p = 1; p <= 28; p++) pino('MCP', p, p < 15 ? 40 + p : 69 - p, p < 15 ? 9 : 6, MC[p]);
 /* rede de resistores: o pino 1, com a bolinha, é o comum e fica do lado da coluna 69 */
@@ -55,13 +55,14 @@ solta('JDAD', 'barra', { sai: 'x' }, [['RX', 26, 2, 'RXD'], ['TX', 26, 1, 'TXD']
 const GROSSO = new Set(['J5V', 'JIMP', 'C1']), fios = [], pontes = [];
 const serve = p => p.rede && !(/^CAM/.test(p.peca) && !String(p.nome).endsWith("'"));
 const redes = [...new Set(pads.map(p => p.rede).filter(Boolean))];
-const junto = (a, b) => a.peca === 'ESP' && b.peca === 'ESP' || a === b;   /* 3V3 com 3V3 e G com G já se ligam dentro do ESP */
+/* 3V3 e GND ficam completos mesmo sem o ESP encaixado, para o teste de curtos valer na placa toda. O GND do flash vai direto à entrada */
+const direto = (a, b) => a.nome === 'GND' && b.nome === 'GND' && /^(JFLA|J5V)$/.test(a.peca) && /^(JFLA|J5V)$/.test(b.peca);
 for (const rede of redes) {
   const L = pads.filter(p => p.rede === rede && serve(p)), g = new Map(L.map((p, i) => [p, i])), un = (a, b) => { const x = g.get(a), y = g.get(b); for (const [k, v] of g) if (v === y) g.set(k, x); };
-  const E = []; L.forEach((a, i) => L.slice(i + 1).forEach(b => E.push([junto(a, b) ? 0 : Math.hypot(a.x - b.x, a.z - b.z) + (GROSSO.has(a.peca) && GROSSO.has(b.peca) ? -8 : 0), a, b])));
+  const E = []; L.forEach((a, i) => L.slice(i + 1).forEach(b => E.push([direto(a, b) ? 0 : Math.hypot(a.x - b.x, a.z - b.z) + (GROSSO.has(a.peca) && GROSSO.has(b.peca) ? -8 : 0), a, b])));
   E.sort((a, b) => a[0] - b[0]);
   for (const [, a, b] of E) if (g.get(a) !== g.get(b)) {
-    un(a, b); if (junto(a, b)) continue;
+    un(a, b);
     const perto = Math.abs(a.c - b.c) + Math.abs(a.r - b.r) === 1;
     (perto ? pontes : fios).push({ rede, a, b, grosso: GROSSO.has(a.peca) && GROSSO.has(b.peca) });
   }

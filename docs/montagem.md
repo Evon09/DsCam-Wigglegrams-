@@ -16,7 +16,7 @@ Os preços estão em [projeto.md](projeto.md#peças).
 
 | Qtd | Item | Observação |
 |---|---|---|
-| 1 | Placa ESP32-S3 N16R8, 44 pinos | 63 × 28 mm |
+| 1 | Placa ESP32-S3 N16R8, 44 pinos | 63 × 28 mm, com 25,4 mm entre as duas fileiras de pinos |
 | 6 | Módulo OV7670 **sem FIFO**, 18 pinos | 5 e uma de reserva, todas do mesmo vendedor |
 | 1 | MCP23017 DIP-28 e soquete de 28 pinos estreito | |
 | 1 | Tela TFT 1,8" ST7735, 128 × 160, com leitor SD | 58 × 34 mm, só na caixa 12. A caixa 13 e as skins usam a de 2,8" ILI9341, de 86 × 50 mm |
@@ -28,7 +28,7 @@ Os preços estão em [projeto.md](projeto.md#peças).
 | 2 | Barra de pinos fêmea 1 × 22 | para o ESP32 |
 | 1 | Capacitor eletrolítico 1000 µF, 10 V, 10 × 16 mm | |
 | 1 | Barra de pinos fêmea 1 × 6, 8,5 mm de altura | J1, encaixe da impressora |
-| 1 | **Flash:** módulo LED branco 3 W, 5 V, 3 pinos | cerca de 30 × 23 mm |
+| 1 | **Flash:** módulo LED branco 3 W, 5 V, 3 pinos | no máximo 30 × 23 mm |
 | 4 | **Flash:** ímã de neodímio, disco de 10 × 3 mm | |
 | 1 | **Flash:** barra de 3 pinos macho, reta | |
 | 1 | **Impressora:** QR701 na versão **TTL**, com cabo de 5 vias | nunca a RS232 |
@@ -41,7 +41,9 @@ Os preços estão em [projeto.md](projeto.md#peças).
 | 3 | Parafuso M3 × 16 mm, cabeça chata | 2 no módulo da impressora e 1 no flash |
 | 1 | Porca de 1/4" | rosca de tripé, na câmera |
 |  | Placa perfurada dupla face, 10 × 22 cm | Furos metalizados dos dois lados, passo 2,54 mm. A de uma face só não serve aqui. |
-| 7 | Resistor 4,7 kΩ, 1/4 W |  |
+| 9 | Resistor 4,7 kΩ, 1/4 W | 5 nas câmeras, SDA, SCL, cartão e flash |
+| 1 | Resistor 47 Ω, 1/4 W | no XCLK |
+| 1 | Capacitor eletrolítico 100 µF, 10 V | de 3V3 para GND, perto da CAM 1 |
 | 1 | Resistor 1 kΩ, 1/4 W |  |
 | 1 | Diodo 1N5817 |  |
 | 1 | Capacitor cerâmico 100 nF (104) |  |
@@ -75,7 +77,7 @@ Os preços estão em [projeto.md](projeto.md#peças).
 
 ### Deixe as peças azuis bem transparentes
 
-- Use 100% de preenchimento e camada de 0,28 mm. Nas duas tampas, a da câmera e a do módulo, isso é obrigatório: os ganchos precisam ser maciços.
+- Use 100% de preenchimento e camada de 0,2 mm. Nas duas tampas, a da câmera e a do módulo, isso é obrigatório: os ganchos precisam ser maciços.
 - Imprima devagar e uns 10 °C mais quente que o normal.
 - Elas ficam translúcidas, tipo gelatina, e não como vidro.
 - Teste antes com um quadradinho de 2,4 mm de espessura.
@@ -93,6 +95,7 @@ Os preços estão em [projeto.md](projeto.md#peças).
 - Elas ficam no verso da placa.
 - A de baixo vai na primeira linha livre abaixo dos pinos das câmeras.
 - A de cima fica 10 furos acima dela.
+- Meça antes: as duas fileiras de pinos do ESP têm de estar a 25,4 mm. Com 22,9 mm não serve.
 - Deixe o ESP32 encaixado nelas enquanto solda, para ficarem retas.
 
 ### 2. Solde as cinco barras das câmeras
@@ -112,15 +115,16 @@ Os preços estão em [projeto.md](projeto.md#peças).
 - ESP 3V3: pinos 1 e 17 das cinco câmeras, 9 e 18 do MCP.
 - ESP GND: pino 2 das câmeras, 10, 15, 16 e 17 do MCP.
 - 100 nF entre os pinos 9 e 10 do MCP.
+- 100 µF entre 3V3 e GND, perto da CAM 1. A faixa clara é o GND.
 - Siga os nomes escritos na sua câmera. Vista pelo verso, a ordem espelha.
 
 ### 5. Ligue os 12 fios de imagem
 
 - D0 a D3: GPIO 4, 5, 6, 7 nos pinos 16, 15, 14, 13.
 - D4 a D7: GPIO 15, 16, 17, 18 nos pinos 12, 11, 10, 9.
-- XCLK: GPIO 1 no 8. PCLK: GPIO 2 no 7.
+- XCLK: GPIO 1 no 8, passando pelo resistor de 47 Ω, perto do ESP. PCLK: GPIO 2 no 7.
 - VSYNC: GPIO 42 no 5. HREF: GPIO 41 no 6.
-- Cada fio passa pelas cinco câmeras.
+- Cada fio passa pelas cinco câmeras. Solde primeiro só até as CAM 2 e 3, e deixe as outras para depois do teste com duas.
 
 ### 6. Ligue SDA e SCL
 
@@ -155,6 +159,7 @@ Os preços estão em [projeto.md](projeto.md#peças).
 - SCK: GPIO 12. SDA: GPIO 11. A0: GPIO 14. CS: GPIO 10. RESET: pino 1 do MCP.
 - Nos 4 furos do cartão, solde fios finos.
 - SD_SCK: 12. SD_MOSI: 11. SD_MISO: 13. SD_CS: 9.
+- Um resistor de 4,7 kΩ do SD_CS para 3V3.
 
 ### 11. Solde os fios do encoder e do botão
 
@@ -182,13 +187,15 @@ Os preços estão em [projeto.md](projeto.md#peças).
 
 - Encaixe a CAM 2 e grave [07-duas-cameras](../codigo/07-duas-cameras/07-duas-cameras.ino). Ele alterna entre as duas 100 vezes.
 - Imagem limpa nas duas: siga em frente.
-- Riscos ou falhas: pare aqui, antes de fechar a caixa.
+- Riscos ou falhas: pare aqui, antes de soldar o resto.
 
 ### 15. Encaixe as outras três câmeras
 
+- Desligue tudo e solde os fios de imagem das CAM 1, 4 e 5. Procure curtos de novo.
 - Grave [08-cinco-cameras](../codigo/08-cinco-cameras/08-cinco-cameras.ino) e tire uma sequência com as cinco.
 - Depois grave [09-energia](../codigo/09-energia/09-energia.ino) e deixe 10 minutos no power bank.
 - Tire a película das lentes.
+- Acerte o foco no teste 8: aperte o encoder para ampliar e gire cada lente até um texto a 2 metros ficar nítido. Trave com um pingo de cola quente. Com a caixa fechada não dá mais.
 
 ## Câmera
 
@@ -219,7 +226,8 @@ Os preços estão em [projeto.md](projeto.md#peças).
 - Sem saber qual é qual, tudo bem: basta um puxar e o outro empurrar um terceiro ímã.
 - Passe os fios da capinha fêmea de 3 jumpers pelo furo oval, de cima para baixo.
 - Ela fica no bloco do teto, com a boca para cima. Cole.
-- Corte as outras pontas e solde na placa: pino 4 do MCP, 5 V no meio e GND.
+- Corte as outras pontas e solde na placa: GPIO 38 do ESP, 5 V no meio e GND.
+- Um resistor de 4,7 kΩ do GPIO 38 para o GND.
 - Com os 5 V no meio, o flash virado não queima nada.
 
 ### 20. Prepare o encaixe da impressora

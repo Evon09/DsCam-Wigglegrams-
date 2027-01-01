@@ -41,7 +41,7 @@ Estes foram feitos por outras pessoas, para mostrar a ideia. A dsiCam ainda não
 - **Caixa impressa em 3D** numa Ender 3, sem suporte e com uma cor por peça
 - **Energia por USB-C**, com power bank por fora
 
-As peças da câmera somam **cerca de 61 €**, ou **78 € com envio e taxas de importação** para Portugal continental (dezembro de 2026). A tela de 2,8" custa mais uns 10 €, e a partir de uns 8 € de envio, na [Eckstein](https://eckstein-shop.de/28inch-TFT-Touchscreen-Display-Modul-ILI9341-240x320-mit-SPI-Schnittstelle-EN). O total também deixa de fora as peças que só a placa compacta usa, o botão de foto, os capacitores, o power bank, o filamento, a entrada USB-C e a porca do tripé. A impressora custa mais uns 24 €. As peças, as lojas, os preços e o que falta confirmar estão na [lista de compras](docs/compras-dsicam.xlsx).
+A câmera atual sai por **uns 110 € com envio e taxas de importação** para Portugal continental (dezembro de 2026), já com a tela de 2,8", da [Eckstein](https://eckstein-shop.de/28inch-TFT-Touchscreen-Display-Modul-ILI9341-240x320-mit-SPI-Schnittstelle-EN). Ficam de fora o flash, a impressora (uns 24 €), o cartão, o power bank e o filamento. Dá para comprar em duas vezes: uns 70 € para testar duas câmeras, e o resto só se isso funcionar. As peças, as lojas, os preços e o que falta confirmar estão na [lista de compras](docs/compras-dsicam.xlsx).
 
 | Completa | Só a câmera | Por dentro | Costas |
 |---|---|---|---|

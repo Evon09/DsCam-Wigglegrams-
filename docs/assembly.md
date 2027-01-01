@@ -16,7 +16,7 @@ Prices are in [parts-and-wiring.md](parts-and-wiring.md#parts).
 
 | Qty | Item | Notes |
 |---|---|---|
-| 1 | ESP32-S3 N16R8 board, 44 pins | 63 × 28 mm |
+| 1 | ESP32-S3 N16R8 board, 44 pins | 63 × 28 mm, with 25.4 mm between the two rows of pins |
 | 6 | OV7670 module **without FIFO**, 18 pins | 5 and one spare, all from the same seller |
 | 1 | MCP23017 DIP-28 and a narrow 28-pin socket | |
 | 1 | 1.8" ST7735 TFT screen, 128 × 160, with SD reader | 58 × 34 mm, case 12 only. Case 13 and the skins use the 2.8" ILI9341, 86 × 50 mm |
@@ -28,7 +28,7 @@ Prices are in [parts-and-wiring.md](parts-and-wiring.md#parts).
 | 2 | 1 × 22 female header | for the ESP32 |
 | 1 | 1000 µF, 10 V electrolytic capacitor, 10 × 16 mm | |
 | 1 | 1 × 6 female header, 8.5 mm tall | J1, printer dock |
-| 1 | **Flash:** white LED module, 3 W, 5 V, 3 pins | about 30 × 23 mm |
+| 1 | **Flash:** white LED module, 3 W, 5 V, 3 pins | 30 × 23 mm at most |
 | 4 | **Flash:** neodymium magnet, 10 × 3 mm disc | |
 | 1 | **Flash:** 3-pin male header, straight | |
 | 1 | **Printer:** QR701, **TTL** version, with 5-wire cable | never the RS232 one |
@@ -41,7 +41,9 @@ Prices are in [parts-and-wiring.md](parts-and-wiring.md#parts).
 | 3 | M3 × 16 mm countersunk screw | 2 for the printer module and 1 for the flash |
 | 1 | 1/4" nut | tripod thread, in the camera |
 |  | Double-sided perfboard, 10 × 22 cm | Plated holes on both sides, 2.54 mm pitch. Single-sided won't work here. |
-| 7 | 4.7 kΩ resistor, 1/4 W |  |
+| 9 | 4.7 kΩ resistor, 1/4 W | 5 on the cameras, SDA, SCL, card and flash |
+| 1 | 47 Ω resistor, 1/4 W | on XCLK |
+| 1 | 100 µF, 10 V electrolytic capacitor | 3V3 to GND, near CAM 1 |
 | 1 | 1 kΩ resistor, 1/4 W |  |
 | 1 | 1N5817 diode |  |
 | 1 | 100 nF ceramic capacitor (104) |  |
@@ -75,7 +77,7 @@ Prices are in [parts-and-wiring.md](parts-and-wiring.md#parts).
 
 ### Make the blue parts nice and clear
 
-- Use 100% infill and 0.28 mm layers. For the two covers, the camera back and the module cover, this is a must: their hooks have to be solid.
+- Use 100% infill and 0.2 mm layers. For the two covers, the camera back and the module cover, this is a must: their hooks have to be solid.
 - Print slowly and about 10 °C hotter than usual.
 - They come out translucent, like jelly, not like glass.
 - Test with a 2.4 mm thick square first.
@@ -93,6 +95,7 @@ Prices are in [parts-and-wiring.md](parts-and-wiring.md#parts).
 - They go on the back of the board.
 - The lower one goes on the first free row below the camera pins.
 - The upper one sits 10 holes above it.
+- Measure first: the two ESP pin rows must be 25.4 mm apart. 22.9 mm won't fit.
 - Keep the ESP32 plugged into them while you solder, so they stay straight.
 
 ### 2. Solder the five camera headers
@@ -112,15 +115,16 @@ Prices are in [parts-and-wiring.md](parts-and-wiring.md#parts).
 - ESP 3V3: pins 1 and 17 of all five cameras, 9 and 18 of the MCP.
 - ESP GND: pin 2 of the cameras, 10, 15, 16 and 17 of the MCP.
 - 100 nF between pins 9 and 10 of the MCP.
+- 100 µF between 3V3 and GND, near CAM 1. The light stripe is GND.
 - Follow the names printed on your camera. Seen from the back, the order is mirrored.
 
 ### 5. Connect the 12 image wires
 
 - D0 to D3: GPIO 4, 5, 6, 7 to pins 16, 15, 14, 13.
 - D4 to D7: GPIO 15, 16, 17, 18 to pins 12, 11, 10, 9.
-- XCLK: GPIO 1 to 8. PCLK: GPIO 2 to 7.
+- XCLK: GPIO 1 to 8, through the 47 Ω resistor, near the ESP. PCLK: GPIO 2 to 7.
 - VSYNC: GPIO 42 to 5. HREF: GPIO 41 to 6.
-- Each wire runs through all five cameras.
+- Each wire runs through all five cameras. First solder only as far as CAM 2 and 3, and leave the others until the two-camera test passes.
 
 ### 6. Connect SDA and SCL
 
@@ -155,6 +159,7 @@ Prices are in [parts-and-wiring.md](parts-and-wiring.md#parts).
 - SCK: GPIO 12. SDA: GPIO 11. A0: GPIO 14. CS: GPIO 10. RESET: pin 1 of the MCP.
 - Solder thin wires to the 4 card holes.
 - SD_SCK: 12. SD_MOSI: 11. SD_MISO: 13. SD_CS: 9.
+- One 4.7 kΩ resistor from SD_CS to 3V3.
 
 ### 11. Solder the encoder and button wires
 
@@ -182,13 +187,15 @@ Prices are in [parts-and-wiring.md](parts-and-wiring.md#parts).
 
 - Fit CAM 2 and upload [07-duas-cameras](../codigo/07-duas-cameras/07-duas-cameras.ino). It switches between the two 100 times.
 - Clean image on both: carry on.
-- Streaks or glitches: stop here, before closing the case.
+- Streaks or glitches: stop here, before soldering the rest.
 
 ### 15. Fit the other three cameras
 
+- Unplug everything and solder the image wires of CAM 1, 4 and 5. Look for shorts again.
 - Upload [08-cinco-cameras](../codigo/08-cinco-cameras/08-cinco-cameras.ino) and take a sequence with all five.
 - Then upload [09-energia](../codigo/09-energia/09-energia.ino) and leave it on the power bank for 10 minutes.
 - Remove the film from the lenses.
+- Set the focus in test 8: press the encoder to zoom in and turn each lens until text 2 meters away is sharp. Lock it with a dot of hot glue. You cannot do it once the case is closed.
 
 ## Camera
 
@@ -219,7 +226,8 @@ Prices are in [parts-and-wiring.md](parts-and-wiring.md#parts).
 - If you can't tell which is which, that's fine: one should pull and the other push a third magnet.
 - Pass the wires of the 3-jumper female housing through the oval hole, from top to bottom.
 - It sits in the block at the top, with its opening facing up. Glue it.
-- Cut the other ends and solder them to the board: pin 4 of the MCP, 5 V in the middle, and GND.
+- Cut the other ends and solder them to the board: GPIO 38 of the ESP, 5 V in the middle, and GND.
+- One 4.7 kΩ resistor from GPIO 38 to GND.
 - With 5 V in the middle, a reversed flash damages nothing.
 
 ### 20. Prepare the printer dock

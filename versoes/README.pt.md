@@ -2,7 +2,7 @@
 
 # Todas as versões
 
-Cada pasta tem `3d` (arquivos para imprimir), `docs` (circuito e texto do projeto) e `modelo-3d` (arquivos do modelo, no formato do 3D Builds, do Claude).
+Cada pasta tem `3d` (arquivos para imprimir), `docs` (circuito e texto do projeto; a 13 usa a pasta [docs](../docs) principal) e `modelo-3d` (arquivos do modelo, no formato do 3D Builds, do Claude).
 
 A [galeria](https://evon09.github.io/DsCam-Wigglegrams-/versoes/?lang=pt) mostra todas lado a lado, e cada uma abre em 3D no navegador.
 

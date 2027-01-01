@@ -56,7 +56,7 @@ No flash or no printer? Delete their parts in the slicer before printing.
 
 ## Hardware
 
-- 9 M3 × 8 mm pan-head screws
+- 10 M3 × 8 mm pan-head screws
 - 2 M3 × 30 mm flat-head screws, to close the camera
 - 3 M3 × 16 mm flat-head screws: 2 in the printer and 1 in the flash
 - 8 magnets, 10 × 3 mm
@@ -72,7 +72,7 @@ The rest of the electronics is the same for every skin: see [parts and wiring](.
 3. Glue the white window into the flash front.
 4. Check which way each magnet faces before gluing: the pairs must pull together.
 5. Hold the screen and the encoder with the four clips.
-6. Follow the [step by step](../../docs/assembly.md) for the board, the wires and the closing order.
+6. Follow the [3D step by step](https://evon09.github.io/DsCam-Wigglegrams-/docs/camera.html?lang=en) for the board, the wires and the closing order.
 7. In the code, set `TELA_GRANDE` to `1` in [ajustes.h](../../codigo/libraries/dsiCam/src/ajustes.h).
 
 ## Memory card

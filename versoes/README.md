@@ -2,7 +2,7 @@
 
 # Every version
 
-Each folder has `3d` (print files), `docs` (circuit and project notes, in Portuguese) and `modelo-3d` (model files, in the format of Claude's 3D Builds).
+Each folder has `3d` (print files), `docs` (circuit and project notes, in Portuguese; version 13 uses the main [docs](../docs)) and `modelo-3d` (model files, in the format of Claude's 3D Builds).
 
 The [gallery](https://evon09.github.io/DsCam-Wigglegrams-/versoes/?lang=en) shows them side by side, and each one opens in 3D in the browser.
 
